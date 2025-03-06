@@ -61,12 +61,14 @@ public class Main {
 
             switch (outputChoice) {
                 case 1:
-                    Data.displayMatchSummary();
+                    //Data.displayMatchSummary();
                     break;
                 case 2:
+                    System.out.println("\nTop 3 Batsmen:");
                     Data.displayTopPlayers("Runs Scored");
                     break;
                 case 3:
+                    System.out.println("\nTop 3 Bowlers:");
                     Data.displayTopPlayers("Wickets");
                     break;
                 case 4:
@@ -90,11 +92,14 @@ public class Main {
                     Data.displayPlayerStat(playerName, "Catches");
                     break;
                 case 8:
-                    Data.displayDreamTeam();
+                    //Data.displayDreamTeam();
                     break;
                 case 9:
                     System.out.println("Returning to Main Menu...");
                     break;
+                case 10:
+                    System.out.println("Returning to Main Menu...");
+                    return;
                 default:
                     System.out.println("Invalid choice. Please try again.");
             }
