@@ -97,4 +97,127 @@ public class Data {
             System.out.println((i + 1) + ". " + playerName + " - " + statValue + " " + statType);
         }
     }
+    // Displays all available teams
+    public static void displayTeams() {
+        if (teams.isEmpty()) {
+            System.out.println("No teams have been added yet.");
+            return;
+        }
+
+        System.out.println("\nList of Teams:");
+        for (String team : teams) {
+            System.out.println("- " + team);
+        }
+    }
+
+    // Displays all players in a given team
+    public static void displayPlayersInTeam(String teamName) {
+        if (!teamPlayers.containsKey(teamName)) {
+            System.out.println("Team " + teamName + " does not exist.");
+            return;
+        }
+
+        List<String> players = teamPlayers.get(teamName);
+        if (players.isEmpty()) {
+            System.out.println("No players have been added to " + teamName + " yet.");
+            return;
+        }
+
+        System.out.println("\nPlayers in " + teamName + ":");
+        for (String player : players) {
+            System.out.println("- " + player + " (" + playerRole.get(player) + ")");
+        }
+    }
+
+    // Displays a "Dream Team" of top players based on performance
+    public static void displayDreamTeam() {
+        System.out.println("\nDream Team Selection:");
+
+        List<Map.Entry<String, Integer>> topBatsmen = new ArrayList<>();
+        List<Map.Entry<String, Integer>> topBowlers = new ArrayList<>();
+
+        // Extract top batsmen and bowlers
+        for (String player : playerStats.keySet()) {
+            String role = playerRole.get(player);
+
+            // If the player is a batsman or all-rounder, consider their runs scored
+            if (role.equals("Batsman") || role.equals("All-Rounder")) {
+                topBatsmen.add(new AbstractMap.SimpleEntry<>(player, playerStats.get(player).get("Runs Scored")));
+            }
+
+            // If the player is a bowler or all-rounder, consider their wickets taken
+            if (role.equals("Bowler") || role.equals("All-Rounder")) {
+                topBowlers.add(new AbstractMap.SimpleEntry<>(player, playerStats.get(player).get("Wickets")));
+            }
+        }
+
+        // Sort batsmen by runs scored (descending order)
+        topBatsmen.sort((a, b) -> b.getValue().compareTo(a.getValue()));
+
+        // Sort bowlers by wickets taken (descending order)
+        topBowlers.sort((a, b) -> b.getValue().compareTo(a.getValue()));
+
+        // Select the top 6 batsmen
+        System.out.println("\nTop 6 Batsmen:");
+        for (int i = 0; i < Math.min(6, topBatsmen.size()); i++) {
+            System.out.println((i + 1) + ". " + topBatsmen.get(i).getKey() + " - " + topBatsmen.get(i).getValue() + " Runs");
+        }
+
+        // Select the top 5 bowlers
+        System.out.println("\nTop 5 Bowlers:");
+        for (int i = 0; i < Math.min(5, topBowlers.size()); i++) {
+            System.out.println((i + 1) + ". " + topBowlers.get(i).getKey() + " - " + topBowlers.get(i).getValue() + " Wickets");
+        }
+
+        System.out.println("\nDream Team Selection Completed!");
+    }
+    public static void updatePlayerStats(Scanner scanner) {
+        System.out.print("Enter Player Name: ");
+        String playerName = scanner.nextLine();
+
+        if (!playerStats.containsKey(playerName)) {
+            System.out.println("Player not found!");
+            return;
+        }
+
+        String role = playerRole.get(playerName);
+        System.out.println(playerName + " has the role: " + role);
+
+        // List of updatable stats based on role
+        List<String> updatableStats = new ArrayList<>();
+        if (role.equals("Batsman") || role.equals("All-Rounder")) {
+            updatableStats.add("Runs Scored");
+        }
+        if (role.equals("Bowler") || role.equals("All-Rounder")) {
+            updatableStats.add("Wickets");
+        }
+        updatableStats.add("Matches Played");
+        updatableStats.add("Catches");
+
+        // Update the stats
+        for (String stat : updatableStats) {
+            System.out.println("Enter value to add for " + stat + " (Current: " + playerStats.get(playerName).get(stat) + "): ");
+
+            try {
+                int valueToAdd = scanner.nextInt();
+                scanner.nextLine(); // Consume newline
+
+                if (valueToAdd < 0) {
+                    System.out.println("Invalid input! Value must be positive.");
+                    return;
+                }
+
+                playerStats.get(playerName).put(stat, playerStats.get(playerName).get(stat) + valueToAdd);
+                System.out.println(stat + " updated to: " + playerStats.get(playerName).get(stat));
+
+            } catch (InputMismatchException e) {
+                System.out.println("Invalid input! Please enter a number.");
+                scanner.nextLine(); // Consume invalid input
+                return;
+            }
+        }
+
+        System.out.println("Player stats updated successfully!");
+    }
+
 }
