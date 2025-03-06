@@ -6,21 +6,17 @@ public class Data {
     private static Map<String, Map<String, Integer>> playerStats = new HashMap<>();
     private static Map<String, String> playerRole = new HashMap<>();
 
-    // Static block to initialize pre-filled data
+    //Dataset for debugging
     static {
         initializeData();
     }
-
     private static void initializeData() {
         System.out.println("Initializing pre-filled dataset...");
-
-        // Add Teams
         teams.add("India");
         teams.add("Pakistan");
         teamPlayers.put("India", new ArrayList<>());
         teamPlayers.put("Pakistan", new ArrayList<>());
-
-        // Add Players for India
+        // India
         addPlayer("Virat Kohli", "India", "Batsman", 18, 254, 12000, 10, 5);
         addPlayer("Rohit Sharma", "India", "Batsman", 45, 230, 9800, 5, 4);
         addPlayer("Shubman Gill", "India", "Batsman", 77, 90, 2500, 1, 1);
@@ -33,7 +29,7 @@ public class Data {
         addPlayer("Ishan Kishan", "India", "Wicketkeeper", 21, 60, 1000, 0, 10);
         addPlayer("Shreyas Iyer", "India", "Batsman", 41, 110, 4000, 2, 1);
 
-        // Add Players for Pakistan
+        // Pakistan
         addPlayer("Babar Azam", "Pakistan", "Batsman", 56, 230, 10500, 8, 6);
         addPlayer("Fakhar Zaman", "Pakistan", "Batsman", 39, 150, 7000, 6, 3);
         addPlayer("Mohammad Rizwan", "Pakistan", "Wicketkeeper", 16, 180, 8200, 0, 12);

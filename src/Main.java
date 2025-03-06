@@ -1,104 +1,109 @@
-import java.util.*;
+import java.util.Scanner;
 
-public class Data {
-    private static List<String> teams = new ArrayList<>();
-    private static Map<String, List<String>> teamPlayers = new HashMap<>();
-    private static Map<String, Map<String, Integer>> playerStats = new HashMap<>();
-    private static Map<String, String> playerRole = new HashMap<>();
+public class Main {
+    public static void main(String[] args) {
+        Scanner scanner = new Scanner(System.in);
+        int choice;
 
-    // Static block to initialize pre-filled data
-    static {
-        initializeData();
-    }
+        do {
+            System.out.println("\n***************************************");
+            System.out.println("Cricket Score Tracker - Main Menu");
+            System.out.println("1) Add Team Name");
+            System.out.println("2) Add Player Data");
+            System.out.println("3) Add Additional Data");
+            System.out.println("4) Go to Output Menu");
+            System.out.println("5) Exit Program");
+            System.out.print("Enter your choice: ");
 
-    private static void initializeData() {
-        System.out.println("Initializing pre-filled dataset...");
+            choice = scanner.nextInt();
+            scanner.nextLine(); // Consume newline
 
-        // Add Teams
-        teams.add("India");
-        teams.add("Pakistan");
-        teamPlayers.put("India", new ArrayList<>());
-        teamPlayers.put("Pakistan", new ArrayList<>());
-
-        // Add Players for India
-        addPlayer("Virat Kohli", "India", "Batsman", 18, 254, 12000, 10, 5);
-        addPlayer("Rohit Sharma", "India", "Batsman", 45, 230, 9800, 5, 4);
-        addPlayer("Shubman Gill", "India", "Batsman", 77, 90, 2500, 1, 1);
-        addPlayer("KL Rahul", "India", "Batsman", 1, 150, 5000, 3, 2);
-        addPlayer("Hardik Pandya", "India", "All-Rounder", 33, 130, 3000, 50, 8);
-        addPlayer("Jasprit Bumrah", "India", "Bowler", 93, 120, 500, 170, 12);
-        addPlayer("Mohammed Shami", "India", "Bowler", 11, 110, 400, 160, 9);
-        addPlayer("Ravindra Jadeja", "India", "All-Rounder", 8, 140, 3500, 90, 15);
-        addPlayer("Kuldeep Yadav", "India", "Bowler", 23, 100, 300, 140, 6);
-        addPlayer("Ishan Kishan", "India", "Wicketkeeper", 21, 60, 1000, 0, 10);
-        addPlayer("Shreyas Iyer", "India", "Batsman", 41, 110, 4000, 2, 1);
-
-        // Add Players for Pakistan
-        addPlayer("Babar Azam", "Pakistan", "Batsman", 56, 230, 10500, 8, 6);
-        addPlayer("Fakhar Zaman", "Pakistan", "Batsman", 39, 150, 7000, 6, 3);
-        addPlayer("Mohammad Rizwan", "Pakistan", "Wicketkeeper", 16, 180, 8200, 0, 12);
-        addPlayer("Imam-ul-Haq", "Pakistan", "Batsman", 3, 120, 4200, 2, 2);
-        addPlayer("Shadab Khan", "Pakistan", "All-Rounder", 29, 125, 2800, 85, 9);
-        addPlayer("Shaheen Afridi", "Pakistan", "Bowler", 10, 110, 350, 180, 14);
-        addPlayer("Hasan Ali", "Pakistan", "Bowler", 32, 95, 290, 150, 7);
-        addPlayer("Haris Rauf", "Pakistan", "Bowler", 97, 85, 200, 130, 8);
-        addPlayer("Naseem Shah", "Pakistan", "Bowler", 71, 60, 120, 100, 5);
-        addPlayer("Shoaib Malik", "Pakistan", "All-Rounder", 7, 200, 6500, 70, 13);
-        addPlayer("Sarfaraz Ahmed", "Pakistan", "Wicketkeeper", 54, 170, 7500, 0, 11);
-
-        System.out.println("Pre-filled dataset loaded successfully!");
-    }
-
-    // Helper function to add players to the dataset
-    private static void addPlayer(String playerName, String teamName, String role, int jersey, int matches, int runs, int wickets, int catches) {
-        if (!teams.contains(teamName)) {
-            System.out.println("Team does not exist: " + teamName);
-            return;
-        }
-
-        playerRole.put(playerName, role);
-        teamPlayers.get(teamName).add(playerName);
-        playerStats.put(playerName, new HashMap<>());
-        playerStats.get(playerName).put("Jersey Number", jersey);
-        playerStats.get(playerName).put("Matches Played", matches);
-        playerStats.get(playerName).put("Runs Scored", runs);
-        playerStats.get(playerName).put("Wickets", wickets);
-        playerStats.get(playerName).put("Catches", catches);
-    }
-
-    public static void displayPlayerStat(String playerName, String type) {
-        if (!playerStats.containsKey(playerName)) {
-            System.out.println("Player " + playerName + " does not exist!");
-            return;
-        }
-        int statValue = playerStats.get(playerName).get(type);
-        System.out.println("Player " + playerName + " has " + statValue + " " + type + ".");
-    }
-
-    public static void displayTopPlayers(String statType) {
-        if (!statType.equals("Runs Scored") && !statType.equals("Wickets")) {
-            System.out.println("Invalid stat type.");
-            return;
-        }
-
-        List<Map.Entry<String, Integer>> playerList = new ArrayList<>();
-        for (String player : playerStats.keySet()) {
-            String role = playerRole.get(player);
-            if (statType.equals("Runs Scored") && (role.equals("Batsman") || role.equals("All-Rounder"))) {
-                playerList.add(new AbstractMap.SimpleEntry<>(player, playerStats.get(player).get(statType)));
+            switch (choice) {
+                case 1:
+                    Data.addMainData(scanner);
+                    break;
+                case 2:
+                    Data.addPlayerInfo(scanner);
+                    break;
+                case 3:
+                    Data.updatePlayerStats(scanner);
+                    break;
+                case 4:
+                    outputMenu(scanner);
+                    break;
+                case 5:
+                    System.out.println("Exiting... Thank you for using Cricket Score Tracker!");
+                    break;
+                default:
+                    System.out.println("Invalid choice. Please try again.");
             }
-            if (statType.equals("Wickets") && (role.equals("Bowler") || role.equals("All-Rounder"))) {
-                playerList.add(new AbstractMap.SimpleEntry<>(player, playerStats.get(player).get(statType)));
-            }
-        }
-
-        playerList.sort((a, b) -> b.getValue().compareTo(a.getValue()));
-
-        System.out.println("\nTop 3 Players based on " + statType + ":");
-        for (int i = 0; i < Math.min(3, playerList.size()); i++) {
-            String playerName = playerList.get(i).getKey();
-            int statValue = playerList.get(i).getValue();
-            System.out.println((i + 1) + ". " + playerName + " - " + statValue + " " + statType);
-        }
+        } while (choice != 5);
     }
+
+    public static void outputMenu(Scanner scanner) {
+        int outputChoice;
+        do {
+            System.out.println("\n********** Output Menu **********");
+            System.out.println("1) Output Overall Data (Total Teams & Players in them)");
+            System.out.println("2) Output Top 3 Batsmen");
+            System.out.println("3) Output Top 3 Bowlers");
+            System.out.println("4) Lifetime Runs Scored by a Specific Player");
+            System.out.println("5) Total Wickets Taken Throughout Career");
+            System.out.println("6) Total Matches Played by a Player");
+            System.out.println("7) Catches taken by a player" );
+            System.out.println("8) Total Matches Won by Each Team");
+            System.out.println("9) Dream Team (Top Players from Any Team)");
+            System.out.println("10) Return to Main Menu");
+            System.out.print("Enter your choice: ");
+
+            outputChoice = scanner.nextInt();
+            scanner.nextLine(); // Consume newline
+
+            switch (outputChoice) {
+                case 1:
+                    //Data.displayMatchSummary();
+                    break;
+                case 2:
+                    System.out.println("\nTop 3 Batsmen:");
+                    Data.displayTopPlayers("Runs Scored");
+                    break;
+                case 3:
+                    System.out.println("\nTop 3 Bowlers:");
+                    Data.displayTopPlayers("Wickets");
+                    break;
+                case 4:
+                    System.out.print("Enter Player Name: ");
+                    String playerName = scanner.nextLine();
+                    Data.displayPlayerStat(playerName, "Runs Scored");
+                    break;
+                case 5:
+                    System.out.print("Enter Player Name: ");
+                    playerName = scanner.nextLine();
+                    Data.displayPlayerStat(playerName, "Wickets");
+                    break;
+                case 6:
+                    System.out.print("Enter Player Name: ");
+                    playerName = scanner.nextLine();
+                    Data.displayPlayerStat(playerName, "Matches Played");
+                    break;
+                case 7:
+                    System.out.print("Enter Player Name: ");
+                    playerName = scanner.nextLine();
+                    Data.displayPlayerStat(playerName, "Catches");
+                    break;
+                case 8:
+                    //Data.displayDreamTeam();
+                    break;
+                case 9:
+                    System.out.println("Returning to Main Menu...");
+                    break;
+                case 10:
+                    System.out.println("Returning to Main Menu...");
+                    return;
+                default:
+                    System.out.println("Invalid choice. Please try again.");
+            }
+        } while (outputChoice != 9);
+    }
+
 }
