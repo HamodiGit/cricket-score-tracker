@@ -75,7 +75,7 @@ public class Data {
         matchResults.get(team2).put("Runs Scored", runsTeam2);
     }
 
-    // Displays match summary (placeholder for now)
+    // Displays match summary
     public static void displayMatchSummary() {
         System.out.println("\n=== Match Summary ===");
         for (String team : matchResults.keySet()) {
@@ -83,9 +83,38 @@ public class Data {
         }
     }
 
-    // Displays player rankings (placeholder for now)
+    // Displays player rankings
     public static void displayPlayerRankings() {
         System.out.println("\n=== Player Rankings ===");
-        System.out.println("(Ranking logic will be implemented later)");
+        System.out.println("Top 3 Batsmen by Runs:");
+        displayTopPlayers("Runs");
+
+        System.out.println("\nTop 3 Bowlers by Wickets:");
+        displayTopPlayers("Wickets");
+
+        System.out.println("\nTop 3 All-Rounders (Weighted Performance):");
+        displayTopPlayers("All-Rounder");
+
+        System.out.println("\nBest Wicket Keeper (Stumpings & Byes Stopped):");
+        displayTopPlayers("Stumpings");
+    }
+
+    // Helper function to display top 3 players based on a stat
+    private static void displayTopPlayers(String stat) {
+        List<Map.Entry<String, Integer>> sortedPlayers = new ArrayList<>();
+        for (String player : playerStats.keySet()) {
+            if (playerStats.get(player).containsKey(stat)) {
+                sortedPlayers.add(new AbstractMap.SimpleEntry<>(player, playerStats.get(player).get(stat)));
+            }
+        }
+
+        sortedPlayers.sort((a, b) -> b.getValue().compareTo(a.getValue())); // Sort in descending order
+
+        int count = 0;
+        for (Map.Entry<String, Integer> entry : sortedPlayers) {
+            System.out.println(entry.getKey() + " - " + stat + ": " + entry.getValue());
+            count++;
+            if (count == 3) break; // Show top 3 players
+        }
     }
 }
