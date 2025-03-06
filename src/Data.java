@@ -1,5 +1,6 @@
+//Muhammad Ahmad 30239993 TUT02, Zonaira Omar 30215560 TUT14, Muhammad Zohaib Talat 30257908, TUT02
+//Date: 06-March-2025
 import java.util.*;
-
 /**
  * The Data class serves as the central storage and logic handler for the
  * Cricket Score Tracker program. It maintains team and player statistics,
@@ -282,13 +283,13 @@ public class Data {
 
         // Add relevant stats based on the player's role
         if (role.equals("Batsman") || role.equals("All-Rounder")) {
-            updatableStats.add("Runs Scored"); // Add runs scored for batsmen and all-rounders
+            updatableStats.add(STAT_RUNS); // Add runs scored for batsmen and all-rounders
         }
         if (role.equals("Bowler") || role.equals("All-Rounder")) {
-            updatableStats.add("Wickets"); // Add wickets for bowlers and all-rounders
+            updatableStats.add(STAT_WICKETS); // Add wickets for bowlers and all-rounders
         }
-        updatableStats.add("Matches Played"); // Matches played is available for all players
-        updatableStats.add("Catches"); // Catches are available for all players
+        updatableStats.add(STAT_MATCHES); // Matches played is available for all players
+        updatableStats.add(STAT_CATCHES); // Catches are available for all players
 
         // Iterate over the list of updatable stats and ask for new values
         for (String stat : updatableStats) {
@@ -361,7 +362,7 @@ public class Data {
      */
     public static void displayTopPlayers(String statType) {
         // Validate the stat type to ensure it's either "Runs Scored" or "Wickets"
-        if (!statType.equals("Runs Scored") && !statType.equals("Wickets")) {
+        if (!statType.equals(STAT_RUNS) && !statType.equals(STAT_WICKETS)) {
             System.out.println("Invalid stat type."); // Display error message if the stat type is invalid
             return; // Exit the method if the stat type is invalid
         }
@@ -374,12 +375,12 @@ public class Data {
             String role = playerRole.get(player);
 
             // Add players stats for "Runs Scored" based on their role
-            if (statType.equals("Runs Scored") && (role.equals("Batsman") || role.equals("All-Rounder"))) {
+            if (statType.equals(STAT_RUNS) && (role.equals("Batsman") || role.equals("All-Rounder"))) {
                 playerList.add(new AbstractMap.SimpleEntry<>(player, playerStats.get(player).get(statType)));
             }
 
             // Add players stats for "Wickets" based on their role
-            if (statType.equals("Wickets") && (role.equals("Bowler") || role.equals("All-Rounder"))) {
+            if (statType.equals(STAT_WICKETS) && (role.equals("Bowler") || role.equals("All-Rounder"))) {
                 playerList.add(new AbstractMap.SimpleEntry<>(player, playerStats.get(player).get(statType)));
             }
         }
@@ -461,12 +462,12 @@ public class Data {
 
             // Add players to top batsmen list if they are Batsmen or All-Rounders
             if (role.equals("Batsman") || role.equals("All-Rounder")) {
-                topBatsmen.add(new AbstractMap.SimpleEntry<>(player, playerStats.get(player).get("Runs Scored")));
+                topBatsmen.add(new AbstractMap.SimpleEntry<>(player, playerStats.get(player).get(STAT_RUNS)));
             }
 
             // Add players to top bowlers list if they are Bowlers or All-Rounders
             if (role.equals("Bowler") || role.equals("All-Rounder")) {
-                topBowlers.add(new AbstractMap.SimpleEntry<>(player, playerStats.get(player).get("Wickets")));
+                topBowlers.add(new AbstractMap.SimpleEntry<>(player, playerStats.get(player).get(STAT_WICKETS)));
             }
         }
 
