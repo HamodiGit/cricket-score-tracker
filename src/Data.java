@@ -5,17 +5,17 @@ public class Data {
     private static Map<String, List<String>> teamPlayers = new HashMap<>();
     private static Map<String, Map<String, Integer>> playerStats = new HashMap<>();
     private static Map<String, String> playerRole = new HashMap<>();
+    private static Map<String, Integer> teamWins = new HashMap<>();
 
     //Dataset for debugging
     static {
         initializeData();
     }
-    private static void initializeData() {
-        System.out.println("Initializing pre-filled dataset...");
-        teams.add("India");
-        teams.add("Pakistan");
-        teamPlayers.put("India", new ArrayList<>());
-        teamPlayers.put("Pakistan", new ArrayList<>());
+    private static void initializeData() {        System.out.println("Making pre-filled dataset...");
+        addTeam("India");
+        addTeam("Pakistan");
+        teamWins.put("India", 35);
+        teamWins.put("Pakistan", 30);
         // India
         addPlayer("Virat Kohli", "India", "Batsman", 18, 254, 12000, 10, 5);
         addPlayer("Rohit Sharma", "India", "Batsman", 45, 230, 9800, 5, 4);
@@ -28,7 +28,6 @@ public class Data {
         addPlayer("Kuldeep Yadav", "India", "Bowler", 23, 100, 300, 140, 6);
         addPlayer("Ishan Kishan", "India", "Wicketkeeper", 21, 60, 1000, 0, 10);
         addPlayer("Shreyas Iyer", "India", "Batsman", 41, 110, 4000, 2, 1);
-
         // Pakistan
         addPlayer("Babar Azam", "Pakistan", "Batsman", 56, 230, 10500, 8, 6);
         addPlayer("Fakhar Zaman", "Pakistan", "Batsman", 39, 150, 7000, 6, 3);
@@ -41,14 +40,29 @@ public class Data {
         addPlayer("Naseem Shah", "Pakistan", "Bowler", 71, 60, 120, 100, 5);
         addPlayer("Shoaib Malik", "Pakistan", "All-Rounder", 7, 200, 6500, 70, 13);
         addPlayer("Sarfaraz Ahmed", "Pakistan", "Wicketkeeper", 54, 170, 7500, 0, 11);
-
         System.out.println("Pre-filled dataset loaded successfully!");
     }
 
     // Helper function to add players to the dataset
-    private static void addPlayer(String playerName, String teamName, String role, int jersey, int matches, int runs, int wickets, int catches) {
+    // Function to add a new team
+    public static void addTeam(String teamName) {
+        if (teams.contains(teamName)) {
+            System.out.println("Team already exists!");
+            return;
+        }
+        teams.add(teamName);
+        teamPlayers.put(teamName, new ArrayList<>());
+        teamWins.put(teamName, 0); // Initialize team wins
+        System.out.println("Team '" + teamName + "' added successfully!");
+    }
+    public static void addPlayer(String playerName, String teamName, String role, int jersey, int matches, int runs, int wickets, int catches) {
         if (!teams.contains(teamName)) {
-            System.out.println("Team does not exist: " + teamName);
+            System.out.println("Team does not exist. Please add the team first.");
+            return;
+        }
+
+        if (playerStats.containsKey(playerName)) {
+            System.out.println("Player already exists!");
             return;
         }
 
@@ -60,6 +74,8 @@ public class Data {
         playerStats.get(playerName).put("Runs Scored", runs);
         playerStats.get(playerName).put("Wickets", wickets);
         playerStats.get(playerName).put("Catches", catches);
+
+        System.out.println("Player '" + playerName + "' added to team '" + teamName + "' successfully!");
     }
 
     public static void displayPlayerStat(String playerName, String type) {
@@ -104,11 +120,23 @@ public class Data {
             return;
         }
 
-        System.out.println("\nList of Teams:");
+        System.out.println("\nTotal Teams & Players:");
+
         for (String team : teams) {
             System.out.println("- " + team);
+
+            List<String> players = teamPlayers.get(team);
+
+            if (players == null || players.isEmpty()) {
+                System.out.println("  No players added yet.");
+            } else {
+                for (String player : players) {
+                    System.out.println("  - " + player + " (" + playerRole.get(player) + ")");
+                }
+            }
         }
     }
+
 
     // Displays all players in a given team
     public static void displayPlayersInTeam(String teamName) {
@@ -219,5 +247,11 @@ public class Data {
 
         System.out.println("Player stats updated successfully!");
     }
-
+    public static void displayTeamWins() {
+        System.out.println("\nTotal Matches Won by Each Team:");
+        for (String team : teams) {
+            int wins = teamWins.getOrDefault(team, 0);
+            System.out.println("- " + team + " has won " + wins + " matches.");
+        }
+    }
 }

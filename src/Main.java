@@ -8,8 +8,8 @@ public class Main {
         do {
             System.out.println("\n***************************************");
             System.out.println("Cricket Score Tracker - Main Menu");
-            System.out.println("1) View Teams");
-            System.out.println("2) View Players in a Team");
+            System.out.println("1) Add Team");
+            System.out.println("2) Add Player to Team");
             System.out.println("3) Update Player Stats");
             System.out.println("4) Go to Output Menu");
             System.out.println("5) Exit Program");
@@ -26,12 +26,30 @@ public class Main {
 
             switch (choice) {
                 case 1:
-                    Data.displayTeams();
+                    System.out.print("Enter Team Name: ");
+                    String newTeam = scanner.nextLine();
+                    Data.addTeam(newTeam);
                     break;
                 case 2:
+                    System.out.print("Enter Player Name: ");
+                    String playerName = scanner.nextLine();
                     System.out.print("Enter Team Name: ");
                     String teamName = scanner.nextLine();
-                    Data.displayPlayersInTeam(teamName);
+                    System.out.print("Enter Role (Batsman, Bowler, All-Rounder, Wicketkeeper): ");
+                    String role = scanner.nextLine();
+                    System.out.print("Enter Jersey Number: ");
+                    int jersey = scanner.nextInt();
+                    System.out.print("Enter Number of Matches Played: ");
+                    int matches = scanner.nextInt();
+                    System.out.print("Enter Runs Scored: ");
+                    int runs = scanner.nextInt();
+                    System.out.print("Enter Wickets Taken: ");
+                    int wickets = scanner.nextInt();
+                    System.out.print("Enter Catches Taken: ");
+                    int catches = scanner.nextInt();
+                    scanner.nextLine(); // Consume newline
+
+                    Data.addPlayer(playerName, teamName, role, jersey, matches, runs, wickets, catches);
                     break;
                 case 3:
                     Data.updatePlayerStats(scanner);
@@ -106,7 +124,8 @@ public class Main {
                     Data.displayPlayerStat(playerName, "Catches");
                     break;
                 case 8:
-                    Data.displayDreamTeam(); // Placeholder for future function
+                    System.out.println("Displaying Team Wins...");
+                    Data.displayTeamWins();
                     break;
                 case 9:
                     System.out.println("Generating Dream Team...");
