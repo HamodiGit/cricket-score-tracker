@@ -12,10 +12,8 @@ public class Data {
         initializeData();
     }
     private static void initializeData() {        System.out.println("Making pre-filled dataset...");
-        addTeam("India");
-        addTeam("Pakistan");
-        teamWins.put("India", 35);
-        teamWins.put("Pakistan", 30);
+        addTeam("India", 35);
+        addTeam("Pakistan", 30);
         // India
         addPlayer("Virat Kohli", "India", "Batsman", 18, 254, 12000, 10, 5);
         addPlayer("Rohit Sharma", "India", "Batsman", 45, 230, 9800, 5, 4);
@@ -43,50 +41,115 @@ public class Data {
         System.out.println("Pre-filled dataset loaded successfully!");
     }
 
-    // Helper function to add players to the dataset
-    // Function to add a new team
-    public static void addTeam(String teamName) {
+    // Helper function to format the player key
+    private static String formatPlayerKey(String playerName, String teamName) {
+        return playerName + "|" + teamName;
+    }
+
+    // Add a new team
+    public static void addTeam(String teamName, int matchesWon) {
         if (teams.contains(teamName)) {
             System.out.println("Team already exists!");
             return;
         }
         teams.add(teamName);
         teamPlayers.put(teamName, new ArrayList<>());
-        teamWins.put(teamName, 0); // Initialize team wins
-        System.out.println("Team '" + teamName + "' added successfully!");
+        teamWins.put(teamName, matchesWon); // Store matches won
+        System.out.println("Team '" + teamName + "' added successfully with " + matchesWon + " wins!");
     }
+    // Update matches won for a team
+    public static void updateTeamWins(String teamName, int newWins) {
+        if (!teamWins.containsKey(teamName)) {
+            System.out.println("Team does not exist!");
+            return;
+        }
+        teamWins.put(teamName, newWins);
+        System.out.println("Updated " + teamName + "'s match wins to: " + newWins);
+    }
+    // Add a new player
     public static void addPlayer(String playerName, String teamName, String role, int jersey, int matches, int runs, int wickets, int catches) {
         if (!teams.contains(teamName)) {
             System.out.println("Team does not exist. Please add the team first.");
             return;
         }
 
-        if (playerStats.containsKey(playerName)) {
-            System.out.println("Player already exists!");
+        String playerKey = formatPlayerKey(playerName, teamName);
+
+        if (playerStats.containsKey(playerKey)) {
+            System.out.println("Player already exists in team " + teamName + "!");
             return;
         }
 
-        playerRole.put(playerName, role);
-        teamPlayers.get(teamName).add(playerName);
-        playerStats.put(playerName, new HashMap<>());
-        playerStats.get(playerName).put("Jersey Number", jersey);
-        playerStats.get(playerName).put("Matches Played", matches);
-        playerStats.get(playerName).put("Runs Scored", runs);
-        playerStats.get(playerName).put("Wickets", wickets);
-        playerStats.get(playerName).put("Catches", catches);
+        playerRole.put(playerKey, role);
+        teamPlayers.get(teamName).add(playerKey);
+        playerStats.put(playerKey, new HashMap<>());
+        playerStats.get(playerKey).put("Jersey Number", jersey);
+        playerStats.get(playerKey).put("Matches Played", matches);
+        playerStats.get(playerKey).put("Runs Scored", runs);
+        playerStats.get(playerKey).put("Wickets", wickets);
+        playerStats.get(playerKey).put("Catches", catches);
 
         System.out.println("Player '" + playerName + "' added to team '" + teamName + "' successfully!");
     }
 
-    public static void displayPlayerStat(String playerName, String type) {
-        if (!playerStats.containsKey(playerName)) {
-            System.out.println("Player " + playerName + " does not exist!");
+    // Display player statistics
+    public static void displayPlayerStat(String playerName, String teamName, String type) {
+        String playerKey = formatPlayerKey(playerName, teamName);
+        if (!playerStats.containsKey(playerKey)) {
+            System.out.println("Player " + playerName + " does not exist in " + teamName + "!");
             return;
         }
-        int statValue = playerStats.get(playerName).get(type);
-        System.out.println("Player " + playerName + " has " + statValue + " " + type + ".");
+        int statValue = playerStats.get(playerKey).get(type);
+        System.out.println("Player " + playerName + " in " + teamName + " has " + statValue + " " + type + ".");
     }
+    // Update player statistics
+    public static void updatePlayerStats(Scanner scanner) {
+        System.out.print("Enter Player Name: ");
+        String playerName = scanner.nextLine();
+        System.out.print("Enter Team Name: ");
+        String teamName = scanner.nextLine();
 
+        String playerKey = formatPlayerKey(playerName, teamName);
+
+        if (!playerStats.containsKey(playerKey)) {
+            System.out.println("Player not found in " + teamName + "!");
+            return;
+        }
+
+        String role = playerRole.get(playerKey);
+        System.out.println(playerName + " has the role: " + role);
+
+        List<String> updatableStats = new ArrayList<>();
+        if (role.equals("Batsman") || role.equals("All-Rounder")) {
+            updatableStats.add("Runs Scored");
+        }
+        if (role.equals("Bowler") || role.equals("All-Rounder")) {
+            updatableStats.add("Wickets");
+        }
+        updatableStats.add("Matches Played");
+        updatableStats.add("Catches");
+
+        for (String stat : updatableStats) {
+            System.out.println("Enter value to add for " + stat + " (Current: " + playerStats.get(playerKey).get(stat) + "):");
+            try {
+                int valueToAdd = scanner.nextInt();
+                scanner.nextLine(); // Consume newline
+
+                if (valueToAdd < 0) {
+                    System.out.println("Invalid input! Value must be positive.");
+                    return;
+                }
+
+                playerStats.get(playerKey).put(stat, playerStats.get(playerKey).get(stat) + valueToAdd);
+                System.out.println(stat + " updated to: " + playerStats.get(playerKey).get(stat));
+            } catch (InputMismatchException e) {
+                System.out.println("Invalid input! Please enter a number.");
+                scanner.nextLine();
+                return;
+            }
+        }
+        System.out.println("Player stats updated successfully!");
+    }
     public static void displayTopPlayers(String statType) {
         if (!statType.equals("Runs Scored") && !statType.equals("Wickets")) {
             System.out.println("Invalid stat type.");
@@ -105,8 +168,6 @@ public class Data {
         }
 
         playerList.sort((a, b) -> b.getValue().compareTo(a.getValue()));
-
-        System.out.println("\nTop 3 Players based on " + statType + ":");
         for (int i = 0; i < Math.min(3, playerList.size()); i++) {
             String playerName = playerList.get(i).getKey();
             int statValue = playerList.get(i).getValue();
@@ -115,23 +176,20 @@ public class Data {
     }
     // Displays all available teams
     public static void displayTeams() {
-        if (teams.isEmpty()) {
+        if (teamPlayers.isEmpty()) {
             System.out.println("No teams have been added yet.");
             return;
         }
 
         System.out.println("\nTotal Teams & Players:");
-
         for (String team : teams) {
-            System.out.println("- " + team);
-
+            System.out.println(team + ":");
             List<String> players = teamPlayers.get(team);
-
             if (players == null || players.isEmpty()) {
                 System.out.println("  No players added yet.");
             } else {
                 for (String player : players) {
-                    System.out.println("  - " + player + " (" + playerRole.get(player) + ")");
+                    System.out.println("  - " + player.split("\\|")[0] + " (" + playerRole.get(player) + ")");
                 }
             }
         }
@@ -199,54 +257,7 @@ public class Data {
 
         System.out.println("\nDream Team Selection Completed!");
     }
-    public static void updatePlayerStats(Scanner scanner) {
-        System.out.print("Enter Player Name: ");
-        String playerName = scanner.nextLine();
 
-        if (!playerStats.containsKey(playerName)) {
-            System.out.println("Player not found!");
-            return;
-        }
-
-        String role = playerRole.get(playerName);
-        System.out.println(playerName + " has the role: " + role);
-
-        // List of updatable stats based on role
-        List<String> updatableStats = new ArrayList<>();
-        if (role.equals("Batsman") || role.equals("All-Rounder")) {
-            updatableStats.add("Runs Scored");
-        }
-        if (role.equals("Bowler") || role.equals("All-Rounder")) {
-            updatableStats.add("Wickets");
-        }
-        updatableStats.add("Matches Played");
-        updatableStats.add("Catches");
-
-        // Update the stats
-        for (String stat : updatableStats) {
-            System.out.println("Enter value to add for " + stat + " (Current: " + playerStats.get(playerName).get(stat) + "): ");
-
-            try {
-                int valueToAdd = scanner.nextInt();
-                scanner.nextLine(); // Consume newline
-
-                if (valueToAdd < 0) {
-                    System.out.println("Invalid input! Value must be positive.");
-                    return;
-                }
-
-                playerStats.get(playerName).put(stat, playerStats.get(playerName).get(stat) + valueToAdd);
-                System.out.println(stat + " updated to: " + playerStats.get(playerName).get(stat));
-
-            } catch (InputMismatchException e) {
-                System.out.println("Invalid input! Please enter a number.");
-                scanner.nextLine(); // Consume invalid input
-                return;
-            }
-        }
-
-        System.out.println("Player stats updated successfully!");
-    }
     public static void displayTeamWins() {
         System.out.println("\nTotal Matches Won by Each Team:");
         for (String team : teams) {

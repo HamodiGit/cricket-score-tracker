@@ -9,15 +9,16 @@ public class Main {
             System.out.println("\n***************************************");
             System.out.println("Cricket Score Tracker - Main Menu");
             System.out.println("1) Add Team");
-            System.out.println("2) Add Player to Team");
-            System.out.println("3) Update Player Stats");
-            System.out.println("4) Go to Output Menu");
-            System.out.println("5) Exit Program");
+            System.out.println("2) Update Team Matches Won");
+            System.out.println("3) Add Player to Team");
+            System.out.println("4) Update Player Stats");
+            System.out.println("5) Go to Output Menu");
+            System.out.println("6) Exit Program");
             System.out.print("Enter your choice: ");
 
             try {
                 choice = scanner.nextInt();
-                scanner.nextLine(); // Consume newline
+                scanner.nextLine();
             } catch (Exception e) {
                 System.out.println("Invalid input! Please enter a number.");
                 scanner.nextLine();
@@ -28,9 +29,20 @@ public class Main {
                 case 1:
                     System.out.print("Enter Team Name: ");
                     String newTeam = scanner.nextLine();
-                    Data.addTeam(newTeam);
+                    System.out.print("Enter Number of Matches Won: ");
+                    int matchesWon = scanner.nextInt();
+                    scanner.nextLine();
+                    Data.addTeam(newTeam, matchesWon);
                     break;
                 case 2:
+                    System.out.print("Enter Team Name: ");
+                    String teamToUpdate = scanner.nextLine();
+                    System.out.print("Enter Updated Number of Matches Won: ");
+                    int newWins = scanner.nextInt();
+                    scanner.nextLine();
+                    Data.updateTeamWins(teamToUpdate, newWins);
+                    break;
+                case 3:
                     System.out.print("Enter Player Name: ");
                     String playerName = scanner.nextLine();
                     System.out.print("Enter Team Name: ");
@@ -51,19 +63,19 @@ public class Main {
 
                     Data.addPlayer(playerName, teamName, role, jersey, matches, runs, wickets, catches);
                     break;
-                case 3:
+                case 4:
                     Data.updatePlayerStats(scanner);
                     break;
-                case 4:
+                case 5:
                     outputMenu(scanner);
                     break;
-                case 5:
+                case 6:
                     System.out.println("Exiting... Thank you for using Cricket Score Tracker!");
                     break;
                 default:
                     System.out.println("Invalid choice. Please try again.");
             }
-        } while (choice != 5);
+        } while (choice != 6);
     }
 
     public static void outputMenu(Scanner scanner) {
@@ -106,22 +118,30 @@ public class Main {
                 case 4:
                     System.out.print("Enter Player Name: ");
                     String playerName = scanner.nextLine();
-                    Data.displayPlayerStat(playerName, "Runs Scored");
+                    System.out.print("Enter Team Name: ");
+                    String teamName = scanner.nextLine();  // Get the team name from the user
+                    Data.displayPlayerStat(playerName, teamName, "Runs Scored"); // Pass both playerName & teamName
                     break;
                 case 5:
                     System.out.print("Enter Player Name: ");
                     playerName = scanner.nextLine();
-                    Data.displayPlayerStat(playerName, "Wickets");
+                    System.out.print("Enter Team Name: ");
+                    teamName = scanner.nextLine();
+                    Data.displayPlayerStat(playerName, teamName, "Wickets");
                     break;
                 case 6:
                     System.out.print("Enter Player Name: ");
                     playerName = scanner.nextLine();
-                    Data.displayPlayerStat(playerName, "Matches Played");
+                    System.out.print("Enter Team Name: ");
+                    teamName = scanner.nextLine();
+                    Data.displayPlayerStat(playerName, teamName, "Matches Played");
                     break;
                 case 7:
                     System.out.print("Enter Player Name: ");
                     playerName = scanner.nextLine();
-                    Data.displayPlayerStat(playerName, "Catches");
+                    System.out.print("Enter Team Name: ");
+                    teamName = scanner.nextLine();
+                    Data.displayPlayerStat(playerName, teamName, "Catches");
                     break;
                 case 8:
                     System.out.println("Displaying Team Wins...");
