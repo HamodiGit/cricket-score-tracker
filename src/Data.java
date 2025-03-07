@@ -590,4 +590,86 @@ public class Data {
 
         return copy;
     }
+
+    /**
+     * Retrieves a deep copy of player statistics.
+     * This prevents direct modification of the original data.
+     * Used in testing to ensure player stats are updated and retrieved correctly.
+     *
+     * @return A map where each key is a player and the value is a map of their statistics.
+     * @author Zonaira Omar
+     * @version 1.0
+     * @email zonaira.omar@ucalgary.ca
+     */
+    public static Map<String, Map<String, Integer>> getPlayerStats() {
+        Map<String, Map<String, Integer>> copy = new HashMap<>();
+
+        for (Map.Entry<String, Map<String, Integer>> entry : playerStats.entrySet()) {
+            copy.put(entry.getKey(), new HashMap<>(entry.getValue())); // Deep copy
+        }
+
+        return copy;
+    }
+
+    //The following getter methods are required for testing to access private statistic keys (`STAT_...` constants)
+
+    /**
+     * Retrieves the jersey number stat key.
+     * Used in testing to ensure correct stat retrieval.
+     *
+     * @author Zonaira Omar
+     * @version 1.0
+     * @email zonaira.omar@ucalgary.ca
+     */
+    public static String getStatJersey() {
+        return STAT_JERSEY;
+    }
+
+    /**
+     * Retrieves the matches played stat key.
+     * Used in testing for stat validation.
+     *
+     * @author Zonaira Omar
+     * @version 1.0
+     * @email zonaira.omar@ucalgary.ca
+     */
+    public static String getStatMatches() {
+        return STAT_MATCHES;
+    }
+
+    /**
+     * Retrieves the runs scored stat key.
+     * Used in testing for stat validation.
+     *
+     * @author Zonaira Omar
+     * @version 1.0
+     * @email zonaira.omar@ucalgary.ca
+     */
+    public static String getStatRuns() {
+        return STAT_RUNS;
+    }
+
+    /**
+     * Retrieves the wickets taken stat key.
+     * Used in testing for stat validation.
+     *
+     * @author Zonaira Omar
+     * @version 1.0
+     * @email zonaira.omar@ucalgary.ca
+     */
+    public static String getStatWickets() {
+        return STAT_WICKETS;
+    }
+
+    /**
+     * Retrieves the catches taken stat key.
+     * Used in testing for stat validation.
+     *
+     * @author Zonaira Omar
+     * @version 1.0
+     * @email zonaira.omar@ucalgary.ca
+     */
+    public static String getStatCatches() {
+        return STAT_CATCHES;
+    }
 }
