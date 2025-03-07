@@ -375,4 +375,75 @@ public class JUnitTests {
             assertConsoleOutput(() -> Data.addPlayer(playerName, teamName, role, 18, 255, 12100, 11, 6), expectedMessage);
         }
 
+    //Test 7: Testing `displayPlayerStat()` for various scenarios.
+        /**
+         * Tests that `displayPlayerStat()` correctly displays stats for a valid player.
+         *
+         * @author Zonaira Omar
+         * @version 1.0
+         * @email zonaira.omar@ucalgary.ca
+         */
+        @Test
+        public void testDisplayPlayerStat_ValidPlayer() {
+            // Given: A team and a player with known stats
+            Data.addTeam("India", 10);
+            String playerName = "Virat Kohli";
+            String teamName = "India";
+            int runs = 12000;
+
+            // Add player with predefined statistics
+            Data.addPlayer(playerName, teamName, "Batsman", 18, 254, runs, 10, 5);
+
+            // When: Retrieving the player's runs stat
+            String expectedOutput = "Player " + playerName + " in " + teamName + " has " + runs + " Runs Scored.";
+            assertConsoleOutput(() -> Data.displayPlayerStat(playerName, teamName, Data.getStatRuns()), expectedOutput);
+        }
+
+        /**
+         * Tests that `displayPlayerStat()` correctly handles a non-existent player.
+         *
+         * @author Zonaira Omar
+         * @version 1.0
+         * @email zonaira.omar@ucalgary.ca
+         */
+        @Test
+        public void testDisplayPlayerStat_InvalidPlayer() {
+            // Given: A team exists but the player does not
+            Data.addTeam("India", 10);
+            String playerName = "MS Dhoni";
+            String teamName = "India";
+
+            // When: Attempting to retrieve stats for a non-existent player
+            String expectedMessage = "Player " + playerName + " does not exist in " + teamName + "!";
+            assertConsoleOutput(() -> Data.displayPlayerStat(playerName, teamName, Data.getStatRuns()), expectedMessage);
+        }
+
+        /**
+         * Tests that `displayPlayerStat()` correctly differentiates between players with the same name in different teams.
+         *
+         * @author Zonaira Omar
+         * @version 1.0
+         * @email zonaira.omar@ucalgary.ca
+         */
+        @Test
+        public void testDisplayPlayerStat_SameNameDifferentTeams() {
+            // Given: Two teams with the same player name
+            Data.addTeam("India", 10);
+            Data.addTeam("Pakistan", 8);
+            String playerName = "Babar Azam";
+            String teamIndia = "India";
+            String teamPakistan = "Pakistan";
+
+            // Add player to both teams with different stats
+            Data.addPlayer(playerName, teamIndia, "Batsman", 56, 200, 9000, 5, 3);
+            Data.addPlayer(playerName, teamPakistan, "Batsman", 56, 230, 10500, 8, 6);
+
+            // When: Retrieving player stats from each team
+            String expectedOutputIndia = "Player " + playerName + " in " + teamIndia + " has 9000 Runs Scored.";
+            assertConsoleOutput(() -> Data.displayPlayerStat(playerName, teamIndia, Data.getStatRuns()), expectedOutputIndia);
+
+            String expectedOutputPakistan = "Player " + playerName + " in " + teamPakistan + " has 10500 Runs Scored.";
+            assertConsoleOutput(() -> Data.displayPlayerStat(playerName, teamPakistan, Data.getStatRuns()), expectedOutputPakistan);
+        }
+
 }
