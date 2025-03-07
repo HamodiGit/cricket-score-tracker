@@ -528,6 +528,19 @@ public class Data {
     }
 
     /**
+     * Retrieves a copy of the list of teams.
+     * Used in testing to verify team existence and structure.
+     *
+     * @return A list containing all teams.
+     * @author Zonaira Omar
+     * @version 1.0
+     * @email zonaira.omar@ucalgary.ca
+     */
+    public static List<String> getTeams() {
+        return new ArrayList<>(teams);
+    }
+
+    /**
      * Formats a player's key using the private `formatPlayerKey` method.
      * Required for testing as `formatPlayerKey` is private.
      *

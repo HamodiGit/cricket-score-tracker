@@ -144,4 +144,48 @@ public class JUnitTests {
             // Then: Verify that the formatted key matches the expected output
             assertEquals(expectedKey, actualKey, "The formatted player key should be in the format 'PlayerName|TeamName'.");
         }
+
+    //Test 3: Testing `addTeam()` for both valid and invalid cases.
+        /**
+         * Tests the successful addition of a team.
+         *
+         * @author Zonaira Omar
+         * @version 1.0
+         * @email zonaira.omar@ucalgary.ca
+         */
+        @Test
+        public void testAddTeamSuccess() {
+            // Given: A new team "India"
+            Data.addTeam("India", 10);
+
+            // When: Retrieving the list of teams
+            List<String> teams = Data.getTeams();
+
+            // Then: Verify that "India" is in the list
+            assertTrue(teams.contains("India"), "The team 'India' should be added successfully.");
+        }
+
+        /**
+         * Tests that attempting to add a duplicate team does not modify the team list.
+         *
+         * @author Zonaira Omar
+         * @version 1.0
+         * @email zonaira.omar@ucalgary.ca
+         */
+        @Test
+        public void testAddTeamAlreadyExists() {
+            // Given: Adding the team "India" initially
+            Data.addTeam("India", 10);
+
+            // When: Checking the initial team count
+            int sizeBefore = Data.getTeams().size();
+
+            // Attempting to add the same team again
+            Data.addTeam("India", 10);
+
+            // Then: Verify that the number of teams remains unchanged
+            int sizeAfter = Data.getTeams().size();
+            assertEquals(sizeBefore, sizeAfter, "Duplicate team should not be added to the list.");
+        }
+
 }
