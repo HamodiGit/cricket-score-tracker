@@ -72,6 +72,43 @@ public class JUnitTests {
             System.setIn(System.in);
         }
     }
+
+    /**
+     * Helper method to capture and get console output for functions.
+     * This is particularly useful for testing non-interactive methods in `Data.java`
+     * that produce console output, such as display methods.
+     *
+     * @param methodToTest The method to be executed and tested.
+     * @param expectedOutput The expected console output to verify.
+     *
+     * @author Zonaira Omar
+     * @version 1.0
+     * @email zonaira.omar@ucalgary.ca
+     */
+    private void assertConsoleOutput(Runnable methodToTest, String expectedOutput) {
+        // Capture System.out output
+        ByteArrayOutputStream outputStream = new ByteArrayOutputStream();
+        PrintStream originalOut = System.out;
+        System.setOut(new PrintStream(outputStream));
+
+        try {
+            // Run the method that produces console output
+            methodToTest.run();
+            String consoleOutput = outputStream.toString().trim();  // Trim excess whitespace
+
+            // Normalize all whitespace (trailing spaces, multiple spaces, newlines)
+            consoleOutput = consoleOutput.replaceAll("\\s+", " ").trim();
+            expectedOutput = expectedOutput.replaceAll("\\s+", " ").trim();
+
+            // Validate that actual output contains expected output
+            assertTrue(consoleOutput.contains(expectedOutput),
+                    "Expected output to contain:\n'" + expectedOutput + "'\nActual output:\n'" + consoleOutput + "'");
+        } finally {
+            // Restore System.out to prevent side effects
+            System.setOut(originalOut);
+        }
+    }
+
     // Test 1: Testing both functions in Main.java with valid and invalid inputs to see expected responses & ensuring they accept valid input and return expected output
         /**
          * Tests the main method (`Main.main()`) with both valid and invalid inputs.
@@ -186,6 +223,50 @@ public class JUnitTests {
             // Then: Verify that the number of teams remains unchanged
             int sizeAfter = Data.getTeams().size();
             assertEquals(sizeBefore, sizeAfter, "Duplicate team should not be added to the list.");
+        }
+
+//Test 4: Testing `updateTeamWins()` for both valid and invalid cases.
+        /**
+         * Tests that `updateTeamWins()` correctly updates the win count for a valid team.
+         *
+         * @author Zonaira Omar
+         * @version 1.0
+         * @email zonaira.omar@ucalgary.ca
+         */
+        @Test
+        public void testUpdateTeamWins_ValidTeam() {
+            // Given: India exists with 10 wins
+            Data.addTeam("India", 10);
+            int newWins = 15;
+
+            // When: Updating the wins count
+            Data.updateTeamWins("India", newWins);
+
+            // Then: The wins should be updated correctly
+            assertEquals(newWins, Data.getTeamWins().get("India"),
+                    "The number of wins should be updated to " + newWins);
+        }
+
+        /**
+         * Tests that `updateTeamWins()` handles the case where the team does not exist.
+         *
+         * @author Zonaira Omar
+         * @version 1.0
+         * @email zonaira.omar@ucalgary.ca
+         */
+        @Test
+        public void testUpdateTeamWins_InvalidTeam() {
+            // Given: "Australia" does not exist
+            Data.addTeam("India", 10);
+            String nonExistentTeam = "Australia";
+
+            // When: Attempting to update a team that does not exist
+            String expectedMessage = "Team does not exist!";
+            assertConsoleOutput(() -> Data.updateTeamWins(nonExistentTeam, 20), expectedMessage);
+
+            // Then: Verify that "Australia" was not added to the team wins map
+            assertFalse(Data.getTeamWins().containsKey(nonExistentTeam),
+                    "Team should not exist in the system.");
         }
 
 }

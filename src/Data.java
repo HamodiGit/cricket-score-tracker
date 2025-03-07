@@ -554,4 +554,18 @@ public class Data {
     public static String getFormattedPlayerKey(String playerName, String teamName) {
         return formatPlayerKey(playerName, teamName);
     }
+
+    /**
+     * Retrieves a copy of the map containing team win records.
+     * Ensures encapsulation by returning a new map.
+     * Used in testing to verify correct tracking of team wins.
+     *
+     * @return A map of team names to their respective win counts.
+     * @author Zonaira Omar
+     * @version 1.0
+     * @email zonaira.omar@ucalgary.ca
+     */
+    public static Map<String, Integer> getTeamWins() {
+        return new HashMap<>(teamWins);
+    }
 }
