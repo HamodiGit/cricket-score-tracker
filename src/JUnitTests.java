@@ -109,6 +109,25 @@ public class JUnitTests {
         }
     }
 
+    /**
+     * Helper method to emulate user input in test cases.
+     *
+     * @param input The simulated user input as a string.
+     * @param methodToTest The method to be executed with the simulated input.
+     *
+     * @author Zonaira Omar
+     * @version 1.0
+     * @email zonaira.omar@ucalgary.ca
+     */
+    private void simulateUserInput(String input, Runnable methodToTest) {
+        // Redirect System.in to emulate user input
+        ByteArrayInputStream inputStream = new ByteArrayInputStream(input.getBytes());
+        System.setIn(inputStream);
+
+        // Run the method that depends on user input
+        methodToTest.run();
+    }
+
     // Test 1: Testing both functions in Main.java with valid and invalid inputs to see expected responses & ensuring they accept valid input and return expected output
         /**
          * Tests the main method (`Main.main()`) with both valid and invalid inputs.
@@ -444,6 +463,94 @@ public class JUnitTests {
 
             String expectedOutputPakistan = "Player " + playerName + " in " + teamPakistan + " has 10500 Runs Scored.";
             assertConsoleOutput(() -> Data.displayPlayerStat(playerName, teamPakistan, Data.getStatRuns()), expectedOutputPakistan);
+        }
+
+    //Test 8: Testing `updatePlayerStats()` for various scenarios.
+        /**
+         * Tests that `updatePlayerStats()` correctly updates the stats for an existing player.
+         *
+         * @author Zonaira Omar
+         * @version 1.0
+         * @email zonaira.omar@ucalgary.ca
+         */
+        @Test
+        public void testUpdatePlayerStats_ValidPlayer() {
+            // Given: A team and a player with known stats
+            Data.addTeam("India", 10);
+            String playerName = "Virat Kohli";
+            String teamName = "India";
+
+            // Add player with predefined statistics
+            Data.addPlayer(playerName, teamName, "Batsman", 18, 254, 12000, 10, 5);
+
+            // When: Simulating user input to update stats (adding 500 runs)
+            String input = "Virat Kohli\nIndia\n500\n0\n0\n";
+            simulateUserInput(input, () -> Data.updatePlayerStats(new Scanner(System.in)));
+
+            // Then: Verify that only the runs have been updated correctly
+            String playerKey = Data.getFormattedPlayerKey(playerName, teamName);
+            Map<String, Integer> stats = Data.getPlayerStats().get(playerKey);
+
+            assertNotNull(stats, "Stats should not be null.");
+            assertEquals(12500, stats.get(Data.getStatRuns()), "Runs should be updated correctly.");
+        }
+
+        /**
+         * Tests that `updatePlayerStats()` correctly handles an invalid player.
+         *
+         * @author Zonaira Omar
+         * @version 1.0
+         * @email zonaira.omar@ucalgary.ca
+         */
+        @Test
+        public void testUpdatePlayerStats_InvalidPlayer() {
+            // Given: A team exists but the player does not
+            Data.addTeam("India", 10);
+            String playerName = "MS Dhoni";
+            String teamName = "India";
+
+            // When: Attempting to update stats for a non-existent player
+            String input = "MS Dhoni\nIndia\n500\n0\n0\n";
+            String expectedMessage = "Player not found in " + teamName + "!";
+
+            assertConsoleOutput(() -> Data.updatePlayerStats(new Scanner(new ByteArrayInputStream(input.getBytes()))), expectedMessage);
+        }
+
+        /**
+         * Tests that `updatePlayerStats()` correctly differentiates between players with the same name in different teams.
+         *
+         * @author Zonaira Omar
+         * @version 1.0
+         * @email zonaira.omar@ucalgary.ca
+         */
+        @Test
+        public void testUpdatePlayerStats_SameNameDifferentTeams() {
+            // Given: Two teams with the same player name
+            Data.addTeam("India", 10);
+            Data.addTeam("Pakistan", 8);
+            String playerName = "Babar Azam";
+            String teamIndia = "India";
+            String teamPakistan = "Pakistan";
+
+            // Add player to both teams with different stats
+            Data.addPlayer(playerName, teamIndia, "Batsman", 56, 200, 9000, 5, 3);
+            Data.addPlayer(playerName, teamPakistan, "Batsman", 56, 230, 10500, 8, 6);
+
+            // When: Simulating input to update runs for "Babar Azam" in Pakistan (add 700)
+            String input = "Babar Azam\nPakistan\n700\n0\n0\n";
+            simulateUserInput(input, () -> Data.updatePlayerStats(new Scanner(System.in)));
+
+            // Then: Verify only Pakistan's Babar Azam has updated runs
+            String playerKeyIndia = Data.getFormattedPlayerKey(playerName, teamIndia);
+            String playerKeyPakistan = Data.getFormattedPlayerKey(playerName, teamPakistan);
+            Map<String, Integer> statsIndia = Data.getPlayerStats().get(playerKeyIndia);
+            Map<String, Integer> statsPakistan = Data.getPlayerStats().get(playerKeyPakistan);
+
+            assertNotNull(statsIndia, "India's Babar Azam stats should not be null.");
+            assertNotNull(statsPakistan, "Pakistan's Babar Azam stats should not be null.");
+
+            assertEquals(9000, statsIndia.get(Data.getStatRuns()), "India's Babar Azam runs should remain unchanged.");
+            assertEquals(11200, statsPakistan.get(Data.getStatRuns()), "Pakistan's Babar Azam runs should be updated correctly.");
         }
 
 }
