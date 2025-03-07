@@ -22,6 +22,103 @@ import java.util.List;
  */
 
 public class JUnitTests {
+    /**
+     * Resets all data before each test case.
+     * Ensures that tests run in isolation without interference
+     * from previously stored data.
+     *
+     * @author Zonaira Omar
+     * @version 1.0
+     * @email zonaira.omar@ucalgary.ca
+     */
+    @BeforeEach
+    public void resetData() {
+        Data.clearAll(); // Resets all stored team and player data before each test case
+    }
 
+    /**
+     * Utility method to get console output for methods that require user input.
+     * This is particularly useful for testing interactive methods in `Main.java`.
+     *
+     * @param input The simulated user input as a string.
+     * @param expectedOutput The expected console output to verify.
+     * @param methodToTest The method to be executed and tested.
+     *
+     * @author Zonaira Omar
+     * @version 1.0
+     * @email zonaira.omar@ucalgary.ca
+     */
+    private void assertConsoleOutputForMainFunctions(String input, String expectedOutput, Runnable methodToTest) {
+        // Redirect System.in to simulate user input
+        ByteArrayInputStream inputStream = new ByteArrayInputStream(input.getBytes());
+        System.setIn(inputStream);
+
+        // Capture System.out output
+        ByteArrayOutputStream outputStream = new ByteArrayOutputStream();
+        PrintStream originalOut = System.out;
+        System.setOut(new PrintStream(outputStream));
+
+        try {
+            // Run the method that requires user input
+            methodToTest.run();
+
+            // Retrieve and validate console output
+            String consoleOutput = outputStream.toString();
+            assertTrue(consoleOutput.contains(expectedOutput),
+                    "Expected output to contain: " + expectedOutput + "\nActual output: " + consoleOutput);
+        } finally {
+            // Restore System.out and System.in to prevent side effects
+            System.setOut(originalOut);
+            System.setIn(System.in);
+        }
+    }
+// Test 1: Testing both functions in Main.java with valid and invalid inputs to see expected responses & ensuring they accept valid input and return expected output
+    /**
+     * Tests the main method (`Main.main()`) with both valid and invalid inputs.
+     *
+     * @author Zonaira Omar
+     * @version 1.0
+     * @email zonaira.omar@ucalgary.ca
+     */
+    @Test
+    public void testMainMethod() {
+        // Simulate valid input: choosing "8" to exit the program
+        String validInput = "8\n";
+        String invalidInput = "25\n8\n"; // Invalid choice first, then exit
+
+        // Run the test for valid input
+        assertConsoleOutputForMainFunctions(validInput, "Exiting... Thank you for using Cricket Score Tracker!", () -> {
+            Main.main(new String[]{});
+        });
+
+        // Run the test for invalid input
+        assertConsoleOutputForMainFunctions(invalidInput, "Invalid choice. Please try again.", () -> {
+            Main.main(new String[]{});
+        });
+    }
+
+    /**
+     * Tests the `outputMenu` method with both valid and invalid inputs.
+     *
+     * @author Zonaira Omar
+     * @version 1.0
+     * @email zonaira.omar@ucalgary.ca
+     */
+    @Test
+    public void testOutputMenuMethod() {
+        // Simulate valid input: choosing "10" to return to the main menu
+        String validInput = "10\n";
+        String invalidInput = "25\n10\n"; // Invalid choice first, then return
+
+        // Run the test for valid input
+        assertConsoleOutputForMainFunctions(validInput, "Returning to Main Menu", () -> {
+            Main.outputMenu(new Scanner(System.in));
+        });
+
+        // Run the test for invalid input
+        assertConsoleOutputForMainFunctions(invalidInput, "Invalid choice. Please try again.", () -> {
+            Main.outputMenu(new Scanner(System.in));
+        });
+    }
 
 }

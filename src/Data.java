@@ -509,4 +509,22 @@ public class Data {
             System.out.println("- " + team + " has won " + wins + " matches."); // Display the team's win count
         }
     }
+    //The below methods are used in JUnit testing to access private fields.
+    //These fields must remain private as per the assignment rubric, so we made these getters for controlled access in tests.
+
+    /**
+     * Clears all stored data. Used in testing to reset state before each test case.
+     *
+     * @author Zonaira Omar
+     * @version 1.0
+     * @email zonaira.omar@ucalgary.ca
+     */
+    public static void clearAll() {
+        teamWins.clear();
+        teamPlayers.clear();
+        teams.clear();
+        playerStats.clear();
+        playerRole.clear();
+    }
+
 }
