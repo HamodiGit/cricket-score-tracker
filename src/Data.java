@@ -30,18 +30,18 @@ public class Data {
     private static final String STAT_WICKETS = "Wickets";
     private static final String STAT_CATCHES = "Catches";
 
-    // Dataset for debugging
+    /*// Dataset for debugging
     static {
         initializeData(); // Initialize the pre-filled dataset for teams and players
     }
-    /**
+    *//**
      * Initializes a pre-filled dataset with teams and players for debugging purposes.
      * This method adds teams "India" and "Pakistan" and populates them with sample players.
      *
      * @author Zonaira Omar
      * @version 1.0
      * @email zonaira.omar@ucalgary.ca
-     */
+     *//*
     private static void initializeData() {System.out.println("Making pre-filled dataset...");
         addTeam("India", 35);
         addTeam("Pakistan", 30);
@@ -70,7 +70,7 @@ public class Data {
         addPlayer("Shoaib Malik", "Pakistan", "All-Rounder", 7, 200, 6500, 70, 13);
         addPlayer("Sarfaraz Ahmed", "Pakistan", "Wicketkeeper", 54, 170, 7500, 0, 11);
         System.out.println("Pre-filled dataset loaded successfully!");
-    }
+    }*/
 
     /**
      * Formats the player key by combining the player's name and team name
@@ -472,6 +472,12 @@ public class Data {
             }
         }
 
+        // If no players exist, print an error message and return
+        if (topBatsmen.isEmpty() && topBowlers.isEmpty()) {
+            System.out.println("No players available to form a Dream Team!");
+            return;
+        }
+
         // Sort batsmen by runs scored in descending order
         topBatsmen.sort((a, b) -> b.getValue().compareTo(a.getValue()));
 
@@ -502,6 +508,12 @@ public class Data {
      * @email zonaira.omar@ucalgary.ca
      */
     public static void displayTeamWins() {
+        // Check if there are no teams
+        if (teams.isEmpty()) {
+            System.out.println("No teams available!");
+            return;
+        }
+
         System.out.println("\nTotal Matches Won by Each Team:");
 
         // Iterate through all teams and display their win count

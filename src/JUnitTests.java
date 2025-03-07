@@ -822,4 +822,156 @@ public class JUnitTests {
             assertConsoleOutput(() -> Data.displayTeams(), expectedOutput);
         }
 
+    //Test 12: Testing `displayDreamTeam()` for various scenarios.
+        /**
+         * Tests that `displayDreamTeam()` correctly selects the best players when enough data is available.
+         *
+         * @author Muhammad Zohaib Talat
+         * @version 1.0
+         * @email muhammadzohaib.talat@ucalgary.ca
+         */
+        @Test
+        public void testDisplayDreamTeam_FullTeamAvailable() {
+            // Given: Full team composition
+            Data.addTeam("India", 35);
+            Data.addTeam("Pakistan", 30);
+
+            // Add top batsmen, bowlers, all-rounders, and a wicketkeeper (excluded from selection)
+            Data.addPlayer("Virat Kohli", "India", "Batsman", 18, 254, 12000, 10, 5);
+            Data.addPlayer("Babar Azam", "Pakistan", "Batsman", 56, 230, 10500, 8, 6);
+            Data.addPlayer("Rohit Sharma", "India", "Batsman", 45, 230, 9800, 5, 4);
+            Data.addPlayer("Fakhar Zaman", "Pakistan", "Batsman", 39, 150, 7000, 6, 3);
+            Data.addPlayer("Shoaib Malik", "Pakistan", "All-Rounder", 7, 200, 6500, 70, 13);
+            Data.addPlayer("KL Rahul", "India", "Batsman", 1, 150, 5000, 3, 2);
+
+            Data.addPlayer("Shaheen Afridi", "Pakistan", "Bowler", 10, 110, 350, 180, 14);
+            Data.addPlayer("Jasprit Bumrah", "India", "Bowler", 93, 120, 500, 170, 12);
+            Data.addPlayer("Mohammed Shami", "India", "Bowler", 11, 110, 400, 160, 9);
+            Data.addPlayer("Hasan Ali", "Pakistan", "Bowler", 32, 95, 290, 150, 7);
+            Data.addPlayer("Kuldeep Yadav", "India", "Bowler", 23, 100, 300, 140, 6);
+
+            // Wicketkeeper (should NOT be included in the selection)
+            Data.addPlayer("Mohammad Rizwan", "Pakistan", "Wicketkeeper", 16, 180, 8200, 0, 12);
+
+            // Expected output contains top batsmen, bowlers (excluding wicketkeepers)
+            String expectedOutput = "Dream Team Selection:\n"
+                    + "Top 6 Batsmen:\n"
+                    + "1. Virat Kohli|India - 12000 Runs\n"
+                    + "2. Babar Azam|Pakistan - 10500 Runs\n"
+                    + "3. Rohit Sharma|India - 9800 Runs\n"
+                    + "4. Fakhar Zaman|Pakistan - 7000 Runs\n"
+                    + "5. Shoaib Malik|Pakistan - 6500 Runs\n"
+                    + "6. KL Rahul|India - 5000 Runs\n"
+                    + "Top 5 Bowlers:\n"
+                    + "1. Shaheen Afridi|Pakistan - 180 Wickets\n"
+                    + "2. Jasprit Bumrah|India - 170 Wickets\n"
+                    + "3. Mohammed Shami|India - 160 Wickets\n"
+                    + "4. Hasan Ali|Pakistan - 150 Wickets\n"
+                    + "5. Kuldeep Yadav|India - 140 Wickets\n"
+                    + "Dream Team Selection Completed!";
+
+            assertConsoleOutput(() -> Data.displayDreamTeam(), expectedOutput);
+        }
+
+        /**
+         * Tests that `displayDreamTeam()` correctly selects available players when fewer than required exist.
+         *
+         * @author Muhammad Zohaib Talat
+         * @version 1.0
+         * @email muhammadzohaib.talat@ucalgary.ca
+         */
+        @Test
+        public void testDisplayDreamTeam_LimitedPlayers() {
+            // Given: Not enough players to fill a full dream team
+            Data.addTeam("South Africa", 5);
+            Data.addPlayer("Quinton de Kock", "South Africa", "Batsman", 12, 150, 7200, 0, 5);
+            Data.addPlayer("Kagiso Rabada", "South Africa", "Bowler", 25, 100, 250, 140, 6);
+
+            // When: Selecting the dream team
+            String expectedOutput = "Dream Team Selection:\n"
+                    + "Top 6 Batsmen:\n"
+                    + "1. Quinton de Kock|South Africa - 7200 Runs\n"
+                    + "Top 5 Bowlers:\n"
+                    + "1. Kagiso Rabada|South Africa - 140 Wickets\n"
+                    + "Dream Team Selection Completed!";
+
+            assertConsoleOutput(() -> Data.displayDreamTeam(), expectedOutput);
+        }
+
+        /**
+         * Tests that `displayDreamTeam()` correctly handles the case where no players exist.
+         *
+         * @author Muhammad Zohaib Talat
+         * @version 1.0
+         * @email muhammadzohaib.talat@ucalgary.ca
+         */
+        @Test
+        public void testDisplayDreamTeam_NoPlayers() {
+            // Given: No teams or players exist
+            String expectedMessage = "No players available to form a Dream Team!";
+
+            // When: Attempting to select a dream team with no players
+            assertConsoleOutput(() -> Data.displayDreamTeam(), expectedMessage);
+        }
+
+    //Test 13: Testing `displayTeamWins()` for various scenarios.
+        /**
+         * Tests that `displayTeamWins()` correctly displays teams with their respective win counts.
+         *
+         * @author Muhammad Zohaib Talat
+         * @version 1.0
+         * @email muhammadzohaib.talat@ucalgary.ca
+         */
+        @Test
+        public void testDisplayTeamWins_ValidCase() {
+            // Given: Teams with non-zero wins
+            Data.addTeam("India", 10);
+            Data.addTeam("Australia", 7);
+            Data.addTeam("Pakistan", 5);
+
+            // When: Displaying team wins
+            String expectedOutput = "Total Matches Won by Each Team:\n"
+                    + "- India has won 10 matches.\n"
+                    + "- Australia has won 7 matches.\n"
+                    + "- Pakistan has won 5 matches.";
+
+            assertConsoleOutput(() -> Data.displayTeamWins(), expectedOutput);
+        }
+
+        /**
+         * Tests that `displayTeamWins()` correctly displays teams that have zero wins.
+         *
+         * @author Muhammad Zohaib Talat
+         * @version 1.0
+         * @email muhammadzohaib.talat@ucalgary.ca
+         */
+        @Test
+        public void testDisplayTeamWins_ZeroWins() {
+            // Given: Teams with zero wins
+            Data.addTeam("England", 0);
+            Data.addTeam("New Zealand", 0);
+
+            // When: Displaying team wins
+            String expectedOutput = "Total Matches Won by Each Team:\n"
+                    + "- England has won 0 matches.\n"
+                    + "- New Zealand has won 0 matches.";
+
+            assertConsoleOutput(() -> Data.displayTeamWins(), expectedOutput);
+        }
+
+        /**
+         * Tests that `displayTeamWins()` correctly handles the case when no teams exist.
+         *
+         * @author Muhammad Zohaib Talat
+         * @version 1.0
+         * @email muhammadzohaib.talat@ucalgary.ca
+         */
+        @Test
+        public void testDisplayTeamWins_NoTeamsExist() {
+            // Given: No teams added
+            String expectedMessage = "No teams available!";
+
+            // When: Attempting to display team wins with no teams added
+            assertConsoleOutput(() -> Data.displayTeamWins(), expectedMessage);
+        }
 }
