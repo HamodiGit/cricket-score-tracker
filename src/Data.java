@@ -163,9 +163,10 @@ public class Data {
             playerRole.remove(player);  // Remove player role from playerRole map
         }
 
-        // Remove the team from teamPlayers and teams list
+        // Remove the team from teamPlayers, teams list, and teamWins
         teamPlayers.remove(teamName); // Remove the team from teamPlayers
-        teams.remove(teamName); // Remove the team from the main teams list
+        teams.remove(teamName);       // Remove the team from the main teams list
+        teamWins.remove(teamName);    // Remove the team from teamWins
 
         // Inform the user that the team and players have been removed
         System.out.println("Team '" + teamName + "' and all associated players have been removed successfully!");
@@ -567,5 +568,26 @@ public class Data {
      */
     public static Map<String, Integer> getTeamWins() {
         return new HashMap<>(teamWins);
+    }
+
+    /**
+     * Retrieves a deep copy of the team-players mapping.
+     * This prevents external modification of the original structure.
+     * Used in testing to validate team and player associations.
+     *
+     * @return A map where each key is a team name and the value is a list of players.
+     * @author Zonaira Omar
+     * @version 1.0
+     * @email zonaira.omar@ucalgary.ca
+     */
+    public static Map<String, List<String>> getTeamPlayers() {
+        Map<String, List<String>> copy = new HashMap<>();
+
+        // Create a deep copy to prevent external modification
+        for (Map.Entry<String, List<String>> entry : teamPlayers.entrySet()) {
+            copy.put(entry.getKey(), new ArrayList<>(entry.getValue()));
+        }
+
+        return copy;
     }
 }
