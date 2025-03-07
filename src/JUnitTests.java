@@ -640,4 +640,124 @@ public class JUnitTests {
             assertTrue(Data.getTeamPlayers().get(teamIndia).contains(playerKeyIndia), "India's Babar Azam should still be in the team.");
         }
 
+    //Test 10: Testing `displayTopPlayers()` for various scenarios.
+        /**
+         * Tests that `displayTopPlayers()` correctly includes all-rounders in the batsmen ranking.
+         *
+         * @author Muhammad Ahmad
+         * @version 1.0
+         * @email ahmad.ahmad1@ucalgary.ca
+         */
+        @Test
+        public void testDisplayTopPlayers_BatsmenWithAllRounder() {
+            // Given: 3 batsmen and 1 all-rounder with the highest runs
+            Data.addTeam("India", 10);
+            Data.addPlayer("Virat Kohli", "India", "Batsman", 18, 250, 12000, 2, 5);
+            Data.addPlayer("Rohit Sharma", "India", "Batsman", 45, 230, 11000, 1, 3);
+            Data.addPlayer("Steve Smith", "India", "Batsman", 49, 220, 10500, 0, 4);
+            Data.addPlayer("Ben Stokes", "India", "All-Rounder", 55, 270, 15000, 50, 8); // Should be at the top due to highest runs
+
+            // When: Retrieving the top batsmen
+            String expectedOutput = "1. Ben Stokes|India - 15000 Runs Scored\n2. Virat Kohli|India - 12000 Runs Scored\n3. Rohit Sharma|India - 11000 Runs Scored";
+            assertConsoleOutput(() -> Data.displayTopPlayers("Runs Scored"), expectedOutput);
+        }
+
+        /**
+         * Tests that `displayTopPlayers()` correctly includes all-rounders in the bowlers ranking.
+         *
+         * @author Muhammad Ahmad
+         * @version 1.0
+         * @email ahmad.ahmad1@ucalgary.ca
+         */
+        @Test
+        public void testDisplayTopPlayers_BowlersWithAllRounder() {
+            // Given: 3 bowlers and 1 all-rounder with the highest wickets
+            Data.addTeam("Pakistan", 8);
+            Data.addPlayer("Shaheen Afridi", "Pakistan", "Bowler", 10, 180, 500, 200, 10);
+            Data.addPlayer("Jasprit Bumrah", "Pakistan", "Bowler", 93, 190, 600, 180, 7);
+            Data.addPlayer("Pat Cummins", "Pakistan", "Bowler", 30, 175, 400, 170, 9);
+            Data.addPlayer("Shakib Al Hasan", "Pakistan", "All-Rounder", 75, 250, 4000, 300, 15); // Should be at the top due to highest wickets
+
+            // When: Retrieving the top bowlers
+            String expectedOutput = "1. Shakib Al Hasan|Pakistan - 300 Wickets\n2. Shaheen Afridi|Pakistan - 200 Wickets\n3. Jasprit Bumrah|Pakistan - 180 Wickets";
+            assertConsoleOutput(() -> Data.displayTopPlayers("Wickets"), expectedOutput);
+        }
+
+        /**
+         * Tests that `displayTopPlayers()` correctly excludes bowlers from the batsmen ranking.
+         *
+         * @author Muhammad Ahmad
+         * @version 1.0
+         * @email ahmad.ahmad1@ucalgary.ca
+         */
+        @Test
+        public void testDisplayTopPlayers_BatsmenExcludesBowlers() {
+            // Given: A bowler with artificially high runs (should NOT appear in batsmen list)
+            Data.addTeam("Australia", 5);
+            Data.addPlayer("David Warner", "Australia", "Batsman", 31, 180, 9000, 0, 2);
+            Data.addPlayer("Marnus Labuschagne", "Australia", "Batsman", 33, 150, 8500, 0, 3);
+            Data.addPlayer("Mitchell Starc", "Australia", "Bowler", 56, 170, 12000, 250, 6); // Should NOT appear in batsmen list
+
+            // When: Retrieving the top batsmen
+            String expectedOutput = "1. David Warner|Australia - 9000 Runs Scored\n2. Marnus Labuschagne|Australia - 8500 Runs Scored";
+            assertConsoleOutput(() -> Data.displayTopPlayers("Runs Scored"), expectedOutput);
+        }
+
+        /**
+         * Tests that `displayTopPlayers()` correctly excludes batsmen from the bowlers ranking.
+         *
+         * @author Muhammad Ahmad
+         * @version 1.0
+         * @email ahmad.ahmad1@ucalgary.ca
+         */
+        @Test
+        public void testDisplayTopPlayers_BowlersExcludesBatsmen() {
+            // Given: A batsman with artificially high wickets (should NOT appear in bowlers list)
+            Data.addTeam("England", 6);
+            Data.addPlayer("James Anderson", "England", "Bowler", 23, 210, 500, 180, 9);
+            Data.addPlayer("Jofra Archer", "England", "Bowler", 32, 190, 700, 160, 7);
+            Data.addPlayer("Joe Root", "England", "Batsman", 66, 240, 11000, 180, 12); // Should NOT appear in bowlers list
+
+            // When: Retrieving the top bowlers
+            String expectedOutput = "1. James Anderson|England - 180 Wickets\n2. Jofra Archer|England - 160 Wickets";
+            assertConsoleOutput(() -> Data.displayTopPlayers("Wickets"), expectedOutput);
+        }
+
+        /**
+         * Tests that `displayTopPlayers()` correctly rejects an invalid stat type.
+         *
+         * @author Muhammad Ahmad
+         * @version 1.0
+         * @email ahmad.ahmad1@ucalgary.ca
+         */
+        @Test
+        public void testDisplayTopPlayers_InvalidStatType() {
+            // Given: A player exists
+            Data.addTeam("India", 10);
+            Data.addPlayer("Virat Kohli", "India", "Batsman", 18, 250, 12000, 2, 5);
+
+            // When: Attempting to retrieve players with an invalid stat type
+            String expectedMessage = "Invalid stat type.";
+            assertConsoleOutput(() -> Data.displayTopPlayers("Catches"), expectedMessage);
+        }
+
+        /**
+         * Tests that `displayTopPlayers()` correctly handles cases where there are fewer than three players.
+         *
+         * @author Muhammad Ahmad
+         * @version 1.0
+         * @email ahmad.ahmad1@ucalgary.ca
+         */
+        @Test
+        public void testDisplayTopPlayers_LessThanThreeEntries() {
+            // Given: Only 2 players exist in the category
+            Data.addTeam("Australia", 5);
+            Data.addPlayer("David Warner", "Australia", "Batsman", 31, 180, 9000, 0, 2);
+            Data.addPlayer("Marnus Labuschagne", "Australia", "Batsman", 33, 150, 8500, 0, 3);
+
+            // When: Retrieving the top batsmen
+            String expectedOutput = "1. David Warner|Australia - 9000 Runs Scored\n2. Marnus Labuschagne|Australia - 8500 Runs Scored";
+            assertConsoleOutput(() -> Data.displayTopPlayers("Runs Scored"), expectedOutput);
+        }
+
 }
