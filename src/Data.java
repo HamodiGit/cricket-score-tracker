@@ -527,4 +527,18 @@ public class Data {
         playerRole.clear();
     }
 
+    /**
+     * Formats a player's key using the private `formatPlayerKey` method.
+     * Required for testing as `formatPlayerKey` is private.
+     *
+     * @param playerName The name of the player.
+     * @param teamName The team the player belongs to.
+     * @return The formatted player key.
+     * @author Zonaira Omar
+     * @version 1.0
+     * @email zonaira.omar@ucalgary.ca
+     */
+    public static String getFormattedPlayerKey(String playerName, String teamName) {
+        return formatPlayerKey(playerName, teamName);
+    }
 }

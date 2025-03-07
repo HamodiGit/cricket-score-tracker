@@ -72,53 +72,76 @@ public class JUnitTests {
             System.setIn(System.in);
         }
     }
-// Test 1: Testing both functions in Main.java with valid and invalid inputs to see expected responses & ensuring they accept valid input and return expected output
-    /**
-     * Tests the main method (`Main.main()`) with both valid and invalid inputs.
-     *
-     * @author Zonaira Omar
-     * @version 1.0
-     * @email zonaira.omar@ucalgary.ca
-     */
-    @Test
-    public void testMainMethod() {
-        // Simulate valid input: choosing "8" to exit the program
-        String validInput = "8\n";
-        String invalidInput = "25\n8\n"; // Invalid choice first, then exit
+    // Test 1: Testing both functions in Main.java with valid and invalid inputs to see expected responses & ensuring they accept valid input and return expected output
+        /**
+         * Tests the main method (`Main.main()`) with both valid and invalid inputs.
+         *
+         * @author Zonaira Omar
+         * @version 1.0
+         * @email zonaira.omar@ucalgary.ca
+         */
+        @Test
+        public void testMainMethod() {
+            // Simulate valid input: choosing "8" to exit the program
+            String validInput = "8\n";
+            String invalidInput = "25\n8\n"; // Invalid choice first, then exit
 
-        // Run the test for valid input
-        assertConsoleOutputForMainFunctions(validInput, "Exiting... Thank you for using Cricket Score Tracker!", () -> {
-            Main.main(new String[]{});
-        });
+            // Run the test for valid input
+            assertConsoleOutputForMainFunctions(validInput, "Exiting... Thank you for using Cricket Score Tracker!", () -> {
+                Main.main(new String[]{});
+            });
 
-        // Run the test for invalid input
-        assertConsoleOutputForMainFunctions(invalidInput, "Invalid choice. Please try again.", () -> {
-            Main.main(new String[]{});
-        });
-    }
+            // Run the test for invalid input
+            assertConsoleOutputForMainFunctions(invalidInput, "Invalid choice. Please try again.", () -> {
+                Main.main(new String[]{});
+            });
+        }
 
-    /**
-     * Tests the `outputMenu` method with both valid and invalid inputs.
-     *
-     * @author Zonaira Omar
-     * @version 1.0
-     * @email zonaira.omar@ucalgary.ca
-     */
-    @Test
-    public void testOutputMenuMethod() {
-        // Simulate valid input: choosing "10" to return to the main menu
-        String validInput = "10\n";
-        String invalidInput = "25\n10\n"; // Invalid choice first, then return
+        /**
+         * Tests the `outputMenu` method with both valid and invalid inputs.
+         *
+         * @author Zonaira Omar
+         * @version 1.0
+         * @email zonaira.omar@ucalgary.ca
+         */
+        @Test
+        public void testOutputMenuMethod() {
+            // Simulate valid input: choosing "10" to return to the main menu
+            String validInput = "10\n";
+            String invalidInput = "25\n10\n"; // Invalid choice first, then return
 
-        // Run the test for valid input
-        assertConsoleOutputForMainFunctions(validInput, "Returning to Main Menu", () -> {
-            Main.outputMenu(new Scanner(System.in));
-        });
+            // Run the test for valid input
+            assertConsoleOutputForMainFunctions(validInput, "Returning to Main Menu", () -> {
+                Main.outputMenu(new Scanner(System.in));
+            });
 
-        // Run the test for invalid input
-        assertConsoleOutputForMainFunctions(invalidInput, "Invalid choice. Please try again.", () -> {
-            Main.outputMenu(new Scanner(System.in));
-        });
-    }
+            // Run the test for invalid input
+            assertConsoleOutputForMainFunctions(invalidInput, "Invalid choice. Please try again.", () -> {
+                Main.outputMenu(new Scanner(System.in));
+            });
+        }
 
+    //Test 2: Testing `formatPlayerKey()` for a valid input.
+        /**
+         * This test is necessary because `formatPlayerKey()` is private,
+         * and cannot be accessed directly. Instead, we use the public getter
+         * `getFormattedPlayerKey()` for controlled access.
+         *
+         * @author Zonaira Omar
+         * @version 1.0
+         * @email zonaira.omar@ucalgary.ca
+         */
+        @Test
+        public void testFormatPlayerKey() {
+            // Given: Valid player name and team name
+            String playerName = "Virat Kohli";
+            String teamName = "India";
+            String expectedKey = "Virat Kohli|India";
+
+            // When: Calling the formatPlayerKey method via the public getter
+            String actualKey = Data.getFormattedPlayerKey(playerName, teamName);
+
+            // Then: Verify that the formatted key matches the expected output
+            assertEquals(expectedKey, actualKey, "The formatted player key should be in the format 'PlayerName|TeamName'.");
+        }
 }
