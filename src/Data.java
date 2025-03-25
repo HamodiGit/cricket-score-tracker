@@ -584,4 +584,57 @@ public class Data {
         }
     }
 
+    /**
+     * Loads team and player data from a CSV file and populates the system.
+     * - Existing data is cleared before loading.
+     * - Skips malformed lines and ignores the header row.
+     * - If a team is not yet created, it is added before adding the player.
+     * - Supports loading roles using {@link Role#valueOf(String)}.
+     * - Prints an error message if the file cannot be read or contains invalid input.
+     * CSV Format (with header):
+     * {@code TeamName,MatchesWon,PlayerName,Role,Jersey,Matches,Runs,Wickets,Catches}
+     *
+     * @param filename The name of the CSV file to load (e.g., "data.csv").
+     *
+     * @author Muhammad Ahmad
+     * @version 1.0
+     * @email ahmad.ahmad1@ucalgary.ca
+     */
+    public void loadFromCSV(String filename) {
+        try (BufferedReader reader = new BufferedReader(new FileReader(filename))) {
+            clearAll(); // Clear existing data before importing new
+
+            reader.readLine(); // Skip CSV header
+
+            String line;
+            while ((line = reader.readLine()) != null) {
+                // Split line into parts; expect 9 fields
+                String[] parts = line.split(",");
+                if (parts.length != 9) continue; // Skip malformed line
+
+                // Parse individual data fields
+                String teamName = parts[0];
+                int wins = Integer.parseInt(parts[1]);
+                String playerName = parts[2];
+                Role role = Role.valueOf(parts[3]);
+                int jersey = Integer.parseInt(parts[4]);
+                int matches = Integer.parseInt(parts[5]);
+                int runs = Integer.parseInt(parts[6]);
+                int wickets = Integer.parseInt(parts[7]);
+                int catches = Integer.parseInt(parts[8]);
+
+                // Ensure team exists before adding the player
+                if (getTeam(teamName) == null) addTeam(teamName, wins);
+
+                // Add player to their respective team
+                addPlayer(playerName, teamName, role, jersey, matches, runs, wickets, catches);
+            }
+
+            System.out.println("Data loaded from " + filename);
+
+        } catch (IOException | IllegalArgumentException e) {
+            // Handle both file errors and enum parsing errors
+            System.out.println("Error loading data: " + e.getMessage());
+        }
+    }
 }
