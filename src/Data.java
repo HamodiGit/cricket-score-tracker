@@ -519,4 +519,69 @@ public class Data {
         teams.clear();
     }
 
+    /**
+     * Saves the current data (teams and players) to a CSV file.
+     * - Teams without any players are not saved and trigger a user confirmation prompt.
+     * - The CSV file includes headers and contains one row per player.
+     * - If an error occurs during writing, a message is printed.
+     * CSV Format:
+     * {@code TeamName,MatchesWon,PlayerName,Role,Jersey,Matches,Runs,Wickets,Catches}
+     *
+     * @param filename The name of the file to write to (e.g., "data.csv").
+     * @param scanner  A Scanner object to handle user input for confirmation.
+     *
+     * @author Muhammad Ahmad
+     * @version 1.0
+     * @email ahmad.ahmad1@ucalgary.ca
+     */
+    public void saveToCSV(String filename, Scanner scanner) {
+        // Filter out teams with players for saving
+        List<Team> teamsWithPlayers = teams.stream()
+                .filter(team -> !team.getPlayers().isEmpty())
+                .collect(Collectors.toList());
+
+        // Get names of empty teams to warn the user
+        List<String> emptyTeamNames = teams.stream()
+                .filter(team -> team.getPlayers().isEmpty())
+                .map(Team::getName)
+                .collect(Collectors.toList());
+
+        // Warn user about teams with no players
+        if (!emptyTeamNames.isEmpty()) {
+            System.out.println("Warning: The following teams have no players and will not be saved:");
+            for (String teamName : emptyTeamNames) {
+                System.out.println(" - " + teamName);
+            }
+
+            // Prompt for confirmation before proceeding
+            System.out.print("Do you still want to save the file? (yes/no): ");
+            String confirm = scanner.nextLine().trim().toLowerCase();
+            if (!confirm.equals("yes")) {
+                System.out.println("Save cancelled.");
+                return;
+            }
+        }
+
+        try (PrintWriter writer = new PrintWriter(new FileWriter(filename))) {
+            // Write CSV header
+            writer.println("TeamName,MatchesWon,PlayerName,Role,Jersey,Matches,Runs,Wickets,Catches");
+
+            // Write data rows for each player in each team
+            for (Team team : teamsWithPlayers) {
+                for (Player p : team.getPlayers()) {
+                    writer.printf("%s,%d,%s,%s,%d,%d,%d,%d,%d\n",
+                            team.getName(), team.getWins(),
+                            p.getName(), p.getRole(), p.getJerseyNumber(),
+                            p.getStat("Matches"), p.getStat("Runs"),
+                            p.getStat("Wickets"), p.getStat("Catches"));
+                }
+            }
+
+            System.out.println("Data saved to " + filename);
+        } catch (IOException e) {
+            // Handle file write errors
+            System.out.println("Error saving data: " + e.getMessage());
+        }
+    }
+
 }
