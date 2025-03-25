@@ -1,5 +1,5 @@
-//Muhammad Ahmad 30239993 TUT02, Zonaira Omar 30215560 TUT14, Muhammad Zohaib Talat 30257908, TUT02
-//Date: 06-March-2025
+//Muhammad Ahmad 30239993 TUT02, Zonaira Omar 30215560 TUT14, Muhammad Zohaib Talat 30257908 TUT02
+//Date: 28-March-2025
 import java.util.Scanner;
 /**
  * Main class for the Cricket Score Tracker program.
@@ -17,108 +17,154 @@ public class Main {
      * and calls the appropriate functions for managing teams, players, and stats.
      * The menu operates in a loop until the user chooses to exit.
      *
+     * @param args Optional command-line argument: CSV filename to load data at startup.
      * @author Muhammad Ahmad
      * @version 1.0
      * @email ahmad.ahmad1@ucalgary.ca
      */
     public static void main(String[] args) {
-        Scanner scanner = new Scanner(System.in); // Scanner for user input
-        int choice = -1; // Stores user menu selection
+        // Constant for the menu option to exit the program
+        final int EXIT_OPTION = 10;
+
+        // Initialize input scanner and core data handler
+        Scanner scanner = new Scanner(System.in);
+        Data data = new Data();
+
+        // Optional command-line support to load CSV at startup
+        if (args.length > 0) {
+            String filename = args[0];
+            System.out.println("Loading data from startup file: " + filename);
+            data.loadFromCSV(filename);
+        }
+
+        int choice = -1;
 
         do {
-            // Display the main menu options
+            // Display main menu options
             System.out.println("\n***************************************");
-            System.out.println("Cricket Score Tracker - Main Menu");
+            System.out.println("Cricket Score Tracker - Main Menu\n");
+
+            // Menu Sections
+            System.out.println("Input Menu:");
             System.out.println("1) Add Team");
             System.out.println("2) Update Team Matches Won");
             System.out.println("3) Remove Team");
             System.out.println("4) Add Player to Team");
             System.out.println("5) Update Player Stats");
-            System.out.println("6) Delete Player Data");
-            System.out.println("7) Go to Output Menu");
-            System.out.println("8) Exit Program");
+            System.out.println("6) Delete Player Data\n");
+
+            System.out.println("Output Menu:");
+            System.out.println("7) Go to Output Menu\n");
+
+            System.out.println("File Saving/Loading Menu:");
+            System.out.println("8) Save Data to CSV File");
+            System.out.println("9) Load Data from CSV File\n");
+
+            System.out.println(EXIT_OPTION + ") Exit Program");
+            System.out.println("***************************************\n");
+
             System.out.print("Enter your choice: ");
 
             try {
-                choice = scanner.nextInt(); // Read user choice
-                scanner.nextLine();
+                choice = Integer.parseInt(scanner.nextLine());
             } catch (Exception e) {
-                System.out.println("Invalid input! Please enter a number."); // Handle non-numeric input
-                scanner.nextLine(); // Clear invalid input
-                continue; // Restart loop
+                System.out.println("Invalid input! Please enter a number.");
+                continue;
             }
 
-            // Handle user selection using a switch statement
+            // Handle user choice using switch-case
             switch (choice) {
-                case 1:
-                    // Adding a new team
+                case 1 -> {
+                    // Team addition
                     System.out.print("Enter Team Name: ");
                     String newTeam = scanner.nextLine();
                     System.out.print("Enter Number of Matches Won: ");
-                    int matchesWon = scanner.nextInt();
-                    scanner.nextLine();
-                    Data.addTeam(newTeam, matchesWon); // Call method to add team
-                    break;
-                case 2:
-                    // Updating the number of matches won for an existing team
+                    int matchesWon = Integer.parseInt(scanner.nextLine());
+                    data.addTeam(newTeam, matchesWon);
+                }
+                case 2 -> {
+                    // Update wins for an existing team
                     System.out.print("Enter Team Name: ");
                     String teamToUpdate = scanner.nextLine();
                     System.out.print("Enter Updated Number of Matches Won: ");
-                    int newWins = scanner.nextInt();
-                    scanner.nextLine();
-                    Data.updateTeamWins(teamToUpdate, newWins); // Call method to update team wins
-                    break;
-                case 3:
-                    // Deleting team data
+                    int newWins = Integer.parseInt(scanner.nextLine());
+                    data.updateTeamWins(teamToUpdate, newWins);
+                }
+                case 3 -> {
+                    // Remove a team
                     System.out.print("Enter Team Name to Remove: ");
                     String teamNameToRemove = scanner.nextLine();
-                    Data.removeTeam(teamNameToRemove);  // Call the removeTeam method
-                    break;
-                case 4:
-                    // Adding a player to a team
+                    data.removeTeam(teamNameToRemove);
+                }
+                case 4 -> {
+                    // Add player to a team
                     System.out.print("Enter Player Name: ");
                     String playerName = scanner.nextLine();
                     System.out.print("Enter Team Name: ");
                     String teamName = scanner.nextLine();
-                    System.out.print("Enter Role (Batsman, Bowler, All-Rounder, Wicketkeeper): ");
-                    String role = scanner.nextLine();
+                    System.out.print("Enter Role (Batsman, Bowler, AllRounder, Wicketkeeper): ");
+                    Role role;
+                    try {
+                        role = Role.valueOf(scanner.nextLine());
+                    } catch (IllegalArgumentException e) {
+                        System.out.println("Invalid role entered. Please use the exact spelling.");
+                        break;
+                    }
+
+                    // Player statistics
                     System.out.print("Enter Jersey Number: ");
-                    int jersey = scanner.nextInt();
+                    int jersey = Integer.parseInt(scanner.nextLine());
                     System.out.print("Enter Number of Matches Played: ");
-                    int matches = scanner.nextInt();
+                    int matches = Integer.parseInt(scanner.nextLine());
                     System.out.print("Enter Runs Scored: ");
-                    int runs = scanner.nextInt();
+                    int runs = Integer.parseInt(scanner.nextLine());
                     System.out.print("Enter Wickets Taken: ");
-                    int wickets = scanner.nextInt();
+                    int wickets = Integer.parseInt(scanner.nextLine());
                     System.out.print("Enter Catches Taken: ");
-                    int catches = scanner.nextInt();
-                    scanner.nextLine();
-                    Data.addPlayer(playerName, teamName, role, jersey, matches, runs, wickets, catches);
-                    break;
-                case 5:
-                    // Updating player statistics
-                    Data.updatePlayerStats(scanner);
-                    break;
-                case 6:
-                    // Deleting player data
+                    int catches = Integer.parseInt(scanner.nextLine());
+
+                    data.addPlayer(playerName, teamName, role, jersey, matches, runs, wickets, catches);
+                }
+                case 5 -> {
+                    // Update individual player stats
+                    System.out.print("Enter Player Name: ");
+                    String pName = scanner.nextLine();
+                    System.out.print("Enter Team Name: ");
+                    String tName = scanner.nextLine();
+
+                    // Loop through each stat to update
+                    Map<String, Integer> updates = new HashMap<>();
+                    for (String stat : List.of("Matches", "Runs", "Wickets", "Catches")) {
+                        System.out.print("Enter value to add for " + stat + " (or 0): ");
+                        updates.put(stat, Integer.parseInt(scanner.nextLine()));
+                    }
+                    data.updatePlayerStats(pName, tName, updates);
+                }
+                case 6 -> {
+                    // Delete player from a team
                     System.out.print("Enter Player Name: ");
                     String playerNameToDelete = scanner.nextLine();
                     System.out.print("Enter Team Name: ");
                     String teamNameToDelete = scanner.nextLine();
-                    Data.deletePlayer(playerNameToDelete, teamNameToDelete);  // Call delete method
-                    break;
-                case 7:
-                    // Navigating to the Output Menu
-                    outputMenu(scanner);
-                    break;
-                case 8:
-                    // Exiting the program
-                    System.out.println("Exiting... Thank you for using Cricket Score Tracker!");
-                    break;
-                default:
-                    System.out.println("Invalid choice. Please try again."); // Handle invalid menu selection
+                    data.deletePlayer(playerNameToDelete, teamNameToDelete);
+                }
+                case 7 -> outputMenu(scanner, data); // Go to output/statistics menu
+                case 8 -> {
+                    // Save data to file
+                    System.out.print("Enter filename to save (e.g., data.csv): ");
+                    String filename = scanner.nextLine();
+                    data.saveToCSV(filename, scanner);
+                }
+                case 9 -> {
+                    // Load data from file
+                    System.out.print("Enter filename to load (e.g., data.csv): ");
+                    String filename = scanner.nextLine();
+                    data.loadFromCSV(filename);
+                }
+                case EXIT_OPTION -> System.out.println("Exiting... Thank you for using Cricket Score Tracker!");
+                default -> System.out.println("Invalid choice. Please try again.");
             }
-        } while (choice != 8); // Continue until user selects "Exit"
+        } while (choice != EXIT_OPTION);
     }
 
     /**
