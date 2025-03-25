@@ -192,4 +192,21 @@ public class Data {
             System.out.println("Team " + name + " does not exist!");
         }
     }
+
+    /**
+     * Retrieves a team by name (case-insensitive).
+     *
+     * @param name The name of the team to look for.
+     * @return The {@link Team} object if found, or {@code null} if not.
+     *
+     * @author Muhammad Ahmad
+     * @version 1.0
+     * @email ahmad.ahmad1@ucalgary.ca
+     */
+    public Team getTeam(String name) {
+        return teams.stream()
+                .filter(t -> t.getName().equalsIgnoreCase(name))
+                .findFirst()
+                .orElse(null);
+    }
 }
