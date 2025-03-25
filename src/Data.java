@@ -409,4 +409,40 @@ public class Data {
                 .limit(limit)
                 .collect(Collectors.toList());
     }
+
+    /**
+     * Displays a "Dream Team" composed of the top 6 batsmen (by runs)
+     * and top 5 bowlers (by wickets) from all available players.
+     * If no players exist in the system, a message is shown instead.
+     * Player rankings are based on performance data across all teams.
+     *
+     * @author Muhammad Ahmad
+     * @version 1.0
+     * @email ahmad.ahmad1@ucalgary.ca
+     */
+    public void displayDreamTeam() {
+        // Check if any players exist at all
+        if (teams.stream().flatMap(t -> t.getPlayers().stream()).count() == 0) {
+            System.out.println("No players available to form a Dream Team!");
+            return;
+        }
+
+        // Select top 6 batsmen by runs and top 5 bowlers by wickets
+        List<Player> topBatsmen = getTopPlayers("Runs", 6);
+        List<Player> topBowlers = getTopPlayers("Wickets", 5);
+
+        // Output selected batsmen
+        System.out.println("\nTop 6 Batsmen:");
+        for (int i = 0; i < topBatsmen.size(); i++) {
+            System.out.println((i + 1) + ". " + topBatsmen.get(i));
+        }
+
+        // Output selected bowlers
+        System.out.println("\nTop 5 Bowlers:");
+        for (int i = 0; i < topBowlers.size(); i++) {
+            System.out.println((i + 1) + ". " + topBowlers.get(i));
+        }
+
+        System.out.println("Dream Team Selection Completed!");
+    }
 }
