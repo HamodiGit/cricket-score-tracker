@@ -129,4 +129,24 @@ public class Data {
      * Internal list of all teams in the system
      */
     private final List<Team> teams = new ArrayList<>();
+
+    /**
+     * Adds a new team to the system if it does not already exist.
+     * Team uniqueness is determined using {@code equals()}, based on name.
+     *
+     * @param name The name of the team to add.
+     * @param wins The number of matches the team has won.
+     *
+     * @author Muhammad Ahmad
+     * @version 1.0
+     * @email ahmad.ahmad1@ucalgary.ca
+     */
+    public void addTeam(String name, int wins) {
+        Team team = new Team(name, wins);
+
+        // Add team only if it doesn’t already exist
+        if (!teams.contains(team)) {
+            teams.add(team);
+        }
+    }
 }
