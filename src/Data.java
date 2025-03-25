@@ -445,4 +445,27 @@ public class Data {
 
         System.out.println("Dream Team Selection Completed!");
     }
+
+    /**
+     * Displays the number of matches won for each team in the system.
+     * Teams are shown in alphabetical order using {@code getAllTeams()}.
+     * If no teams are available, a message is shown instead.
+     *
+     * @author Muhammad Ahmad
+     * @version 1.0
+     * @email ahmad.ahmad1@ucalgary.ca
+     */
+    public void displayTeamWins() {
+        // Handle empty system state
+        if (teams.isEmpty()) {
+            System.out.println("No teams available!");
+            return;
+        }
+
+        // Display each team and their win count
+        for (Team team : getAllTeams()) {
+            System.out.println(team.getName() + " has won " + team.getWins() + " matches.");
+        }
+    }
+
 }
