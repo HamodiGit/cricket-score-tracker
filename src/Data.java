@@ -24,3 +24,54 @@ enum Role {
     AllRounder,
     Wicketkeeper;
 }
+
+//ZOHAIB
+
+/**
+ * Abstract base class representing a cricket player.
+ * This class encapsulates all core attributes and behaviors common to all player types.
+ * Each player is assigned a unique jersey number within their team,
+ * and their statistics can be updated and retrieved through the StatTracking interface.
+ *
+ * @author Muhammad Ahmad
+ * @version 1.0
+ * @email ahmad.ahmad1@ucalgary.ca
+ */
+abstract class Player implements Comparable<Player>, StatTracking {
+
+    // Identity Information
+    /**
+     * The player's full name (e.g., "Virat Kohli")
+     */
+    private final String name;
+    /**
+     * Unique jersey number within the team
+     */
+    private final int jerseyNumber;
+    /**
+     * The player's designated role (e.g., Batsman, Bowler)
+     */
+    private final Role role;
+    /**
+     * The team this player belongs to
+     */
+    private final Team team;
+
+    // Performance Statistics
+    /**
+     * Total matches played by the player
+     */
+    protected int matches;
+    /**
+     * Total runs scored by the player
+     */
+    protected int runs;
+    /**
+     * Total wickets taken by the player
+     */
+    protected int wickets;
+    /**
+     * Total catches taken by the player
+     */
+    protected int catches;
+}
