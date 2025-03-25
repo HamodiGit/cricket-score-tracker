@@ -105,4 +105,28 @@ abstract class Player implements Comparable<Player>, StatTracking {
         this.wickets = wickets;
         this.catches = catches;
     }
+
+    //ZONAIRA
+}
+
+//ZOHAIB
+
+/**
+ * Manages all cricket-related data in the application, including teams and players.
+ * Acts as the primary logic layer that connects user input (via UI) with data storage.
+ * This class is responsible for:
+ * - Adding, updating, and removing teams and players
+ * - Retrieving team/player information
+ * - Computing statistics like top performers and dream teams
+ * - Saving and loading data via CSV
+ *
+ * @author Muhammad Ahmad
+ * @version 1.0
+ * @email ahmad.ahmad1@ucalgary.ca
+ */
+public class Data {
+    /**
+     * Internal list of all teams in the system
+     */
+    private final List<Team> teams = new ArrayList<>();
 }
