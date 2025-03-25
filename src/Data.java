@@ -171,4 +171,25 @@ public class Data {
             System.out.println("Team does not exist!");
         }
     }
+
+    /**
+     * Removes a team from the system based on its name.
+     * If the team is not found, prints an error message.
+     *
+     * @param name The name of the team to remove.
+     *
+     * @author Muhammad Ahmad
+     * @version 1.0
+     * @email ahmad.ahmad1@ucalgary.ca
+     */
+    public void removeTeam(String name) {
+        Team team = getTeam(name);
+
+        // Remove team if it exists, otherwise show error
+        if (team != null) {
+            teams.remove(team);
+        } else {
+            System.out.println("Team " + name + " does not exist!");
+        }
+    }
 }
