@@ -149,4 +149,26 @@ public class Data {
             teams.add(team);
         }
     }
+
+    /**
+     * Updates the number of matches won for a given team.
+     * If the team does not exist, prints an error message.
+     *
+     * @param name    The name of the team to update.
+     * @param newWins The new win count to assign to the team.
+     *
+     * @author Muhammad Ahmad
+     * @version 1.0
+     * @email ahmad.ahmad1@ucalgary.ca
+     */
+    public void updateTeamWins(String name, int newWins) {
+        Team team = getTeam(name);
+
+        // Update win count if team exists, otherwise show error
+        if (team != null) {
+            team.setWins(newWins);
+        } else {
+            System.out.println("Team does not exist!");
+        }
+    }
 }
