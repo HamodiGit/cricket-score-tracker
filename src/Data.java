@@ -361,4 +361,21 @@ public class Data {
             }
         }
     }
+
+    /**
+     * Retrieves a sorted list of all teams in the system.
+     * Sorting is based on team name in alphabetical order (case-insensitive).
+     *
+     * @return A sorted list of {@link Team} objects.
+     *
+     * @author Muhammad Ahmad
+     * @version 1.0
+     * @email ahmad.ahmad1@ucalgary.ca
+     */
+    public List<Team> getAllTeams() {
+        // Use natural ordering defined in Team.compareTo()
+        return teams.stream()
+                .sorted()
+                .collect(Collectors.toList());
+    }
 }
