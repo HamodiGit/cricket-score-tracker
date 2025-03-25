@@ -468,4 +468,43 @@ public class Data {
         }
     }
 
+    /**
+     * Displays all teams and their associated players.
+     * - Teams are displayed in alphabetical order.
+     * - Players within each team are also sorted (by team, then jersey).
+     * - If no teams or players exist, appropriate messages are shown.
+     *
+     * @author Muhammad Ahmad
+     * @version 1.0
+     * @email ahmad.ahmad1@ucalgary.ca
+     */
+    public void displayTeamsAndPlayers() {
+        // If no teams have been added, notify the user
+        if (teams.isEmpty()) {
+            System.out.println("No teams have been added yet.");
+            return;
+        }
+
+        // Loop through all teams in alphabetical order
+        for (Team team : getAllTeams()) {
+            System.out.println("\n" + team);  // Uses Team.toString()
+
+            // Get sorted list of players for this team
+            List<Player> players = team.getPlayers()
+                    .stream()
+                    .sorted()
+                    .collect(Collectors.toList());
+
+            // Show message if no players exist
+            if (players.isEmpty()) {
+                System.out.println("  No players in team.");
+            } else {
+                // Display each player
+                for (Player player : players) {
+                    System.out.println("  - " + player);
+                }
+            }
+        }
+    }
+
 }
