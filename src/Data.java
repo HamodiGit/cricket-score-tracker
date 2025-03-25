@@ -209,4 +209,48 @@ public class Data {
                 .findFirst()
                 .orElse(null);
     }
+
+    /**
+     * Adds a new player to a team based on their role and stats.
+     * Dynamically creates a specific player subclass (Batsman, Bowler, etc.)
+     * based on the provided role. If the player already exists (based on jersey and team),
+     * they are not added again.
+     *
+     * @param name     The full name of the player.
+     * @param teamName The name of the team the player belongs to.
+     * @param role     The role of the player (as a {@link Role} enum).
+     * @param jersey   Jersey number (unique within a team).
+     * @param matches  Number of matches played.
+     * @param runs     Runs scored (used by roles that bat).
+     * @param wickets  Wickets taken (used by roles that bowl).
+     * @param catches  Catches taken (used by all roles).
+     *
+     * @author Muhammad Ahmad
+     * @version 1.0
+     * @email ahmad.ahmad1@ucalgary.ca
+     */
+    public void addPlayer(String name, String teamName, Role role, int jersey, int matches, int runs, int wickets, int catches) {
+        // Attempt to get the team the player belongs to
+        Team team = getTeam(teamName);
+        if (team == null) return;
+
+        // Dynamically create the correct player object based on role
+        Player newPlayer = switch (role) {
+            case Batsman -> new Batsman(name, jersey, team, matches, runs, catches);
+            case Bowler -> new Bowler(name, jersey, team, matches, wickets, catches);
+            case AllRounder -> new AllRounder(name, jersey, team, matches, runs, wickets, catches);
+            case Wicketkeeper -> new Wicketkeeper(name, jersey, team, matches, runs, catches);
+        };
+
+        // Check if player already exists in the team (by equals & hashCode)
+        for (Player existing : team.getPlayers()) {
+            if (existing.equals(newPlayer)) {
+                System.out.println("Player already exists in team " + teamName + "!");
+                return;
+            }
+        }
+
+        // Add the new player to the team
+        team.addPlayer(newPlayer);
+    }
 }
