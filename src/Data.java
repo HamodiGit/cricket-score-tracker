@@ -253,4 +253,30 @@ public class Data {
         // Add the new player to the team
         team.addPlayer(newPlayer);
     }
+
+    /**
+     * Deletes a player from the specified team if they exist.
+     * Uses player name to locate the player within the team.
+     * If either the team or player is not found, prints an error message.
+     *
+     * @param playerName The name of the player to delete.
+     * @param teamName   The name of the team the player belongs to.
+     *
+     * @author Muhammad Ahmad
+     * @version 1.0
+     * @email ahmad.ahmad1@ucalgary.ca
+     */
+    public void deletePlayer(String playerName, String teamName) {
+        Team team = getTeam(teamName);
+        if (team != null) {
+            Player player = team.getPlayerByName(playerName);
+
+            // If player exists in team, remove them
+            if (player != null) {
+                team.removePlayer(player);
+            } else {
+                System.out.println("Player " + playerName + " does not exist in " + teamName + "!");
+            }
+        }
+    }
 }
