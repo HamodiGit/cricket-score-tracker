@@ -1,6 +1,7 @@
 //Muhammad Ahmad 30239993 TUT02, Zonaira Omar 30215560 TUT14, Muhammad Zohaib Talat 30257908 TUT02
 //Date: 28-March-2025
-import java.util.Scanner;
+import java.util.*;
+
 /**
  * Main class for the Cricket Score Tracker program.
  * Handles user interaction through a menu-based system.
@@ -177,12 +178,14 @@ public class Main {
      * @version 1.0
      * @email muhammadzohaib.talat@ucalgary.ca
      */
-    public static void outputMenu(Scanner scanner) {
-        int outputChoice; // Stores the user menu selection
+    public static void outputMenu(Scanner scanner, Data data) {
+        final int RETURN_TO_MAIN_MENU = 10;
+        int outputChoice = -1;
 
         do {
-            // Display the Output Menu
-            System.out.println("\n********** Output Menu **********");
+            // Display output/statistics menu
+            System.out.println("\n********************** Output Menu **********************\n");
+
             System.out.println("1) Output Overall Data (Total Teams & Players in them)");
             System.out.println("2) Output Top 3 Batsmen");
             System.out.println("3) Output Top 3 Bowlers");
@@ -191,85 +194,49 @@ public class Main {
             System.out.println("6) Total Matches Played by a Player");
             System.out.println("7) Catches taken by a Player");
             System.out.println("8) Total Matches Won by Each Team");
-            System.out.println("9) Dream Team (Top Players from Available Team)");
-            System.out.println("10) Return to Main Menu");
+            System.out.println("9) Dream Team (Top Players from Available Team)\n");
+
+            System.out.println(RETURN_TO_MAIN_MENU + ") Return to Main Menu");
+            System.out.println("************************************************************\n");
+
             System.out.print("Enter your choice: ");
 
             try {
-                outputChoice = scanner.nextInt(); // Read user input
-                scanner.nextLine();
+                // Parse user input into integer choice
+                outputChoice = Integer.parseInt(scanner.nextLine());
             } catch (Exception e) {
-                System.out.println("Invalid input! Please enter a number."); // Handle invalid input
-                scanner.nextLine(); // Clear input buffer
-                continue; // Restart loop
+                System.out.println("Invalid input! Please enter a number.");
+                continue;
             }
 
-            // Process the user menu selection
+            // Process user choice
             switch (outputChoice) {
-                case 1:
-                    // Display all teams and players
-                    Data.displayTeams();
-                    break;
-                case 2:
-                    // Display top 3 batsmen based on total runs scored
-                    System.out.println("\nTop 3 Batsmen:");
-                    Data.displayTopPlayers("Runs Scored");
-                    break;
-                case 3:
-                    // Display top 3 bowlers based on total wickets taken
-                    System.out.println("\nTop 3 Bowlers:");
-                    Data.displayTopPlayers("Wickets");
-                    break;
-                case 4:
-                    // Retrieve and display a player's total career runs
+                case 1 -> data.displayTeamsAndPlayers(); // Show all teams and their players
+                case 2 -> data.getTopPlayers("Runs", 3).forEach(System.out::println); // Top 3 batsmen by runs
+                case 3 -> data.getTopPlayers("Wickets", 3).forEach(System.out::println); // Top 3 bowlers by wickets
+                case 4, 5, 6, 7 -> {
+                    // Display a specific stat for a chosen player
                     System.out.print("Enter Player Name: ");
-                    String playerName = scanner.nextLine();
+                    String name = scanner.nextLine();
                     System.out.print("Enter Team Name: ");
-                    String teamName = scanner.nextLine();
-                    Data.displayPlayerStat(playerName, teamName, "Runs Scored");
-                    break;
-                case 5:
-                    // Retrieve and display a player's total wickets taken
-                    System.out.print("Enter Player Name: ");
-                    playerName = scanner.nextLine();
-                    System.out.print("Enter Team Name: ");
-                    teamName = scanner.nextLine();
-                    Data.displayPlayerStat(playerName, teamName, "Wickets");
-                    break;
-                case 6:
-                    // Retrieve and display the total matches played by a player
-                    System.out.print("Enter Player Name: ");
-                    playerName = scanner.nextLine();
-                    System.out.print("Enter Team Name: ");
-                    teamName = scanner.nextLine();
-                    Data.displayPlayerStat(playerName, teamName, "Matches Played");
-                    break;
-                case 7:
-                    // Retrieve and display the total catches taken by a player
-                    System.out.print("Enter Player Name: ");
-                    playerName = scanner.nextLine();
-                    System.out.print("Enter Team Name: ");
-                    teamName = scanner.nextLine();
-                    Data.displayPlayerStat(playerName, teamName, "Catches");
-                    break;
-                case 8:
-                    // Display the number of matches won by each team
-                    System.out.println("Displaying Team Wins...");
-                    Data.displayTeamWins();
-                    break;
-                case 9:
-                    // Generate and display a "Dream Team" based on player performance
-                    System.out.println("Generating Dream Team...");
-                    Data.displayDreamTeam();
-                    break;
-                case 10:
-                    // Return to the main menu
-                    System.out.println("Returning to Main Menu...");
-                    return;
-                default:
-                    // Handle invalid menu selection
-                    System.out.println("Invalid choice. Please try again.");
+                    String team = scanner.nextLine();
+
+                    // Determine stat type based on menu option
+                    String stat = switch (outputChoice) {
+                        case 4 -> "Runs";
+                        case 5 -> "Wickets";
+                        case 6 -> "Matches";
+                        case 7 -> "Catches";
+                        default -> "";
+                    };
+
+                    data.displayPlayerStat(name, team, stat);
+                }
+                case 8 -> data.displayTeamWins(); // Show win count for all teams
+                case 9 -> data.displayDreamTeam(); // Display dream team
+                case RETURN_TO_MAIN_MENU -> System.out.println("Returning to Main Menu...");
+                default -> System.out.println("Invalid choice. Please try again.");
             }
-        } while (true); // Loop continues until user selects "Return to Main Menu"
+        } while (outputChoice != RETURN_TO_MAIN_MENU);
     }
 }
