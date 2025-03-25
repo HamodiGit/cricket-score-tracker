@@ -378,4 +378,35 @@ public class Data {
                 .sorted()
                 .collect(Collectors.toList());
     }
+
+    /**
+     * Retrieves the top N players across all teams, sorted by a specific stat.
+     * Supported stats include: "Runs", "Wickets", "Matches".
+     * If the stat is invalid, an empty list is returned with an error message.
+     *
+     * @param stat  The name of the stat to sort by (e.g., "Runs").
+     * @param limit The maximum number of top players to return.
+     * @return A list of {@link Player} objects sorted by the specified stat in descending order.
+     *
+     * @author Muhammad Ahmad
+     * @version 1.0
+     * @email ahmad.ahmad1@ucalgary.ca
+     */
+    public List<Player> getTopPlayers(String stat, int limit) {
+        // Define which stats are valid for ranking
+        Set<String> validStats = Set.of("Runs", "Wickets", "Matches");
+
+        // If invalid stat, return empty list and notify user
+        if (!validStats.contains(stat)) {
+            System.out.println("Invalid stat type.");
+            return new ArrayList<>();
+        }
+
+        // Stream all players from all teams and sort by requested stat (descending)
+        return teams.stream()
+                .flatMap(team -> team.getPlayers().stream())
+                .sorted(Comparator.comparingInt((Player p) -> p.getStat(stat)).reversed())
+                .limit(limit)
+                .collect(Collectors.toList());
+    }
 }
