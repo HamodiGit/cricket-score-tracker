@@ -333,4 +333,32 @@ public class Data {
             }
         }
     }
+
+    /**
+     * Displays a single stat value for a specific player in a team.
+     * Supported stat types include "Matches", "Runs", "Wickets", and "Catches".
+     * If the player or team is not found, prints an error message.
+     *
+     * @param playerName The player's name.
+     * @param teamName   The team the player is on.
+     * @param statType   The type of stat to display.
+     *
+     * @author Muhammad Ahmad
+     * @version 1.0
+     * @email ahmad.ahmad1@ucalgary.ca
+     */
+    public void displayPlayerStat(String playerName, String teamName, String statType) {
+        Team team = getTeam(teamName);
+        if (team != null) {
+            Player player = team.getPlayerByName(playerName);
+
+            // Retrieve and print the requested stat if player exists
+            if (player != null) {
+                int value = player.getStat(statType);
+                System.out.println(playerName + " in " + teamName + " has " + value + " " + statType);
+            } else {
+                System.out.println("Player " + playerName + " does not exist in " + teamName + "!");
+            }
+        }
+    }
 }
