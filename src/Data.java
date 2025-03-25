@@ -507,4 +507,16 @@ public class Data {
         }
     }
 
+    /**
+     * Clears all stored team and player data from the system.
+     * Typically used before loading new data from a file to prevent duplication.
+     *
+     * @author Muhammad Ahmad
+     * @version 1.0
+     * @email ahmad.ahmad1@ucalgary.ca
+     */
+    public void clearAll() {
+        teams.clear();
+    }
+
 }
