@@ -74,4 +74,35 @@ abstract class Player implements Comparable<Player>, StatTracking {
      * Total catches taken by the player
      */
     protected int catches;
+
+    /**
+     * Constructs a new Player with all relevant identity and statistical information.
+     * This constructor is used by subclasses (Batsman, Bowler, etc.) to initialize fields.
+     *
+     * @param name        The full name of the player (e.g., "Virat Kohli")
+     * @param jerseyNumber The unique jersey number within the team
+     * @param role        The role of the player (Batsman, Bowler, etc.)
+     * @param team        The team object this player belongs to
+     * @param matches     The number of matches the player has played
+     * @param runs        The number of runs scored by the player
+     * @param wickets     The number of wickets taken by the player
+     * @param catches     The number of catches taken by the player
+     *
+     * @author Muhammad Ahmad
+     * @version 1.0
+     * @email ahmad.ahmad1@ucalgary.ca
+     */
+    public Player(String name, int jerseyNumber, Role role, Team team, int matches, int runs, int wickets, int catches) {
+        // Initialize identity fields
+        this.name = name;
+        this.jerseyNumber = jerseyNumber;
+        this.role = role;
+        this.team = team;
+
+        // Initialize performance statistics
+        this.matches = matches;
+        this.runs = runs;
+        this.wickets = wickets;
+        this.catches = catches;
+    }
 }
