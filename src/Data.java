@@ -191,6 +191,15 @@ class AllRounder extends Player {
         super(name, jersey, Role.AllRounder, team, matches, runs, wickets, catches);
     }
 }
+/**
+ * Represents a Wicketkeeper player, a fielding specialist who also bats.
+ * Wickets are automatically set to 0 since they do not bowl.
+ */
+class Wicketkeeper extends Player {
+    public Wicketkeeper(String name, int jersey, Team team, int matches, int runs, int catches) {
+        super(name, jersey, Role.Wicketkeeper, team, matches, runs, 0, catches);
+    }
+}
 
 /**SS
  * Manages all cricket-related data in the application, including teams and players.
