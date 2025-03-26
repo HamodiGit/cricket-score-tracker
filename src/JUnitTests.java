@@ -427,75 +427,65 @@ public class JUnitTests {
     }
 
     //Test 7: Testing `displayPlayerStat()` for various scenarios.
-        /**
-         * Tests that `displayPlayerStat()` correctly displays stats for a valid player.
-         *
-         * @author Zonaira Omar
-         * @version 1.0
-         * @email zonaira.omar@ucalgary.ca
-         */
-        @Test
-        public void testDisplayPlayerStat_ValidPlayer() {
-            // Given: A team and a player with known stats
-            Data.addTeam("India", 10);
-            String playerName = "Virat Kohli";
-            String teamName = "India";
-            int runs = 12000;
+    /**
+     * Tests that `displayPlayerStat()` correctly displays stats for a valid player.
+     *
+     * @author Zonaira Omar
+     * @version 1.0
+     * @email zonaira.omar@ucalgary.ca
+     */
+    @Test
+    public void testDisplayPlayerStat_ValidPlayer() {
+        data.addTeam("India", 10);
+        String playerName = "Virat Kohli";
+        String teamName = "India";
+        int runs = 12000;
 
-            // Add player with predefined statistics
-            Data.addPlayer(playerName, teamName, "Batsman", 18, 254, runs, 10, 5);
+        data.addPlayer(playerName, teamName, Role.Batsman, 18, 254, runs, 10, 5);
 
-            // When: Retrieving the player's runs stat
-            String expectedOutput = "Player " + playerName + " in " + teamName + " has " + runs + " Runs Scored.";
-            assertConsoleOutput(() -> Data.displayPlayerStat(playerName, teamName, Data.getStatRuns()), expectedOutput);
-        }
+        String expectedOutput = playerName + " in " + teamName + " has " + runs + " Runs";
+        assertConsoleOutput(() -> data.displayPlayerStat(playerName, teamName, "Runs"), expectedOutput);
+    }
 
-        /**
-         * Tests that `displayPlayerStat()` correctly handles a non-existent player.
-         *
-         * @author Zonaira Omar
-         * @version 1.0
-         * @email zonaira.omar@ucalgary.ca
-         */
-        @Test
-        public void testDisplayPlayerStat_InvalidPlayer() {
-            // Given: A team exists but the player does not
-            Data.addTeam("India", 10);
-            String playerName = "MS Dhoni";
-            String teamName = "India";
+    /**
+     * Tests that `displayPlayerStat()` correctly handles a non-existent player.
+     *
+     * @author Zonaira Omar
+     * @version 1.0
+     * @email zonaira.omar@ucalgary.ca
+     */
+    @Test
+    public void testDisplayPlayerStat_InvalidPlayer() {
+        data.addTeam("India", 10);
+        String playerName = "MS Dhoni";
+        String teamName = "India";
 
-            // When: Attempting to retrieve stats for a non-existent player
-            String expectedMessage = "Player " + playerName + " does not exist in " + teamName + "!";
-            assertConsoleOutput(() -> Data.displayPlayerStat(playerName, teamName, Data.getStatRuns()), expectedMessage);
-        }
+        String expectedMessage = "Player " + playerName + " does not exist in " + teamName + "!";
+        assertConsoleOutput(() -> data.displayPlayerStat(playerName, teamName, "Runs"), expectedMessage);
+    }
 
-        /**
-         * Tests that `displayPlayerStat()` correctly differentiates between players with the same name in different teams.
-         *
-         * @author Zonaira Omar
-         * @version 1.0
-         * @email zonaira.omar@ucalgary.ca
-         */
-        @Test
-        public void testDisplayPlayerStat_SameNameDifferentTeams() {
-            // Given: Two teams with the same player name
-            Data.addTeam("India", 10);
-            Data.addTeam("Pakistan", 8);
-            String playerName = "Babar Azam";
-            String teamIndia = "India";
-            String teamPakistan = "Pakistan";
+    /**
+     * Tests that `displayPlayerStat()` correctly differentiates between players with the same name in different teams.
+     *
+     * @author Zonaira Omar
+     * @version 1.0
+     * @email zonaira.omar@ucalgary.ca
+     */
+    @Test
+    public void testDisplayPlayerStat_SameNameDifferentTeams() {
+        data.addTeam("India", 10);
+        data.addTeam("Pakistan", 8);
+        String playerName = "Babar Azam";
 
-            // Add player to both teams with different stats
-            Data.addPlayer(playerName, teamIndia, "Batsman", 56, 200, 9000, 5, 3);
-            Data.addPlayer(playerName, teamPakistan, "Batsman", 56, 230, 10500, 8, 6);
+        data.addPlayer(playerName, "India", Role.Batsman, 56, 200, 9000, 5, 3);
+        data.addPlayer(playerName, "Pakistan", Role.Batsman, 56, 230, 10500, 8, 6);
 
-            // When: Retrieving player stats from each team
-            String expectedOutputIndia = "Player " + playerName + " in " + teamIndia + " has 9000 Runs Scored.";
-            assertConsoleOutput(() -> Data.displayPlayerStat(playerName, teamIndia, Data.getStatRuns()), expectedOutputIndia);
+        String expectedOutputIndia = playerName + " in India has 9000 Runs";
+        assertConsoleOutput(() -> data.displayPlayerStat(playerName, "India", "Runs"), expectedOutputIndia);
 
-            String expectedOutputPakistan = "Player " + playerName + " in " + teamPakistan + " has 10500 Runs Scored.";
-            assertConsoleOutput(() -> Data.displayPlayerStat(playerName, teamPakistan, Data.getStatRuns()), expectedOutputPakistan);
-        }
+        String expectedOutputPakistan = playerName + " in Pakistan has 10500 Runs";
+        assertConsoleOutput(() -> data.displayPlayerStat(playerName, "Pakistan", "Runs"), expectedOutputPakistan);
+    }
 
     //Test 8: Testing `updatePlayerStats()` for various scenarios.
         /**
