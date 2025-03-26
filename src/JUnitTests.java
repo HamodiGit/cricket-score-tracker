@@ -217,28 +217,25 @@ public class JUnitTests {
     }
 
     //Test 2: Testing `formatPlayerKey()` for a valid input.
-        /**
-         * This test is necessary because `formatPlayerKey()` is private,
-         * and cannot be accessed directly. Instead, we use the public getter
-         * `getFormattedPlayerKey()` for controlled access.
-         *
-         * @author Zonaira Omar
-         * @version 1.0
-         * @email zonaira.omar@ucalgary.ca
-         */
-        @Test
-        public void testFormatPlayerKey() {
-            // Given: Valid player name and team name
-            String playerName = "Virat Kohli";
-            String teamName = "India";
-            String expectedKey = "Virat Kohli|India";
+    /**
+     * Tests that Player objects with the same jersey number and team are considered equal.
+     * This replaces the need for formatPlayerKey().
+     *
+     * @author Zonaira Omar
+     * @version 2.0
+     * @email zonaira.omar@ucalgary.ca
+     */
+    @Test
+    public void testPlayerEqualityByTeamAndJersey() {
+        Team team = new Team("India", 10);
 
-            // When: Calling the formatPlayerKey method via the public getter
-            String actualKey = Data.getFormattedPlayerKey(playerName, teamName);
+        // Two players with same name, jersey, and team
+        Player p1 = new Batsman("Virat Kohli", 18, team, 250, 12000, 100);
+        Player p2 = new Batsman("Virat Kohli", 18, team, 250, 12000, 100);
 
-            // Then: Verify that the formatted key matches the expected output
-            assertEquals(expectedKey, actualKey, "The formatted player key should be in the format 'PlayerName|TeamName'.");
-        }
+        assertEquals(p1, p2, "Players with the same team and jersey number should be equal.");
+        assertEquals(p1.hashCode(), p2.hashCode(), "Hash codes must match if players are equal.");
+    }
 
     //Test 3: Testing `addTeam()` for both valid and invalid cases.
         /**
