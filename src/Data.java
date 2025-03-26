@@ -284,6 +284,21 @@ abstract class Player implements Comparable<Player>, StatTracking {
         return Objects.hash(jerseyNumber, team);
     }
 
+    /**
+     * Returns a formatted string representation of the player,
+     * including their name, role, jersey number, and statistics.
+     *
+     * @return Readable string representing the player's data.
+     *
+     * @author Zonaira Omar
+     * @version 1.0
+     * @email zonaira.omar@ucalgary.ca
+     */
+    @Override
+    public String toString() {
+        return String.format("%s (%s) [Jersey: %d, Matches: %d, Runs: %d, Wickets: %d, Catches: %d]",
+                name, role, jerseyNumber, matches, runs, wickets, catches);
+    }
 }
 
 //ZOHAIB
