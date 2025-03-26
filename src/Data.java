@@ -164,6 +164,28 @@ abstract class Player implements Comparable<Player>, StatTracking {
      * @email zonaira.omar@ucalgary.ca
      */
     public Role getRole() { return role; }
+
+    /**
+     * Updates a specific statistical field for the player.
+     * Accepts the stat name as a string and increments its current value.
+     *
+     * @param stat  The name of the stat to update.
+     * @param value The value to add to the existing stat.
+     *
+     * @author Zonaira Omar
+     * @version 1.0
+     * @email zonaira.omar@ucalgary.ca
+     */
+    public void updateStat(String stat, int value) {
+        // Update the appropriate stat based on the string identifier
+        switch (stat) {
+            case "Matches" -> matches += value;  // Add to matches played
+            case "Runs" -> runs += value;        // Add to total runs
+            case "Wickets" -> wickets += value;  // Add to wickets taken
+            case "Catches" -> catches += value;  // Add to catches taken
+        }
+    }
+
 }
 
 //ZOHAIB
