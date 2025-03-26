@@ -1,5 +1,5 @@
-//Muhammad Ahmad 30239993 TUT02, Zonaira Omar 30215560 TUT14, Muhammad Zohaib Talat 30257908, TUT02
-//Date: 06-March-2025
+//Muhammad Ahmad 30239993 TUT02, Zonaira Omar 30215560 TUT14, Muhammad Zohaib Talat 30257908 TUT02
+//Date: 28-March-2025
 import static org.junit.jupiter.api.Assertions.*;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -9,6 +9,11 @@ import java.io.PrintStream;
 import java.util.Scanner;
 import java.util.Map;
 import java.util.List;
+import java.util.HashMap;
+import java.io.IOException;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.io.InputStream;
 
 /**
  * JUnit test cases for the cricket team management system.
@@ -18,10 +23,11 @@ import java.util.List;
  *
  * @author Muhammad Ahmad, Muhammad Zohaib Talat, Zonaira Omar
  * @version 1.0
- * @email ahmad.ahmad1@ucalgary.ca, muhammadzohaib.talat@ucalgary.ca, zonaira.omar@ucalgary.ca
+ *   8@email ahmad.ahmad1@ucalgary.ca, muhammadzohaib.talat@ucalgary.ca, zonaira.omar@ucalgary.ca
  */
 
 public class JUnitTests {
+    private Data data;
     /**
      * Resets all data before each test case.
      * Ensures that tests run in isolation without interference
@@ -32,8 +38,9 @@ public class JUnitTests {
      * @email zonaira.omar@ucalgary.ca
      */
     @BeforeEach
-    public void resetData() {
-        Data.clearAll(); // Resets all stored team and player data before each test case
+    public void setUp() {
+        data = new Data();
+        data.clearAll(); // Resets all stored team and player data before each test case
     }
 
     /**
@@ -107,25 +114,6 @@ public class JUnitTests {
             // Restore System.out to prevent side effects
             System.setOut(originalOut);
         }
-    }
-
-    /**
-     * Helper method to emulate user input in test cases.
-     *
-     * @param input The simulated user input as a string.
-     * @param methodToTest The method to be executed with the simulated input.
-     *
-     * @author Zonaira Omar
-     * @version 1.0
-     * @email zonaira.omar@ucalgary.ca
-     */
-    private void simulateUserInput(String input, Runnable methodToTest) {
-        // Redirect System.in to emulate user input
-        ByteArrayInputStream inputStream = new ByteArrayInputStream(input.getBytes());
-        System.setIn(inputStream);
-
-        // Run the method that depends on user input
-        methodToTest.run();
     }
 
     // Test 1: Testing both functions in Main.java with valid and invalid inputs to see expected responses & ensuring they accept valid input and return expected output
