@@ -565,91 +565,73 @@ public class JUnitTests {
         assertEquals(11200, pakistanBabar.getStat("Runs"), "Pakistan's Babar Azam runs should be updated correctly.");
     }
     //Test 9: Testing `deletePlayer()` for various scenarios.
-        /**
-         * Tests that `deletePlayer()` correctly removes a player from the system.
-         *
-         * @author Zonaira Omar
-         * @version 1.0
-         * @email zonaira.omar@ucalgary.ca
-         */
-        @Test
-        public void testDeletePlayer_ValidPlayer() {
-            // Given: A team and a player exist
-            Data.addTeam("India", 10);
-            String playerName = "Virat Kohli";
-            String teamName = "India";
+    /**
+     * Tests that `deletePlayer()` correctly removes a player from the system.
+     *
+     * @author Zonaira Omar
+     * @version 1.0
+     * @email zonaira.omar@ucalgary.ca
+     */
+    @Test
+    public void testDeletePlayer_ValidPlayer() {
+        data.addTeam("India", 10);
+        String playerName = "Virat Kohli";
+        String teamName = "India";
 
-            // Add player with predefined statistics
-            Data.addPlayer(playerName, teamName, "Batsman", 18, 254, 12000, 10, 5);
+        data.addPlayer(playerName, teamName, Role.Batsman, 18, 254, 12000, 10, 5);
+        Player player = data.getTeam(teamName).getPlayerByName(playerName);
+        assertNotNull(player, "Player should exist before deletion.");
 
-            // Ensure player exists before deletion
-            String playerKey = Data.getFormattedPlayerKey(playerName, teamName);
-            assertTrue(Data.getPlayerStats().containsKey(playerKey), "Player should exist before deletion.");
+        data.deletePlayer(playerName, teamName);
 
-            // When: Deleting the player
-            Data.deletePlayer(playerName, teamName);
+        player = data.getTeam(teamName).getPlayerByName(playerName);
+        assertNull(player, "Player should not exist after deletion.");
+    }
 
-            // Then: Verify that the player is fully removed from the system
-            assertFalse(Data.getPlayerStats().containsKey(playerKey), "Player should not exist after deletion.");
-            assertFalse(Data.getTeamPlayers().get(teamName).contains(playerKey), "Player should be removed from the team.");
-        }
+    /**
+     * Tests that `deletePlayer()` correctly handles an attempt to remove a non-existent player.
+     *
+     * @author Zonaira Omar
+     * @version 1.0
+     * @email zonaira.omar@ucalgary.ca
+     */
+    @Test
+    public void testDeletePlayer_InvalidPlayer() {
+        data.addTeam("India", 10);
+        String playerName = "MS Dhoni";
+        String teamName = "India";
 
-        /**
-         * Tests that `deletePlayer()` correctly handles an attempt to remove a non-existent player.
-         *
-         * @author Zonaira Omar
-         * @version 1.0
-         * @email zonaira.omar@ucalgary.ca
-         */
-        @Test
-        public void testDeletePlayer_InvalidPlayer() {
-            // Given: A team exists but no players are added
-            Data.addTeam("India", 10);
-            String playerName = "MS Dhoni";
-            String teamName = "India";
+        String expectedMessage = "Player " + playerName + " does not exist in " + teamName + "!";
+        assertConsoleOutput(() -> data.deletePlayer(playerName, teamName), expectedMessage);
+    }
 
-            // When: Attempting to delete a non-existent player
-            String expectedMessage = "Player " + playerName + " does not exist in " + teamName + "!";
-            assertConsoleOutput(() -> Data.deletePlayer(playerName, teamName), expectedMessage);
-        }
+    /**
+     * Tests that `deletePlayer()` correctly differentiates between players with the same name in different teams.
+     *
+     * @author Zonaira Omar
+     * @version 1.0
+     * @email zonaira.omar@ucalgary.ca
+     */
+    @Test
+    public void testDeletePlayer_SameNameDifferentTeams() {
+        data.addTeam("India", 10);
+        data.addTeam("Pakistan", 8);
+        String playerName = "Babar Azam";
 
-        /**
-         * Tests that `deletePlayer()` correctly differentiates between players with the same name in different teams.
-         *
-         * @author Zonaira Omar
-         * @version 1.0
-         * @email zonaira.omar@ucalgary.ca
-         */
-        @Test
-        public void testDeletePlayer_SameNameDifferentTeams() {
-            // Given: Two teams with the same player name
-            Data.addTeam("India", 10);
-            Data.addTeam("Pakistan", 8);
-            String playerName = "Babar Azam";
-            String teamIndia = "India";
-            String teamPakistan = "Pakistan";
+        data.addPlayer(playerName, "India", Role.Batsman, 56, 200, 9000, 5, 3);
+        data.addPlayer(playerName, "Pakistan", Role.Batsman, 56, 230, 10500, 8, 6);
 
-            // Add player to both teams with different stats
-            Data.addPlayer(playerName, teamIndia, "Batsman", 56, 200, 9000, 5, 3);
-            Data.addPlayer(playerName, teamPakistan, "Batsman", 56, 230, 10500, 8, 6);
+        // Assert both players exist
+        assertNotNull(data.getTeam("India").getPlayerByName(playerName), "India's Babar Azam should exist before deletion.");
+        assertNotNull(data.getTeam("Pakistan").getPlayerByName(playerName), "Pakistan's Babar Azam should exist before deletion.");
 
-            // Ensure both players exist before deletion
-            String playerKeyIndia = Data.getFormattedPlayerKey(playerName, teamIndia);
-            String playerKeyPakistan = Data.getFormattedPlayerKey(playerName, teamPakistan);
-            assertTrue(Data.getPlayerStats().containsKey(playerKeyIndia), "India's Babar Azam should exist before deletion.");
-            assertTrue(Data.getPlayerStats().containsKey(playerKeyPakistan), "Pakistan's Babar Azam should exist before deletion.");
+        // Delete from Pakistan
+        data.deletePlayer(playerName, "Pakistan");
 
-            // When: Deleting Babar Azam from Pakistan
-            Data.deletePlayer(playerName, teamPakistan);
-
-            // Then: Only Pakistan's Babar Azam should be removed
-            assertFalse(Data.getPlayerStats().containsKey(playerKeyPakistan), "Pakistan's Babar Azam should be deleted.");
-            assertTrue(Data.getPlayerStats().containsKey(playerKeyIndia), "India's Babar Azam should remain.");
-
-            // Verify the player is removed from teamPlayers list
-            assertFalse(Data.getTeamPlayers().get(teamPakistan).contains(playerKeyPakistan), "Pakistan's Babar Azam should be removed from the team.");
-            assertTrue(Data.getTeamPlayers().get(teamIndia).contains(playerKeyIndia), "India's Babar Azam should still be in the team.");
-        }
+        // Check player removed from Pakistan only
+        assertNull(data.getTeam("Pakistan").getPlayerByName(playerName), "Pakistan's Babar Azam should be deleted.");
+        assertNotNull(data.getTeam("India").getPlayerByName(playerName), "India's Babar Azam should remain.");
+    }
 
     //Test 10: Testing `displayTopPlayers()` for various scenarios.
         /**
