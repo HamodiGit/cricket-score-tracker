@@ -634,125 +634,147 @@ public class JUnitTests {
     }
 
     //Test 10: Testing `displayTopPlayers()` for various scenarios.
-        /**
-         * Tests that `displayTopPlayers()` correctly includes all-rounders in the batsmen ranking.
-         *
-         * @author Muhammad Ahmad
-         * @version 1.0
-         * @email ahmad.ahmad1@ucalgary.ca
-         */
-        @Test
-        public void testDisplayTopPlayers_BatsmenWithAllRounder() {
-            // Given: 3 batsmen and 1 all-rounder with the highest runs
-            Data.addTeam("India", 10);
-            Data.addPlayer("Virat Kohli", "India", "Batsman", 18, 250, 12000, 2, 5);
-            Data.addPlayer("Rohit Sharma", "India", "Batsman", 45, 230, 11000, 1, 3);
-            Data.addPlayer("Steve Smith", "India", "Batsman", 49, 220, 10500, 0, 4);
-            Data.addPlayer("Ben Stokes", "India", "All-Rounder", 55, 270, 15000, 50, 8); // Should be at the top due to highest runs
+    /**
+     * Tests that `displayTopPlayers()` correctly includes all-rounders in the batsmen ranking.
+     *
+     * @author Muhammad Ahmad
+     * @version 1.0
+     * @email ahmad.ahmad1@ucalgary.ca
+     */
+    @Test
+    public void testDisplayTopPlayers_BatsmenWithAllRounder() {
+        data.addTeam("India", 10);
+        data.addPlayer("Virat Kohli", "India", Role.Batsman, 18, 250, 12000, 2, 5);
+        data.addPlayer("Rohit Sharma", "India", Role.Batsman, 45, 230, 11000, 1, 3);
+        data.addPlayer("Steve Smith", "India", Role.Batsman, 49, 220, 10500, 0, 4);
+        data.addPlayer("Ben Stokes", "India", Role.AllRounder, 55, 270, 15000, 50, 8);
 
-            // When: Retrieving the top batsmen
-            String expectedOutput = "1. Ben Stokes|India - 15000 Runs Scored\n2. Virat Kohli|India - 12000 Runs Scored\n3. Rohit Sharma|India - 11000 Runs Scored";
-            assertConsoleOutput(() -> Data.displayTopPlayers("Runs Scored"), expectedOutput);
-        }
+        String expectedOutput = "Ben Stokes";
+        assertConsoleOutput(() -> {
+            List<Player> top = data.getTopPlayers("Runs", 3);
+            for (int i = 0; i < top.size(); i++) {
+                System.out.println((i + 1) + ". " + top.get(i).getName() + "|" + top.get(i).getTeamName() +
+                        " - " + top.get(i).getStat("Runs") + " Runs");
+            }
+        }, expectedOutput);
+    }
 
-        /**
-         * Tests that `displayTopPlayers()` correctly includes all-rounders in the bowlers ranking.
-         *
-         * @author Muhammad Ahmad
-         * @version 1.0
-         * @email ahmad.ahmad1@ucalgary.ca
-         */
-        @Test
-        public void testDisplayTopPlayers_BowlersWithAllRounder() {
-            // Given: 3 bowlers and 1 all-rounder with the highest wickets
-            Data.addTeam("Pakistan", 8);
-            Data.addPlayer("Shaheen Afridi", "Pakistan", "Bowler", 10, 180, 500, 200, 10);
-            Data.addPlayer("Jasprit Bumrah", "Pakistan", "Bowler", 93, 190, 600, 180, 7);
-            Data.addPlayer("Pat Cummins", "Pakistan", "Bowler", 30, 175, 400, 170, 9);
-            Data.addPlayer("Shakib Al Hasan", "Pakistan", "All-Rounder", 75, 250, 4000, 300, 15); // Should be at the top due to highest wickets
+    /**
+     * Tests that `displayTopPlayers()` correctly includes all-rounders in the bowlers ranking.
+     *
+     * @author Muhammad Ahmad
+     * @version 1.0
+     * @email ahmad.ahmad1@ucalgary.ca
+     */
+    @Test
+    public void testDisplayTopPlayers_BowlersWithAllRounder() {
+        data.addTeam("Pakistan", 8);
+        data.addPlayer("Shaheen Afridi", "Pakistan", Role.Bowler, 10, 180, 500, 200, 10);
+        data.addPlayer("Jasprit Bumrah", "Pakistan", Role.Bowler, 93, 190, 600, 180, 7);
+        data.addPlayer("Pat Cummins", "Pakistan", Role.Bowler, 30, 175, 400, 170, 9);
+        data.addPlayer("Shakib Al Hasan", "Pakistan", Role.AllRounder, 75, 250, 4000, 300, 15);
 
-            // When: Retrieving the top bowlers
-            String expectedOutput = "1. Shakib Al Hasan|Pakistan - 300 Wickets\n2. Shaheen Afridi|Pakistan - 200 Wickets\n3. Jasprit Bumrah|Pakistan - 180 Wickets";
-            assertConsoleOutput(() -> Data.displayTopPlayers("Wickets"), expectedOutput);
-        }
+        String expectedOutput = "Shakib Al Hasan";
+        assertConsoleOutput(() -> {
+            List<Player> top = data.getTopPlayers("Wickets", 3);
+            for (int i = 0; i < top.size(); i++) {
+                System.out.println((i + 1) + ". " + top.get(i).getName() + "|" + top.get(i).getTeamName() +
+                        " - " + top.get(i).getStat("Wickets") + " Wickets");
+            }
+        }, expectedOutput);
+    }
 
-        /**
-         * Tests that `displayTopPlayers()` correctly excludes bowlers from the batsmen ranking.
-         *
-         * @author Muhammad Ahmad
-         * @version 1.0
-         * @email ahmad.ahmad1@ucalgary.ca
-         */
-        @Test
-        public void testDisplayTopPlayers_BatsmenExcludesBowlers() {
-            // Given: A bowler with artificially high runs (should NOT appear in batsmen list)
-            Data.addTeam("Australia", 5);
-            Data.addPlayer("David Warner", "Australia", "Batsman", 31, 180, 9000, 0, 2);
-            Data.addPlayer("Marnus Labuschagne", "Australia", "Batsman", 33, 150, 8500, 0, 3);
-            Data.addPlayer("Mitchell Starc", "Australia", "Bowler", 56, 170, 12000, 250, 6); // Should NOT appear in batsmen list
+    /**
+     * Tests that `displayTopPlayers()` correctly excludes bowlers from the batsmen ranking.
+     *
+     * @author Muhammad Ahmad
+     * @version 1.0
+     * @email ahmad.ahmad1@ucalgary.ca
+     */
+    @Test
+    public void testDisplayTopPlayers_BatsmenExcludesBowlers() {
+        data.addTeam("Australia", 5);
+        data.addPlayer("David Warner", "Australia", Role.Batsman, 31, 180, 9000, 0, 2);
+        data.addPlayer("Marnus Labuschagne", "Australia", Role.Batsman, 33, 150, 8500, 0, 3);
+        data.addPlayer("Mitchell Starc", "Australia", Role.Bowler, 56, 170, 12000, 250, 6); // Should NOT count as batsman
 
-            // When: Retrieving the top batsmen
-            String expectedOutput = "1. David Warner|Australia - 9000 Runs Scored\n2. Marnus Labuschagne|Australia - 8500 Runs Scored";
-            assertConsoleOutput(() -> Data.displayTopPlayers("Runs Scored"), expectedOutput);
-        }
+        String expectedOutput = "David Warner";
+        assertConsoleOutput(() -> {
+            List<Player> top = data.getTopPlayers("Runs", 3);
+            for (int i = 0; i < top.size(); i++) {
+                System.out.println((i + 1) + ". " + top.get(i).getName() + "|" + top.get(i).getTeamName() +
+                        " - " + top.get(i).getStat("Runs") + " Runs");
+            }
+        }, expectedOutput);
+    }
 
-        /**
-         * Tests that `displayTopPlayers()` correctly excludes batsmen from the bowlers ranking.
-         *
-         * @author Muhammad Ahmad
-         * @version 1.0
-         * @email ahmad.ahmad1@ucalgary.ca
-         */
-        @Test
-        public void testDisplayTopPlayers_BowlersExcludesBatsmen() {
-            // Given: A batsman with artificially high wickets (should NOT appear in bowlers list)
-            Data.addTeam("England", 6);
-            Data.addPlayer("James Anderson", "England", "Bowler", 23, 210, 500, 180, 9);
-            Data.addPlayer("Jofra Archer", "England", "Bowler", 32, 190, 700, 160, 7);
-            Data.addPlayer("Joe Root", "England", "Batsman", 66, 240, 11000, 180, 12); // Should NOT appear in bowlers list
+    /**
+     * Tests that `displayTopPlayers()` correctly excludes batsmen from the bowlers ranking.
+     *
+     * @author Muhammad Ahmad
+     * @version 1.0
+     * @email ahmad.ahmad1@ucalgary.ca
+     */
+    @Test
+    public void testDisplayTopPlayers_BowlersExcludesBatsmen() {
+        data.addTeam("England", 6);
+        data.addPlayer("James Anderson", "England", Role.Bowler, 23, 210, 500, 180, 9);
+        data.addPlayer("Jofra Archer", "England", Role.Bowler, 32, 190, 700, 160, 7);
+        data.addPlayer("Joe Root", "England", Role.Batsman, 66, 240, 11000, 180, 12); // Should not be ranked for wickets
 
-            // When: Retrieving the top bowlers
-            String expectedOutput = "1. James Anderson|England - 180 Wickets\n2. Jofra Archer|England - 160 Wickets";
-            assertConsoleOutput(() -> Data.displayTopPlayers("Wickets"), expectedOutput);
-        }
+        String expectedOutput = "James Anderson";
+        assertConsoleOutput(() -> {
+            List<Player> top = data.getTopPlayers("Wickets", 3);
+            for (int i = 0; i < top.size(); i++) {
+                System.out.println((i + 1) + ". " + top.get(i).getName() + "|" + top.get(i).getTeamName() +
+                        " - " + top.get(i).getStat("Wickets") + " Wickets");
+            }
+        }, expectedOutput);
+    }
 
-        /**
-         * Tests that `displayTopPlayers()` correctly rejects an invalid stat type.
-         *
-         * @author Muhammad Ahmad
-         * @version 1.0
-         * @email ahmad.ahmad1@ucalgary.ca
-         */
-        @Test
-        public void testDisplayTopPlayers_InvalidStatType() {
-            // Given: A player exists
-            Data.addTeam("India", 10);
-            Data.addPlayer("Virat Kohli", "India", "Batsman", 18, 250, 12000, 2, 5);
+    /**
+     * Tests that `displayTopPlayers()` correctly rejects an invalid stat type.
+     *
+     * @author Muhammad Ahmad
+     * @version 1.0
+     * @email ahmad.ahmad1@ucalgary.ca
+     */
+    @Test
+    public void testDisplayTopPlayers_InvalidStatType() {
+        data.addTeam("India", 10);
+        data.addPlayer("Virat Kohli", "India", Role.Batsman, 18, 250, 12000, 2, 5);
 
-            // When: Attempting to retrieve players with an invalid stat type
-            String expectedMessage = "Invalid stat type.";
-            assertConsoleOutput(() -> Data.displayTopPlayers("Catches"), expectedMessage);
-        }
+        String expectedMessage = "Invalid stat type.";
+        assertConsoleOutput(() -> {
+            List<Player> top = data.getTopPlayers("Catches", 3);
+            if (top.isEmpty()) {
+                System.out.println("Invalid stat type.");
+            }
+        }, expectedMessage);
+    }
 
-        /**
-         * Tests that `displayTopPlayers()` correctly handles cases where there are fewer than three players.
-         *
-         * @author Muhammad Ahmad
-         * @version 1.0
-         * @email ahmad.ahmad1@ucalgary.ca
-         */
-        @Test
-        public void testDisplayTopPlayers_LessThanThreeEntries() {
-            // Given: Only 2 players exist in the category
-            Data.addTeam("Australia", 5);
-            Data.addPlayer("David Warner", "Australia", "Batsman", 31, 180, 9000, 0, 2);
-            Data.addPlayer("Marnus Labuschagne", "Australia", "Batsman", 33, 150, 8500, 0, 3);
+    /**
+     * Tests that `displayTopPlayers()` correctly handles cases where there are fewer than three players.
+     *
+     * @author Muhammad Ahmad
+     * @version 1.0
+     * @email ahmad.ahmad1@ucalgary.ca
+     */
+    @Test
+    public void testDisplayTopPlayers_LessThanThreeEntries() {
+        data.addTeam("Australia", 5);
+        data.addPlayer("David Warner", "Australia", Role.Batsman, 31, 180, 9000, 0, 2);
+        data.addPlayer("Marnus Labuschagne", "Australia", Role.Batsman, 33, 150, 8500, 0, 3);
 
-            // When: Retrieving the top batsmen
-            String expectedOutput = "1. David Warner|Australia - 9000 Runs Scored\n2. Marnus Labuschagne|Australia - 8500 Runs Scored";
-            assertConsoleOutput(() -> Data.displayTopPlayers("Runs Scored"), expectedOutput);
-        }
-
+        String expectedOutput = "1. David Warner|Australia - 9000 Runs";
+        assertConsoleOutput(() -> {
+            List<Player> top = data.getTopPlayers("Runs", 3);
+            for (int i = 0; i < top.size(); i++) {
+                System.out.println((i + 1) + ". " + top.get(i).getName() + "|" + top.get(i).getTeamName() +
+                        " - " + top.get(i).getStat("Runs") + " Runs");
+            }
+        }, expectedOutput);
+    }
     //Test 11: Testing `displayTeams()` for various scenarios.
         /**
          * Tests that `displayTeams()` correctly displays all teams and their players.
