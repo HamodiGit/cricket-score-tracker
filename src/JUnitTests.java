@@ -238,47 +238,47 @@ public class JUnitTests {
     }
 
     //Test 3: Testing `addTeam()` for both valid and invalid cases.
-        /**
-         * Tests the successful addition of a team.
-         *
-         * @author Zonaira Omar
-         * @version 1.0
-         * @email zonaira.omar@ucalgary.ca
-         */
-        @Test
-        public void testAddTeamSuccess() {
-            // Given: A new team "India"
-            Data.addTeam("India", 10);
+    /**
+     * Tests the successful addition of a team.
+     *
+     * @author Zonaira Omar
+     * @version 1.0
+     * @email zonaira.omar@ucalgary.ca
+     */
+    @Test
+    public void testAddTeamSuccess() {
+        // Given: A new team "India"
+        data.addTeam("India", 10);
 
-            // When: Retrieving the list of teams
-            List<String> teams = Data.getTeams();
+        // When: Retrieving all team names
+        List<String> teamNames = data.getAllTeams().stream()
+                .map(Team::getName)
+                .toList();
 
-            // Then: Verify that "India" is in the list
-            assertTrue(teams.contains("India"), "The team 'India' should be added successfully.");
-        }
+        // Then: Verify that "India" is in the list
+        assertTrue(teamNames.contains("India"), "The team 'India' should be added successfully.");
+    }
 
-        /**
-         * Tests that attempting to add a duplicate team does not modify the team list.
-         *
-         * @author Zonaira Omar
-         * @version 1.0
-         * @email zonaira.omar@ucalgary.ca
-         */
-        @Test
-        public void testAddTeamAlreadyExists() {
-            // Given: Adding the team "India" initially
-            Data.addTeam("India", 10);
+    /**
+     * Tests that attempting to add a duplicate team does not modify the team list.
+     *
+     * @author Zonaira Omar
+     * @version 1.0
+     * @email zonaira.omar@ucalgary.ca
+     */
+    @Test
+    public void testAddTeamAlreadyExists() {
+        // Given: Add the team "India"
+        data.addTeam("India", 10);
 
-            // When: Checking the initial team count
-            int sizeBefore = Data.getTeams().size();
+        // When: Get team count before and after adding duplicate
+        int sizeBefore = data.getAllTeams().size();
+        data.addTeam("India", 10);
+        int sizeAfter = data.getAllTeams().size();
 
-            // Attempting to add the same team again
-            Data.addTeam("India", 10);
-
-            // Then: Verify that the number of teams remains unchanged
-            int sizeAfter = Data.getTeams().size();
-            assertEquals(sizeBefore, sizeAfter, "Duplicate team should not be added to the list.");
-        }
+        // Then: Verify no duplicate added
+        assertEquals(sizeBefore, sizeAfter, "Duplicate team should not be added to the list.");
+    }
 
     //Test 4: Testing `updateTeamWins()` for both valid and invalid cases.
         /**
