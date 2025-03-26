@@ -116,54 +116,105 @@ public class JUnitTests {
         }
     }
 
-    // Test 1: Testing both functions in Main.java with valid and invalid inputs to see expected responses & ensuring they accept valid input and return expected output
-        /**
-         * Tests the main method (`Main.main()`) with both valid and invalid inputs.
-         *
-         * @author Zonaira Omar
-         * @version 1.0
-         * @email zonaira.omar@ucalgary.ca
-         */
-        @Test
-        public void testMainMethod() {
-            // Simulate valid input: choosing "8" to exit the program
-            String validInput = "8\n";
-            String invalidInput = "25\n8\n"; // Invalid choice first, then exit
+// Test 1: Testing both functions in Main.java with valid and invalid inputs to see expected responses & ensuring they accept valid input and return expected output and testing main with a custom file parameter
+    /**
+     * Tests the main method (`Main.main()`) with both valid and invalid inputs.
+     *
+     * @author Zonaira Omar
+     * @version 1.0
+     * @email zonaira.omar@ucalgary.ca
+     */
+    @Test
+    public void testMainMethod() {
+        // Simulate valid input to immediately exit
+        String inputToExit = "10\n";  // 10 = Exit
 
-            // Run the test for valid input
-            assertConsoleOutputForMainFunctions(validInput, "Exiting... Thank you for using Cricket Score Tracker!", () -> {
-                Main.main(new String[]{});
-            });
+        assertConsoleOutputForMainFunctions(inputToExit,
+                "Exiting... Thank you for using Cricket Score Tracker!", () -> {
+                    Main.main(new String[]{});
+                });
 
-            // Run the test for invalid input
-            assertConsoleOutputForMainFunctions(invalidInput, "Invalid choice. Please try again.", () -> {
-                Main.main(new String[]{});
-            });
+        // Simulate invalid input followed by exit
+        String invalidThenExit = "25\n10\n";  // Invalid, then exit
+
+        assertConsoleOutputForMainFunctions(invalidThenExit,
+                "Invalid choice. Please try again.", () -> {
+                    Main.main(new String[]{});
+                });
+    }
+
+    /**
+     * Tests that the Main.main method correctly loads data from a CSV
+     * when passed as a startup argument and exits safely.
+     *
+     * @author Muhammad Ahmad
+     * @version 1.0
+     * @email ahmad.ahmad1@ucalgary.ca
+     */
+    @Test
+    void testMain_withCSVStartupArg_loadsDataSuccessfully() throws IOException {
+        // Prepare valid CSV content
+        String csvContent = """
+            TeamName,MatchesWon,PlayerName,Role,Jersey,Matches,Runs,Wickets,Catches
+            India,10,Rohit Sharma,Batsman,45,200,9000,0,45
+            """;
+
+        // Write CSV to a temp file
+        Path tempCSV = Files.createTempFile("startup_test", ".csv");
+        Files.writeString(tempCSV, csvContent);
+
+        // Simulate enough user input to cover menu and exit
+        String simulatedInput = "8\n";  // Simulates: Exit menu
+
+        // Prepare input/output stream redirection
+        InputStream originalIn = System.in;
+        PrintStream originalOut = System.out;
+
+        ByteArrayInputStream inputStream = new ByteArrayInputStream(simulatedInput.getBytes());
+        ByteArrayOutputStream outputStream = new ByteArrayOutputStream();
+
+        System.setIn(inputStream);
+        System.setOut(new PrintStream(outputStream));
+
+        // Run the Main method with the startup argument
+        try {
+            Main.main(new String[]{tempCSV.toString()});
+        } catch (Exception e) {
+            // Safe exit if input runs out, prevent crashing
+        } finally {
+            System.setIn(originalIn);
+            System.setOut(originalOut);
         }
 
-        /**
-         * Tests the `outputMenu` method with both valid and invalid inputs.
-         *
-         * @author Zonaira Omar
-         * @version 1.0
-         * @email zonaira.omar@ucalgary.ca
-         */
-        @Test
-        public void testOutputMenuMethod() {
-            // Simulate valid input: choosing "10" to return to the main menu
-            String validInput = "10\n";
-            String invalidInput = "25\n10\n"; // Invalid choice first, then return
+        // Validate console output
+        String console = outputStream.toString();
+        assertTrue(console.contains("Loading data from startup file"), "Startup file message not found.");
+        assertTrue(console.contains("Data loaded from"), "Load confirmation not found.");
+    }
 
-            // Run the test for valid input
-            assertConsoleOutputForMainFunctions(validInput, "Returning to Main Menu", () -> {
-                Main.outputMenu(new Scanner(System.in));
-            });
+    /**
+     * Tests the `outputMenu` method with both valid and invalid inputs.
+     *
+     * @author Zonaira Omar
+     * @version 1.0
+     * @email zonaira.omar@ucalgary.ca
+     */
+    @Test
+    public void testOutputMenuMethod() {
+        // Simulate valid input: choosing "10" to return to the main menu
+        String validInput = "10\n";
+        String invalidInput = "25\n10\n"; // Invalid choice first, then return
 
-            // Run the test for invalid input
-            assertConsoleOutputForMainFunctions(invalidInput, "Invalid choice. Please try again.", () -> {
-                Main.outputMenu(new Scanner(System.in));
-            });
-        }
+        // Run the test for valid input
+        assertConsoleOutputForMainFunctions(validInput, "Returning to Main Menu", () -> {
+            Main.outputMenu(new Scanner(System.in), data);
+        });
+
+        // Run the test for invalid input
+        assertConsoleOutputForMainFunctions(invalidInput, "Invalid choice. Please try again.", () -> {
+            Main.outputMenu(new Scanner(System.in), data);
+        });
+    }
 
     //Test 2: Testing `formatPlayerKey()` for a valid input.
         /**
