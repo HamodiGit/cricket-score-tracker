@@ -281,48 +281,48 @@ public class JUnitTests {
     }
 
     //Test 4: Testing `updateTeamWins()` for both valid and invalid cases.
-        /**
-         * Tests that `updateTeamWins()` correctly updates the win count for a valid team.
-         *
-         * @author Zonaira Omar
-         * @version 1.0
-         * @email zonaira.omar@ucalgary.ca
-         */
-        @Test
-        public void testUpdateTeamWins_ValidTeam() {
-            // Given: India exists with 10 wins
-            Data.addTeam("India", 10);
-            int newWins = 15;
+    /**
+     * Tests that `updateTeamWins()` correctly updates the win count for a valid team.
+     *
+     * @author Zonaira Omar
+     * @version 1.0
+     * @email zonaira.omar@ucalgary.ca
+     */
+    @Test
+    public void testUpdateTeamWins_ValidTeam() {
+        // Given: India exists with 10 wins
+        data.addTeam("India", 10);
+        int newWins = 15;
 
-            // When: Updating the wins count
-            Data.updateTeamWins("India", newWins);
+        // When: Updating the wins count
+        data.updateTeamWins("India", newWins);
 
-            // Then: The wins should be updated correctly
-            assertEquals(newWins, Data.getTeamWins().get("India"),
-                    "The number of wins should be updated to " + newWins);
-        }
+        // Then: The wins should be updated correctly
+        Team team = data.getTeam("India");
+        assertNotNull(team, "Team 'India' should exist.");
+        assertEquals(newWins, team.getWins(), "The number of wins should be updated to " + newWins);
+    }
 
-        /**
-         * Tests that `updateTeamWins()` handles the case where the team does not exist.
-         *
-         * @author Zonaira Omar
-         * @version 1.0
-         * @email zonaira.omar@ucalgary.ca
-         */
-        @Test
-        public void testUpdateTeamWins_InvalidTeam() {
-            // Given: "Australia" does not exist
-            Data.addTeam("India", 10);
-            String nonExistentTeam = "Australia";
+    /**
+     * Tests that `updateTeamWins()` handles the case where the team does not exist.
+     *
+     * @author Zonaira Omar
+     * @version 1.0
+     * @email zonaira.omar@ucalgary.ca
+     */
+    @Test
+    public void testUpdateTeamWins_InvalidTeam() {
+        // Given: "Australia" does not exist
+        data.addTeam("India", 10);
+        String nonExistentTeam = "Australia";
 
-            // When: Attempting to update a team that does not exist
-            String expectedMessage = "Team does not exist!";
-            assertConsoleOutput(() -> Data.updateTeamWins(nonExistentTeam, 20), expectedMessage);
+        // When: Attempting to update a team that does not exist
+        String expectedMessage = "Team does not exist!";
+        assertConsoleOutput(() -> data.updateTeamWins(nonExistentTeam, 20), expectedMessage);
 
-            // Then: Verify that "Australia" was not added to the team wins map
-            assertFalse(Data.getTeamWins().containsKey(nonExistentTeam),
-                    "Team should not exist in the system.");
-        }
+        // Then: Confirm the team was not added
+        assertNull(data.getTeam(nonExistentTeam), "Team 'Australia' should not exist in the system.");
+    }
 
     //Test 5: Testing `removeTeam()` for both valid and invalid cases.
         /**
