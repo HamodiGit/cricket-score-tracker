@@ -368,65 +368,63 @@ public class JUnitTests {
     }
 
     //Test 6: Testing `addPlayer()` for both valid and invalid cases.
-        /**
-         * Tests that `addPlayer()` correctly adds a player with all details properly recorded.
-         *
-         * @author Zonaira Omar
-         * @version 1.0
-         * @email zonaira.omar@ucalgary.ca
-         */
-        @Test
-        public void testAddPlayer_ValidPlayer() {
-            // Given: A valid team and player details
-            Data.addTeam("India", 10);
-            String playerName = "Virat Kohli";
-            String teamName = "India";
-            String role = "Batsman";
-            int jersey = 18;
-            int matches = 254;
-            int runs = 12000;
-            int wickets = 10;
-            int catches = 5;
+    /**
+     * Tests that `addPlayer()` correctly adds a player with all details properly recorded.
+     *
+     * @author Zonaira Omar
+     * @version 1.0
+     * @email zonaira.omar@ucalgary.ca
+     */
+    @Test
+    public void testAddPlayer_ValidPlayer() {
+        // Given: A valid team and player details
+        data.addTeam("India", 10);
+        String playerName = "Virat Kohli";
+        String teamName = "India";
+        Role role = Role.Batsman;
+        int jersey = 18;
+        int matches = 254;
+        int runs = 12000;
+        int wickets = 10;
+        int catches = 5;
 
-            // When: Adding the player
-            Data.addPlayer(playerName, teamName, role, jersey, matches, runs, wickets, catches);
+        // When: Adding the player
+        data.addPlayer(playerName, teamName, role, jersey, matches, runs, wickets, catches);
 
-            // Then: Verify that the player exists in the correct team
-            String playerKey = Data.getFormattedPlayerKey(playerName, teamName);
-            assertTrue(Data.getTeamPlayers().get(teamName).contains(playerKey), "Player should be added to the team.");
+        // Then: Verify the player was added to the correct team
+        Team team = data.getTeam(teamName);
+        assertNotNull(team, "Team should exist.");
+        Player player = team.getPlayerByName(playerName);
+        assertNotNull(player, "Player should be found in the team.");
+        assertEquals(jersey, player.getJerseyNumber(), "Jersey number should match.");
+        assertEquals(matches, player.getStat("Matches"), "Matches should match.");
+        assertEquals(runs, player.getStat("Runs"), "Runs should match.");
+        assertEquals(0, player.getStat("Wickets"), "Wickets for Batsman should be 0.");
+        assertEquals(catches, player.getStat("Catches"), "Catches should match.");
+    }
 
-            // Verify all player details are correct
-            Map<String, Integer> playerStats = Data.getPlayerStats().get(playerKey);
-            assertNotNull(playerStats, "Player stats should not be null.");
-            assertEquals(jersey, playerStats.get(Data.getStatJersey()), "Jersey number should match.");
-            assertEquals(matches, playerStats.get(Data.getStatMatches()), "Matches played should match.");
-            assertEquals(runs, playerStats.get(Data.getStatRuns()), "Runs scored should match.");
-            assertEquals(wickets, playerStats.get(Data.getStatWickets()), "Wickets should match.");
-            assertEquals(catches, playerStats.get(Data.getStatCatches()), "Catches should match.");
-        }
+    /**
+     * Tests that `addPlayer()` prevents adding a duplicate player in the same team.
+     *
+     * @author Zonaira Omar
+     * @version 1.0
+     * @email zonaira.omar@ucalgary.ca
+     */
+    @Test
+    public void testAddPlayer_DuplicatePlayer() {
+        // Given: A valid team and player details
+        data.addTeam("India", 10);
+        String playerName = "Virat Kohli";
+        String teamName = "India";
+        Role role = Role.Batsman;
 
-        /**
-         * Tests that `addPlayer()` prevents adding a duplicate player in the same team.
-         *
-         * @author Zonaira Omar
-         * @version 1.0
-         * @email zonaira.omar@ucalgary.ca
-         */
-        @Test
-        public void testAddPlayer_DuplicatePlayer() {
-            // Given: A valid team and player details
-            Data.addTeam("India", 10);
-            String playerName = "Virat Kohli";
-            String teamName = "India";
-            String role = "Batsman";
+        // Add the player once
+        data.addPlayer(playerName, teamName, role, 18, 254, 12000, 10, 5);
 
-            // Adding the player once
-            Data.addPlayer(playerName, teamName, role, 18, 254, 12000, 10, 5);
-
-            // When: Attempting to add the same player again with different stats
-            String expectedMessage = "Player already exists in team " + teamName + "!";
-            assertConsoleOutput(() -> Data.addPlayer(playerName, teamName, role, 18, 255, 12100, 11, 6), expectedMessage);
-        }
+        // When: Attempting to add the same player again
+        String expectedMessage = "Player already exists in team " + teamName + "!";
+        assertConsoleOutput(() -> data.addPlayer(playerName, teamName, role, 18, 255, 12100, 11, 6), expectedMessage);
+    }
 
     //Test 7: Testing `displayPlayerStat()` for various scenarios.
         /**
