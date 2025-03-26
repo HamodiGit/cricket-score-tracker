@@ -268,6 +268,22 @@ abstract class Player implements Comparable<Player>, StatTracking {
         return jerseyNumber == player.jerseyNumber && team.equals(player.team);
     }
 
+    /**
+     * Generates a hash code for this player.
+     * Consistent with {@link #equals(Object)}, the hash is based on
+     * the jersey number and team to ensure reliable behavior in hash-based collections.
+     *
+     * @return Hash code of the player.
+     *
+     * @author Zonaira Omar
+     * @version 1.0
+     * @email zonaira.omar@ucalgary.ca
+     */
+    @Override
+    public int hashCode() {
+        return Objects.hash(jerseyNumber, team);
+    }
+
 }
 
 //ZOHAIB
