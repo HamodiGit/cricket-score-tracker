@@ -207,6 +207,28 @@ abstract class Player implements Comparable<Player>, StatTracking {
         };
     }
 
+    /**
+     * Compares this player to another player for sorting purposes.
+     * Players are first compared by their team name alphabetically,
+     * and then by their jersey number numerically.
+     *
+     * @param other The other player to compare to.
+     * @return A negative integer, zero, or a positive integer as this player
+     *         is less than, equal to, or greater than the specified player.
+     *
+     * @author Zonaira Omar
+     * @version 1.0
+     * @email zonaira.omar@ucalgary.ca
+     */
+    @Override
+    public int compareTo(Player other) {
+        // First sort by team name alphabetically,
+        // then by jersey number if teams are the same
+        return Comparator.comparing(Player::getTeamName)
+                .thenComparingInt(Player::getJerseyNumber)
+                .compare(this, other);
+    }
+
 }
 
 //ZOHAIB
