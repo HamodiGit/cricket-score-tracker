@@ -326,6 +326,15 @@ class Team implements Comparable<Team> {
         Team team = (Team) obj;
         return name.equalsIgnoreCase(team.name);
     }
+    /**
+     * Generates a hash code for this team, consistent with {@link #equals(Object)}.
+     * Uses the lowercase version of the team name for case-insensitive matching.
+     * @return Hash code based on team name.
+     */
+    @Override
+    public int hashCode() {
+        return Objects.hash(name.toLowerCase());
+    }
 }
 /**SS
  * Manages all cricket-related data in the application, including teams and players.
