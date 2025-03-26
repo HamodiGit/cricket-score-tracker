@@ -231,11 +231,13 @@ class Team implements Comparable<Team> {
      * @param name The name of the team (e.g., "India")
      * @param wins The number of matches the team has already won
      */
+
     public Team(String name, int wins) {
         this.name = name;
         this.wins = wins;
         this.players = new ArrayList<>();
     }
+
     /**
      * Retrieves the name of the team.
      * @return The team name.
@@ -243,6 +245,7 @@ class Team implements Comparable<Team> {
     public String getName() {
         return name;
     }
+
     /**
      * Retrieves the number of matches this team has won.
      * @return The number of wins.
@@ -250,6 +253,7 @@ class Team implements Comparable<Team> {
     public int getWins() {
         return wins;
     }
+
     /**
      * Updates the number of wins for this team.
      * @param wins The new win count to set.
@@ -265,6 +269,7 @@ class Team implements Comparable<Team> {
     public List<Player> getPlayers() {
         return players;
     }
+
     /**
      * Adds a player to this team if they are not already present.
      * Uses the player's {@code equals()} method for uniqueness check.
@@ -274,6 +279,27 @@ class Team implements Comparable<Team> {
         // Prevent duplicate players (based on jersey + team)
         if (!players.contains(player)) players.add(player);
     }
+
+    /**
+     * Removes a player from this team if they exist in the roster.
+     * @param player The player to remove.
+     */
+    public void removePlayer(Player player) {
+        players.remove(player);
+    }
+
+    /**
+     * Retrieves a player on this team by their name (case-insensitive).
+     * @param playerName The name of the player to look up.
+     * @return The matching {@link Player} object, or {@code null} if not found.
+     */
+    public Player getPlayerByName(String playerName) {
+        return players.stream()
+                .filter(p -> p.getName().equalsIgnoreCase(playerName))
+                .findFirst()
+                .orElse(null);
+    }
+
 }
 /**SS
  * Manages all cricket-related data in the application, including teams and players.
