@@ -243,6 +243,31 @@ abstract class Player implements Comparable<Player>, StatTracking {
         return team.getName();
     }
 
+    /**
+     * Checks equality between this player and another object.
+     * Two players are considered equal if they have the same jersey number
+     * and belong to the same team.
+     *
+     * @param obj The object to compare with.
+     * @return true if the players are considered equal, false otherwise.
+     *
+     * @author Zonaira Omar
+     * @version 1.0
+     * @email zonaira.omar@ucalgary.ca
+     */
+    @Override
+    public boolean equals(Object obj) {
+        // Reference check
+        if (this == obj) return true;
+
+        // Null check and type check
+        if (obj == null || getClass() != obj.getClass()) return false;
+
+        // Cast and compare key fields
+        Player player = (Player) obj;
+        return jerseyNumber == player.jerseyNumber && team.equals(player.team);
+    }
+
 }
 
 //ZOHAIB
