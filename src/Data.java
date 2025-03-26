@@ -312,7 +312,20 @@ class Team implements Comparable<Team> {
         return this.name.compareToIgnoreCase(other.name);
     }
 
+    /**
+     * Checks if this team is equal to another object.
+     * Teams are considered equal if they have the same name.
+     * @param obj The object to compare with.
+     * @return true if both objects represent the same team, false otherwise.
+     */
+    @Override
+    public boolean equals(Object obj) {
+        if (this == obj) return true;
+        if (obj == null || getClass() != obj.getClass()) return false;
 
+        Team team = (Team) obj;
+        return name.equalsIgnoreCase(team.name);
+    }
 }
 /**SS
  * Manages all cricket-related data in the application, including teams and players.
