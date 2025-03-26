@@ -174,6 +174,16 @@ class Batsman extends Player {
     }
 }
 /**
+ * Represents a Bowler player, whose primary role is taking wickets.
+ * Runs are automatically set to 0 since bowlers typically do not bat significantly.
+ */
+class Bowler extends Player {
+    public Bowler(String name, int jersey, Team team, int matches, int wickets, int catches) {
+        super(name, jersey, Role.Bowler, team, matches, 0, wickets, catches);
+    }
+}
+
+/**
  * Manages all cricket-related data in the application, including teams and players.
  * Acts as the primary logic layer that connects user input (via UI) with data storage.
  * This class is responsible for:
