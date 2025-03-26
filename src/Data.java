@@ -156,7 +156,23 @@ abstract class Player implements Comparable<Player>, StatTracking {
 }
 
 //ZOHAIB
-
+// INHERITANCE: Player Role Subclasses
+// These extend the abstract Player class to represent specific cricket roles
+// Each subclass sets default values for stats based on the player's primary responsibility
+/**
+ * Represents a Batsman player, whose primary role is scoring runs.
+ * Wickets are automatically set to 0 since batsmen do not bowl.
+ *
+ * All below functions are made by;
+ * @author Muhammad Zohaib Talat
+ * @version 1.0
+ * @email muhammadzohaib.talat@ucalgary.ca
+ */
+class Batsman extends Player {
+    public Batsman(String name, int jersey, Team team, int matches, int runs, int catches) {
+        super(name, jersey, Role.Batsman, team, matches, runs, 0, catches);
+    }
+}
 /**
  * Manages all cricket-related data in the application, including teams and players.
  * Acts as the primary logic layer that connects user input (via UI) with data storage.
