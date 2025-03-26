@@ -153,6 +153,17 @@ abstract class Player implements Comparable<Player>, StatTracking {
      * @email zonaira.omar@ucalgary.ca
      */
     public int getJerseyNumber() { return jerseyNumber; }
+
+    /**
+     * Gets the role of the player (e.g., Batsman, Bowler).
+     *
+     * @return The player's role as a {@link Role} enum.
+     *
+     * @author Zonaira Omar
+     * @version 1.0
+     * @email zonaira.omar@ucalgary.ca
+     */
+    public Role getRole() { return role; }
 }
 
 //ZOHAIB
