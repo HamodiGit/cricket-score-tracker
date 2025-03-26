@@ -300,6 +300,19 @@ class Team implements Comparable<Team> {
                 .orElse(null);
     }
 
+    /**
+     * Compares this team to another team alphabetically by team name.
+     * Case-insensitive to ensure consistent sorting regardless of input format.
+     * Used when sorting lists of teams.
+     * @param other The team to compare to.
+     * @return A negative number if this team comes before the other, 0 if equal, or a positive number if after.
+     */
+    @Override
+    public int compareTo(Team other) {
+        return this.name.compareToIgnoreCase(other.name);
+    }
+
+
 }
 /**SS
  * Manages all cricket-related data in the application, including teams and players.
