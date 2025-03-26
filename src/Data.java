@@ -240,7 +240,17 @@ class Team implements Comparable<Team> {
      * Retrieves the name of the team.
      * @return The team name.
      */
-    public String getName() { return name; }
+    public String getName() {
+        return name;
+    }
+    /**
+     * Retrieves the number of matches this team has won.
+     * @return The number of wins.
+     */
+    public int getWins() {
+        return wins;
+    }
+
 }
 /**SS
  * Manages all cricket-related data in the application, including teams and players.
