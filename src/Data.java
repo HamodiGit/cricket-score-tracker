@@ -25,7 +25,33 @@ enum Role {
     Wicketkeeper;
 }
 
-//ZOHAIB
+
+/**
+ * Interface defining basic operations for updating and retrieving
+ * individual statistical fields for a player.
+ * This allows flexibility in how different types of players manage
+ * their stats (runs, wickets, matches, etc.), while enforcing a
+ * consistent API for all subclasses of Player.
+ * @author Muhammad Zohaib Talat
+ * @version 1.0
+ * @email muhammadzohaib.talat@ucalgary.ca
+ */
+interface StatTracking {
+
+    /**
+     * Updates the specified stat by the given value.
+     * @param stat  The name of the stat to update (e.g., "Runs", "Wickets")
+     * @param value The amount to add to the current stat
+     */
+    void updateStat(String stat, int value);
+
+    /**
+     * Retrieves the current value of a specified stat.
+     * @param stat The name of the stat to retrieve
+     * @return The current value of the stat, or -1 if the stat is invalid
+     */
+    int getStat(String stat);
+}
 
 /**
  * Abstract base class representing a cricket player.
