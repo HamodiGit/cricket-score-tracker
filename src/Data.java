@@ -25,7 +25,33 @@ enum Role {
     Wicketkeeper;
 }
 
-//ZOHAIB
+
+/**
+ * Interface defining basic operations for updating and retrieving
+ * individual statistical fields for a player.
+ * This allows flexibility in how different types of players manage
+ * their stats (runs, wickets, matches, etc.), while enforcing a
+ * consistent API for all subclasses of Player.
+ * @author Muhammad Zohaib Talat
+ * @version 1.0
+ * @email muhammadzohaib.talat@ucalgary.ca
+ */
+interface StatTracking {
+
+    /**
+     * Updates the specified stat by the given value.
+     * @param stat  The name of the stat to update (e.g., "Runs", "Wickets")
+     * @param value The amount to add to the current stat
+     */
+    void updateStat(String stat, int value);
+
+    /**
+     * Retrieves the current value of a specified stat.
+     * @param stat The name of the stat to retrieve
+     * @return The current value of the stat, or -1 if the stat is invalid
+     */
+    int getStat(String stat);
+}
 
 /**
  * Abstract base class representing a cricket player.
@@ -130,8 +156,195 @@ abstract class Player implements Comparable<Player>, StatTracking {
 }
 
 //ZOHAIB
-
+// INHERITANCE: Player Role Subclasses
+// These extend the abstract Player class to represent specific cricket roles
+// Each subclass sets default values for stats based on the player's primary responsibility
 /**
+ * Represents a Batsman player, whose primary role is scoring runs.
+ * Wickets are automatically set to 0 since batsmen do not bowl.
+ *
+ * All below functions are made by;
+ * @author Muhammad Zohaib Talat
+ * @version 1.0
+ * @email muhammadzohaib.talat@ucalgary.ca
+ */
+class Batsman extends Player {
+    public Batsman(String name, int jersey, Team team, int matches, int runs, int catches) {
+        super(name, jersey, Role.Batsman, team, matches, runs, 0, catches);
+    }
+}
+/**
+ * Represents a Bowler player, whose primary role is taking wickets.
+ * Runs are automatically set to 0 since bowlers typically do not bat significantly.
+ */
+class Bowler extends Player {
+    public Bowler(String name, int jersey, Team team, int matches, int wickets, int catches) {
+        super(name, jersey, Role.Bowler, team, matches, 0, wickets, catches);
+    }
+}
+/**
+ * Represents an AllRounder player who contributes as both a batsman and a bowler.
+ * Both runs and wickets are provided for this role.
+ */
+class AllRounder extends Player {
+    public AllRounder(String name, int jersey, Team team, int matches, int runs, int wickets, int catches) {
+        super(name, jersey, Role.AllRounder, team, matches, runs, wickets, catches);
+    }
+}
+/**
+ * Represents a Wicketkeeper player, a fielding specialist who also bats.
+ * Wickets are automatically set to 0 since they do not bowl.
+ */
+class Wicketkeeper extends Player {
+    public Wicketkeeper(String name, int jersey, Team team, int matches, int runs, int catches) {
+        super(name, jersey, Role.Wicketkeeper, team, matches, runs, 0, catches);
+    }
+}
+/**
+ * Represents a cricket team that consists of multiple players.
+ * Each team has a name, a number of matches won, and a list of players.
+ * This class supports functionality for:
+ * - Adding and removing players
+ * - Looking up players by jersey number
+ * - Comparing teams alphabetically
+ * - Tracking wins
+ */
+class Team implements Comparable<Team> {
+
+    /**
+     * Name of the team (e.g., \"India\", \"Australia\")
+     */
+    private final String name;
+    /**
+     * Number of matches this team has won
+     */
+    private int wins;
+    /**
+     * List of players belonging to this team
+     */
+    private final List<Player> players;
+
+    /**
+     * Constructs a new Team with the given name and initial win count.
+     * Initializes an empty list of players.
+     *
+     * @param name The name of the team (e.g., "India")
+     * @param wins The number of matches the team has already won
+     */
+
+    public Team(String name, int wins) {
+        this.name = name;
+        this.wins = wins;
+        this.players = new ArrayList<>();
+    }
+
+    /**
+     * Retrieves the name of the team.
+     * @return The team name.
+     */
+    public String getName() {
+        return name;
+    }
+
+    /**
+     * Retrieves the number of matches this team has won.
+     * @return The number of wins.
+     */
+    public int getWins() {
+        return wins;
+    }
+
+    /**
+     * Updates the number of wins for this team.
+     * @param wins The new win count to set.
+     */
+    public void setWins(int wins) {
+        this.wins = wins;
+    }
+
+    /**
+     * Retrieves the list of all players currently on this team.
+     * @return A list of {@link Player} objects
+     */
+    public List<Player> getPlayers() {
+        return players;
+    }
+
+    /**
+     * Adds a player to this team if they are not already present.
+     * Uses the player's {@code equals()} method for uniqueness check.
+     * @param player The player to add to the team.
+     */
+    public void addPlayer(Player player) {
+        // Prevent duplicate players (based on jersey + team)
+        if (!players.contains(player)) players.add(player);
+    }
+
+    /**
+     * Removes a player from this team if they exist in the roster.
+     * @param player The player to remove.
+     */
+    public void removePlayer(Player player) {
+        players.remove(player);
+    }
+
+    /**
+     * Retrieves a player on this team by their name (case-insensitive).
+     * @param playerName The name of the player to look up.
+     * @return The matching {@link Player} object, or {@code null} if not found.
+     */
+    public Player getPlayerByName(String playerName) {
+        return players.stream()
+                .filter(p -> p.getName().equalsIgnoreCase(playerName))
+                .findFirst()
+                .orElse(null);
+    }
+
+    /**
+     * Compares this team to another team alphabetically by team name.
+     * Case-insensitive to ensure consistent sorting regardless of input format.
+     * Used when sorting lists of teams.
+     * @param other The team to compare to.
+     * @return A negative number if this team comes before the other, 0 if equal, or a positive number if after.
+     */
+    @Override
+    public int compareTo(Team other) {
+        return this.name.compareToIgnoreCase(other.name);
+    }
+
+    /**
+     * Checks if this team is equal to another object.
+     * Teams are considered equal if they have the same name.
+     * @param obj The object to compare with.
+     * @return true if both objects represent the same team, false otherwise.
+     */
+    @Override
+    public boolean equals(Object obj) {
+        if (this == obj) return true;
+        if (obj == null || getClass() != obj.getClass()) return false;
+
+        Team team = (Team) obj;
+        return name.equalsIgnoreCase(team.name);
+    }
+    /**
+     * Generates a hash code for this team, consistent with {@link #equals(Object)}.
+     * Uses the lowercase version of the team name for case-insensitive matching.
+     * @return Hash code based on team name.
+     */
+    @Override
+    public int hashCode() {
+        return Objects.hash(name.toLowerCase());
+    }
+    /**
+     * Returns a simple string representation of the team,including its name and number of wins.
+     * @return Formatted string, e.g., "India (Wins: 10)".
+     */
+    @Override
+    public String toString() {
+        return name + " (Wins: " + wins + ")";
+    }
+}
+/**SS
  * Manages all cricket-related data in the application, including teams and players.
  * Acts as the primary logic layer that connects user input (via UI) with data storage.
  * This class is responsible for:
