@@ -106,7 +106,16 @@ abstract class Player implements Comparable<Player>, StatTracking {
         this.catches = catches;
     }
 
-    //ZONAIRA
+    /**
+     * Gets the player's name.
+     *
+     * @return The full name of the player.
+     *
+     * @author Zonaira Omar
+     * @version 1.0
+     * @email zonaira.omar@ucalgary.ca
+     */
+    public String getName() { return name; }
 }
 
 //ZOHAIB
