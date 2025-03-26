@@ -182,8 +182,17 @@ class Bowler extends Player {
         super(name, jersey, Role.Bowler, team, matches, 0, wickets, catches);
     }
 }
-
 /**
+ * Represents an AllRounder player who contributes as both a batsman and a bowler.
+ * Both runs and wickets are provided for this role.
+ */
+class AllRounder extends Player {
+    public AllRounder(String name, int jersey, Team team, int matches, int runs, int wickets, int catches) {
+        super(name, jersey, Role.AllRounder, team, matches, runs, wickets, catches);
+    }
+}
+
+/**SS
  * Manages all cricket-related data in the application, including teams and players.
  * Acts as the primary logic layer that connects user input (via UI) with data storage.
  * This class is responsible for:
