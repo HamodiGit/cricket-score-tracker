@@ -116,6 +116,17 @@ abstract class Player implements Comparable<Player>, StatTracking {
      * @email zonaira.omar@ucalgary.ca
      */
     public String getName() { return name; }
+
+    /**
+     * Gets the player's jersey number.
+     *
+     * @return The player's jersey number.
+     *
+     * @author Zonaira Omar
+     * @version 1.0
+     * @email zonaira.omar@ucalgary.ca
+     */
+    public int getJerseyNumber() { return jerseyNumber; }
 }
 
 //ZOHAIB
