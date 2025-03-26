@@ -265,6 +265,15 @@ class Team implements Comparable<Team> {
     public List<Player> getPlayers() {
         return players;
     }
+    /**
+     * Adds a player to this team if they are not already present.
+     * Uses the player's {@code equals()} method for uniqueness check.
+     * @param player The player to add to the team.
+     */
+    public void addPlayer(Player player) {
+        // Prevent duplicate players (based on jersey + team)
+        if (!players.contains(player)) players.add(player);
+    }
 }
 /**SS
  * Manages all cricket-related data in the application, including teams and players.
