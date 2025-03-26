@@ -229,6 +229,20 @@ abstract class Player implements Comparable<Player>, StatTracking {
                 .compare(this, other);
     }
 
+    /**
+     * Returns the name of the team this player belongs to.
+     * This is used internally to support sorting players by team.
+     *
+     * @return The team name as a string.
+     *
+     * @author Zonaira Omar
+     * @version 1.0
+     * @email zonaira.omar@ucalgary.ca
+     */
+    public String getTeamName() {
+        return team.getName();
+    }
+
 }
 
 //ZOHAIB
