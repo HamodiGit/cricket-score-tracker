@@ -325,49 +325,47 @@ public class JUnitTests {
     }
 
     //Test 5: Testing `removeTeam()` for both valid and invalid cases.
-        /**
-         * Tests that `removeTeam()` correctly removes an existing team and its players.
-         *
-         * @author Zonaira Omar
-         * @version 1.0
-         * @email zonaira.omar@ucalgary.ca
-         */
-        @Test
-        public void testRemoveTeam_ValidTeam() {
-            // Given: "Pakistan" exists in the system
-            Data.addTeam("Pakistan", 5);
-            Data.addPlayer("Babar Azam", "Pakistan", "Batsman", 56, 230, 10500, 8, 6);
-            assertTrue(Data.getTeamWins().containsKey("Pakistan"), "Team should exist before removal.");
+    /**
+     * Tests that `removeTeam()` correctly removes an existing team and its players.
+     *
+     * @author Zonaira Omar
+     * @version 1.0
+     * @email zonaira.omar@ucalgary.ca
+     */
+    @Test
+    public void testRemoveTeam_ValidTeam() {
+        // Given: "Pakistan" exists and has a player
+        data.addTeam("Pakistan", 5);
+        data.addPlayer("Babar Azam", "Pakistan", Role.Batsman, 56, 230, 10500, 0, 6);
+        assertNotNull(data.getTeam("Pakistan"), "Team should exist before removal.");
 
-            // When: Removing the team
-            Data.removeTeam("Pakistan");
+        // When: Removing the team
+        data.removeTeam("Pakistan");
 
-            // Then: The team should be completely removed from all relevant data structures
-            assertFalse(Data.getTeamWins().containsKey("Pakistan"), "Team should not exist after removal.");
-            assertFalse(Data.getTeamPlayers().containsKey("Pakistan"), "Team players should also be removed.");
-            assertFalse(Data.getTeams().contains("Pakistan"), "Team should not be present in the team list after removal.");
-        }
+        // Then: The team should be removed
+        assertNull(data.getTeam("Pakistan"), "Team should not exist after removal.");
+    }
 
-        /**
-         * Tests that `removeTeam()` correctly handles the case where the team does not exist.
-         *
-         * @author Zonaira Omar
-         * @version 1.0
-         * @email zonaira.omar@ucalgary.ca
-         */
-        @Test
-        public void testRemoveTeam_InvalidTeam() {
-            // Given: "Pakistan" exists, but "Australia" does not
-            Data.addTeam("Pakistan", 5);
-            String nonExistentTeam = "Australia";
+    /**
+     * Tests that `removeTeam()` correctly handles the case where the team does not exist.
+     *
+     * @author Zonaira Omar
+     * @version 1.0
+     * @email zonaira.omar@ucalgary.ca
+     */
+    @Test
+    public void testRemoveTeam_InvalidTeam() {
+        // Given: "Pakistan" exists, "Australia" does not
+        data.addTeam("Pakistan", 5);
+        String nonExistentTeam = "Australia";
 
-            // When: Attempting to remove a non-existent team
-            String expectedMessage = "Team " + nonExistentTeam + " does not exist!";
-            assertConsoleOutput(() -> Data.removeTeam(nonExistentTeam), expectedMessage);
+        // When: Attempting to remove a team that doesn't exist
+        String expectedMessage = "Team " + nonExistentTeam + " does not exist!";
+        assertConsoleOutput(() -> data.removeTeam(nonExistentTeam), expectedMessage);
 
-            // Then: Verify that "Australia" was not mistakenly added or modified
-            assertFalse(Data.getTeamWins().containsKey(nonExistentTeam), "Non-existent team should not be in the system.");
-        }
+        // Then: Make sure nothing was added
+        assertNull(data.getTeam(nonExistentTeam), "Non-existent team should not be in the system.");
+    }
 
     //Test 6: Testing `addPlayer()` for both valid and invalid cases.
         /**
