@@ -200,7 +200,44 @@ class Wicketkeeper extends Player {
         super(name, jersey, Role.Wicketkeeper, team, matches, runs, 0, catches);
     }
 }
+/**
+ * Represents a cricket team that consists of multiple players.
+ * Each team has a name, a number of matches won, and a list of players.
+ * This class supports functionality for:
+ * - Adding and removing players
+ * - Looking up players by jersey number
+ * - Comparing teams alphabetically
+ * - Tracking wins
+ */
+class Team implements Comparable<Team> {
 
+    /**
+     * Name of the team (e.g., \"India\", \"Australia\")
+     */
+    private final String name;
+    /**
+     * Number of matches this team has won
+     */
+    private int wins;
+    /**
+     * List of players belonging to this team
+     */
+    private final List<Player> players;
+
+    /**
+     * Constructs a new Team with the given name and initial win count.
+     * Initializes an empty list of players.
+     *
+     * @param name The name of the team (e.g., "India")
+     * @param wins The number of matches the team has already won
+     */
+    public Team(String name, int wins) {
+        this.name = name;
+        this.wins = wins;
+        this.players = new ArrayList<>();
+    }
+
+}
 /**SS
  * Manages all cricket-related data in the application, including teams and players.
  * Acts as the primary logic layer that connects user input (via UI) with data storage.
