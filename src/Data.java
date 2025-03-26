@@ -257,6 +257,14 @@ class Team implements Comparable<Team> {
     public void setWins(int wins) {
         this.wins = wins;
     }
+
+    /**
+     * Retrieves the list of all players currently on this team.
+     * @return A list of {@link Player} objects
+     */
+    public List<Player> getPlayers() {
+        return players;
+    }
 }
 /**SS
  * Manages all cricket-related data in the application, including teams and players.
