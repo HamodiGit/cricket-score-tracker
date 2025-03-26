@@ -186,6 +186,27 @@ abstract class Player implements Comparable<Player>, StatTracking {
         }
     }
 
+    /**
+     * Retrieves the current value of a specific statistical field for the player.
+     *
+     * @param stat The name of the stat to retrieve.
+     * @return The current value of the stat, or -1 if the stat is not recognized.
+     *
+     * @author Zonaira Omar
+     * @version 1.0
+     * @email zonaira.omar@ucalgary.ca
+     */
+    public int getStat(String stat) {
+        // Return the appropriate stat based on the string identifier
+        return switch (stat) {
+            case "Matches" -> matches;
+            case "Runs" -> runs;
+            case "Wickets" -> wickets;
+            case "Catches" -> catches;
+            default -> -1;  // Invalid stat name
+        };
+    }
+
 }
 
 //ZOHAIB
