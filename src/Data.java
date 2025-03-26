@@ -250,7 +250,13 @@ class Team implements Comparable<Team> {
     public int getWins() {
         return wins;
     }
-
+    /**
+     * Updates the number of wins for this team.
+     * @param wins The new win count to set.
+     */
+    public void setWins(int wins) {
+        this.wins = wins;
+    }
 }
 /**SS
  * Manages all cricket-related data in the application, including teams and players.
