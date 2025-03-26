@@ -335,6 +335,14 @@ class Team implements Comparable<Team> {
     public int hashCode() {
         return Objects.hash(name.toLowerCase());
     }
+    /**
+     * Returns a simple string representation of the team,including its name and number of wins.
+     * @return Formatted string, e.g., "India (Wins: 10)".
+     */
+    @Override
+    public String toString() {
+        return name + " (Wins: " + wins + ")";
+    }
 }
 /**SS
  * Manages all cricket-related data in the application, including teams and players.
