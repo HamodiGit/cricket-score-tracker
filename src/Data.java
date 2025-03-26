@@ -308,33 +308,6 @@ public class Data {
     }
 
     /**
-     * Updates multiple statistical fields for a given player in a given team.
-     * Accepts a map of stat names to increment values (e.g., {"Runs": 50}).
-     * If the player or team is not found, prints an error message.
-     *
-     * @param playerName The name of the player to update.
-     * @param teamName   The team the player belongs to.
-     * @param updates    A map of stat names and values to add (e.g., "Matches", "Runs", etc.).
-     *
-     * @author Muhammad Ahmad
-     * @version 1.0
-     * @email ahmad.ahmad1@ucalgary.ca
-     */
-    public void updatePlayerStats(String playerName, String teamName, Map<String, Integer> updates) {
-        Team team = getTeam(teamName);
-        if (team != null) {
-            Player player = team.getPlayerByName(playerName);
-
-            // If player exists, apply all stat updates
-            if (player != null) {
-                updates.forEach(player::updateStat);
-            } else {
-                System.out.println("Player not found in " + teamName + "!");
-            }
-        }
-    }
-
-    /**
      * Displays a single stat value for a specific player in a team.
      * Supported stat types include "Matches", "Runs", "Wickets", and "Catches".
      * If the player or team is not found, prints an error message.
