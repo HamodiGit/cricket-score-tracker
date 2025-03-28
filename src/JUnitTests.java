@@ -978,4 +978,66 @@ public class JUnitTests {
             // When: Attempting to display team wins with no teams added
             assertConsoleOutput(() -> Data.displayTeamWins(), expectedMessage);
         }
+
+    //Test 14: Testing `SaveToCSV()` for various scenarios.
+        /**
+         * Verifies that `saveToCSV()` correctly writes player data
+         * when all teams have at least one player. Ensures:
+         * - Header line is written
+         * - Player and team data are included
+         * - File is not empty
+         *
+         * @throws IOException if temporary file operations fail.
+         * @author Muhammad Ahmad
+         * @version 1.0
+         * @email ahmad.ahmad1@ucalgary.ca
+         */
+        @Test
+        void testSaveToCSV_AllTeamsHavePlayers_SavesCorrectly() throws IOException {
+            Data data = new Data();
+            data.addTeam("India", 5);
+            data.addPlayer("Virat Kohli", "India", Role.Batsman, 18, 250, 12000, 0, 100);
+
+            // Simulate Scanner with empty input (won't be used since no empty teams)
+            Scanner mockScanner = new Scanner(new ByteArrayInputStream("".getBytes()));
+
+            Path tempFile = Files.createTempFile("cricket_test", ".csv");
+            data.saveToCSV(tempFile.toString(), mockScanner);
+
+            List<String> lines = Files.readAllLines(tempFile);
+            assertFalse(lines.isEmpty());
+            assertEquals("TeamName,MatchesWon,PlayerName,Role,Jersey,Matches,Runs,Wickets,Catches", lines.get(0));
+            assertTrue(lines.get(1).contains("India"));
+            assertTrue(lines.get(1).contains("Virat Kohli"));
+        }
+
+        /**
+         * Simulates user canceling the save operation when
+         * some teams have no players. Ensures:
+         * - No file is saved if user enters "no"
+         * - File either does not exist or is empty after operation
+         *
+         * @throws IOException if temporary file operations fail.
+         * @author Muhammad Ahmad
+         * @version 1.0
+         * @email ahmad.ahmad1@ucalgary.ca
+         */
+        @Test
+        void testSaveToCSV_SomeTeamsHaveNoPlayers_UserCancelsSave() throws IOException {
+            Data data = new Data();
+            data.addTeam("India", 5);
+            data.addTeam("EmptyTeam", 0); // no players
+
+            // Simulate Scanner saying “no” to saving
+            Scanner mockScanner = new Scanner(new ByteArrayInputStream("no\n".getBytes()));
+
+            Path tempFile = Files.createTempFile("cricket_cancel", ".csv");
+            Files.deleteIfExists(tempFile); // ensure clean
+
+            data.saveToCSV(tempFile.toString(), mockScanner);
+
+            // Since user said “no”, file should either not exist or be empty
+            assertTrue(!Files.exists(tempFile) || Files.readAllLines(tempFile).isEmpty());
+        }
+
 }
