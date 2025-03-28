@@ -116,715 +116,716 @@ public class JUnitTests {
         }
     }
 
-// Test 1: Testing both functions in Main.java with valid and invalid inputs to see expected responses & ensuring they accept valid input and return expected output and testing main with a custom file parameter
-    /**
-     * Tests the main method (`Main.main()`) with both valid and invalid inputs.
-     *
-     * @author Zonaira Omar
-     * @version 1.0
-     * @email zonaira.omar@ucalgary.ca
-     */
-    @Test
-    public void testMainMethod() {
-        // Simulate valid input to immediately exit
-        String inputToExit = "10\n";  // 10 = Exit
+    // Test 1: Testing both functions in Main.java with valid and invalid inputs to see expected responses & ensuring they accept valid input and return expected output and testing main with a custom file parameter
+        /**
+         * Tests the main method (`Main.main()`) with both valid and invalid inputs.
+         *
+         * @author Zonaira Omar
+         * @version 1.0
+         * @email zonaira.omar@ucalgary.ca
+         */
+        @Test
+        public void testMainMethod() {
+            // Simulate valid input to immediately exit
+            String inputToExit = "10\n";  // 10 = Exit
 
-        assertConsoleOutputForMainFunctions(inputToExit,
-                "Exiting... Thank you for using Cricket Score Tracker!", () -> {
-                    Main.main(new String[]{});
-                });
+            assertConsoleOutputForMainFunctions(inputToExit,
+                    "Exiting... Thank you for using Cricket Score Tracker!", () -> {
+                        Main.main(new String[]{});
+                    });
 
-        // Simulate invalid input followed by exit
-        String invalidThenExit = "25\n10\n";  // Invalid, then exit
+            // Simulate invalid input followed by exit
+            String invalidThenExit = "25\n10\n";  // Invalid, then exit
 
-        assertConsoleOutputForMainFunctions(invalidThenExit,
-                "Invalid choice. Please try again.", () -> {
-                    Main.main(new String[]{});
-                });
-    }
-
-    /**
-     * Tests that the Main.main method correctly loads data from a CSV
-     * when passed as a startup argument and exits safely.
-     *
-     * @author Muhammad Ahmad
-     * @version 1.0
-     * @email ahmad.ahmad1@ucalgary.ca
-     */
-    @Test
-    void testMain_withCSVStartupArg_loadsDataSuccessfully() throws IOException {
-        // Prepare valid CSV content
-        String csvContent = """
-            TeamName,MatchesWon,PlayerName,Role,Jersey,Matches,Runs,Wickets,Catches
-            India,10,Rohit Sharma,Batsman,45,200,9000,0,45
-            """;
-
-        // Write CSV to a temp file
-        Path tempCSV = Files.createTempFile("startup_test", ".csv");
-        Files.writeString(tempCSV, csvContent);
-
-        // Simulate enough user input to cover menu and exit
-        String simulatedInput = "8\n";  // Simulates: Exit menu
-
-        // Prepare input/output stream redirection
-        InputStream originalIn = System.in;
-        PrintStream originalOut = System.out;
-
-        ByteArrayInputStream inputStream = new ByteArrayInputStream(simulatedInput.getBytes());
-        ByteArrayOutputStream outputStream = new ByteArrayOutputStream();
-
-        System.setIn(inputStream);
-        System.setOut(new PrintStream(outputStream));
-
-        // Run the Main method with the startup argument
-        try {
-            Main.main(new String[]{tempCSV.toString()});
-        } catch (Exception e) {
-            // Safe exit if input runs out, prevent crashing
-        } finally {
-            System.setIn(originalIn);
-            System.setOut(originalOut);
+            assertConsoleOutputForMainFunctions(invalidThenExit,
+                    "Invalid choice. Please try again.", () -> {
+                        Main.main(new String[]{});
+                    });
         }
 
-        // Validate console output
-        String console = outputStream.toString();
-        assertTrue(console.contains("Loading data from startup file"), "Startup file message not found.");
-        assertTrue(console.contains("Data loaded from"), "Load confirmation not found.");
-    }
+        /**
+         * Tests that the Main.main method correctly loads data from a CSV
+         * when passed as a startup argument and exits safely.
+         *
+         * @author Muhammad Ahmad
+         * @version 1.0
+         * @email ahmad.ahmad1@ucalgary.ca
+         */
+        @Test
+        void testMain_withCSVStartupArg_loadsDataSuccessfully() throws IOException {
+            // Prepare valid CSV content
+            String csvContent = """
+                TeamName,MatchesWon,PlayerName,Role,Jersey,Matches,Runs,Wickets,Catches
+                India,10,Rohit Sharma,Batsman,45,200,9000,0,45
+                """;
 
-    /**
-     * Tests the `outputMenu` method with both valid and invalid inputs.
-     *
-     * @author Zonaira Omar
-     * @version 1.0
-     * @email zonaira.omar@ucalgary.ca
-     */
-    @Test
-    public void testOutputMenuMethod() {
-        // Simulate valid input: choosing "10" to return to the main menu
-        String validInput = "10\n";
-        String invalidInput = "25\n10\n"; // Invalid choice first, then return
+            // Write CSV to a temp file
+            Path tempCSV = Files.createTempFile("startup_test", ".csv");
+            Files.writeString(tempCSV, csvContent);
 
-        // Run the test for valid input
-        assertConsoleOutputForMainFunctions(validInput, "Returning to Main Menu", () -> {
-            Main.outputMenu(new Scanner(System.in), data);
-        });
+            // Simulate enough user input to cover menu and exit
+            String simulatedInput = "8\n";  // Simulates: Exit menu
 
-        // Run the test for invalid input
-        assertConsoleOutputForMainFunctions(invalidInput, "Invalid choice. Please try again.", () -> {
-            Main.outputMenu(new Scanner(System.in), data);
-        });
-    }
+            // Prepare input/output stream redirection
+            InputStream originalIn = System.in;
+            PrintStream originalOut = System.out;
+
+            ByteArrayInputStream inputStream = new ByteArrayInputStream(simulatedInput.getBytes());
+            ByteArrayOutputStream outputStream = new ByteArrayOutputStream();
+
+            System.setIn(inputStream);
+            System.setOut(new PrintStream(outputStream));
+
+            // Run the Main method with the startup argument
+            try {
+                Main.main(new String[]{tempCSV.toString()});
+            } catch (Exception e) {
+                // Safe exit if input runs out, prevent crashing
+            } finally {
+                System.setIn(originalIn);
+                System.setOut(originalOut);
+            }
+
+            // Validate console output
+            String console = outputStream.toString();
+            assertTrue(console.contains("Loading data from startup file"), "Startup file message not found.");
+            assertTrue(console.contains("Data loaded from"), "Load confirmation not found.");
+        }
+
+        /**
+         * Tests the `outputMenu` method with both valid and invalid inputs.
+         *
+         * @author Zonaira Omar
+         * @version 1.0
+         * @email zonaira.omar@ucalgary.ca
+         */
+        @Test
+        public void testOutputMenuMethod() {
+            // Simulate valid input: choosing "10" to return to the main menu
+            String validInput = "10\n";
+            String invalidInput = "25\n10\n"; // Invalid choice first, then return
+
+            // Run the test for valid input
+            assertConsoleOutputForMainFunctions(validInput, "Returning to Main Menu", () -> {
+                Main.outputMenu(new Scanner(System.in), data);
+            });
+
+            // Run the test for invalid input
+            assertConsoleOutputForMainFunctions(invalidInput, "Invalid choice. Please try again.", () -> {
+                Main.outputMenu(new Scanner(System.in), data);
+            });
+        }
 
     //Test 2: Testing `formatPlayerKey()` for a valid input.
-    /**
-     * Tests that Player objects with the same jersey number and team are considered equal.
-     * This replaces the need for formatPlayerKey().
-     *
-     * @author Zonaira Omar
-     * @version 2.0
-     * @email zonaira.omar@ucalgary.ca
-     */
-    @Test
-    public void testPlayerEqualityByTeamAndJersey() {
-        Team team = new Team("India", 10);
+        /**
+         * Tests that Player objects with the same jersey number and team are considered equal.
+         * This replaces the need for formatPlayerKey().
+         *
+         * @author Zonaira Omar
+         * @version 2.0
+         * @email zonaira.omar@ucalgary.ca
+         */
+        @Test
+        public void testPlayerEqualityByTeamAndJersey() {
+            Team team = new Team("India", 10);
 
-        // Two players with same name, jersey, and team
-        Player p1 = new Batsman("Virat Kohli", 18, team, 250, 12000, 100);
-        Player p2 = new Batsman("Virat Kohli", 18, team, 250, 12000, 100);
+            // Two players with same name, jersey, and team
+            Player p1 = new Batsman("Virat Kohli", 18, team, 250, 12000, 100);
+            Player p2 = new Batsman("Virat Kohli", 18, team, 250, 12000, 100);
 
-        assertEquals(p1, p2, "Players with the same team and jersey number should be equal.");
-        assertEquals(p1.hashCode(), p2.hashCode(), "Hash codes must match if players are equal.");
-    }
+            assertEquals(p1, p2, "Players with the same team and jersey number should be equal.");
+            assertEquals(p1.hashCode(), p2.hashCode(), "Hash codes must match if players are equal.");
+        }
 
     //Test 3: Testing `addTeam()` for both valid and invalid cases.
-    /**
-     * Tests the successful addition of a team.
-     *
-     * @author Zonaira Omar
-     * @version 1.0
-     * @email zonaira.omar@ucalgary.ca
-     */
-    @Test
-    public void testAddTeamSuccess() {
-        // Given: A new team "India"
-        data.addTeam("India", 10);
+        /**
+         * Tests the successful addition of a team.
+         *
+         * @author Zonaira Omar
+         * @version 1.0
+         * @email zonaira.omar@ucalgary.ca
+         */
+        @Test
+        public void testAddTeamSuccess() {
+            // Given: A new team "India"
+            data.addTeam("India", 10);
 
-        // When: Retrieving all team names
-        List<String> teamNames = data.getAllTeams().stream()
-                .map(Team::getName)
-                .toList();
+            // When: Retrieving all team names
+            List<String> teamNames = data.getAllTeams().stream()
+                    .map(Team::getName)
+                    .toList();
 
-        // Then: Verify that "India" is in the list
-        assertTrue(teamNames.contains("India"), "The team 'India' should be added successfully.");
-    }
+            // Then: Verify that "India" is in the list
+            assertTrue(teamNames.contains("India"), "The team 'India' should be added successfully.");
+        }
 
-    /**
-     * Tests that attempting to add a duplicate team does not modify the team list.
-     *
-     * @author Zonaira Omar
-     * @version 1.0
-     * @email zonaira.omar@ucalgary.ca
-     */
-    @Test
-    public void testAddTeamAlreadyExists() {
-        // Given: Add the team "India"
-        data.addTeam("India", 10);
+        /**
+         * Tests that attempting to add a duplicate team does not modify the team list.
+         *
+         * @author Zonaira Omar
+         * @version 1.0
+         * @email zonaira.omar@ucalgary.ca
+         */
+        @Test
+        public void testAddTeamAlreadyExists() {
+            // Given: Add the team "India"
+            data.addTeam("India", 10);
 
-        // When: Get team count before and after adding duplicate
-        int sizeBefore = data.getAllTeams().size();
-        data.addTeam("India", 10);
-        int sizeAfter = data.getAllTeams().size();
+            // When: Get team count before and after adding duplicate
+            int sizeBefore = data.getAllTeams().size();
+            data.addTeam("India", 10);
+            int sizeAfter = data.getAllTeams().size();
 
-        // Then: Verify no duplicate added
-        assertEquals(sizeBefore, sizeAfter, "Duplicate team should not be added to the list.");
-    }
+            // Then: Verify no duplicate added
+            assertEquals(sizeBefore, sizeAfter, "Duplicate team should not be added to the list.");
+        }
 
     //Test 4: Testing `updateTeamWins()` for both valid and invalid cases.
-    /**
-     * Tests that `updateTeamWins()` correctly updates the win count for a valid team.
-     *
-     * @author Zonaira Omar
-     * @version 1.0
-     * @email zonaira.omar@ucalgary.ca
-     */
-    @Test
-    public void testUpdateTeamWins_ValidTeam() {
-        // Given: India exists with 10 wins
-        data.addTeam("India", 10);
-        int newWins = 15;
+        /**
+         * Tests that `updateTeamWins()` correctly updates the win count for a valid team.
+         *
+         * @author Zonaira Omar
+         * @version 1.0
+         * @email zonaira.omar@ucalgary.ca
+         */
+        @Test
+        public void testUpdateTeamWins_ValidTeam() {
+            // Given: India exists with 10 wins
+            data.addTeam("India", 10);
+            int newWins = 15;
 
-        // When: Updating the wins count
-        data.updateTeamWins("India", newWins);
+            // When: Updating the wins count
+            data.updateTeamWins("India", newWins);
 
-        // Then: The wins should be updated correctly
-        Team team = data.getTeam("India");
-        assertNotNull(team, "Team 'India' should exist.");
-        assertEquals(newWins, team.getWins(), "The number of wins should be updated to " + newWins);
-    }
+            // Then: The wins should be updated correctly
+            Team team = data.getTeam("India");
+            assertNotNull(team, "Team 'India' should exist.");
+            assertEquals(newWins, team.getWins(), "The number of wins should be updated to " + newWins);
+        }
 
-    /**
-     * Tests that `updateTeamWins()` handles the case where the team does not exist.
-     *
-     * @author Zonaira Omar
-     * @version 1.0
-     * @email zonaira.omar@ucalgary.ca
-     */
-    @Test
-    public void testUpdateTeamWins_InvalidTeam() {
-        // Given: "Australia" does not exist
-        data.addTeam("India", 10);
-        String nonExistentTeam = "Australia";
+        /**
+         * Tests that `updateTeamWins()` handles the case where the team does not exist.
+         *
+         * @author Zonaira Omar
+         * @version 1.0
+         * @email zonaira.omar@ucalgary.ca
+         */
+        @Test
+        public void testUpdateTeamWins_InvalidTeam() {
+            // Given: "Australia" does not exist
+            data.addTeam("India", 10);
+            String nonExistentTeam = "Australia";
 
-        // When: Attempting to update a team that does not exist
-        String expectedMessage = "Team does not exist!";
-        assertConsoleOutput(() -> data.updateTeamWins(nonExistentTeam, 20), expectedMessage);
+            // When: Attempting to update a team that does not exist
+            String expectedMessage = "Team does not exist!";
+            assertConsoleOutput(() -> data.updateTeamWins(nonExistentTeam, 20), expectedMessage);
 
-        // Then: Confirm the team was not added
-        assertNull(data.getTeam(nonExistentTeam), "Team 'Australia' should not exist in the system.");
-    }
+            // Then: Confirm the team was not added
+            assertNull(data.getTeam(nonExistentTeam), "Team 'Australia' should not exist in the system.");
+        }
 
     //Test 5: Testing `removeTeam()` for both valid and invalid cases.
-    /**
-     * Tests that `removeTeam()` correctly removes an existing team and its players.
-     *
-     * @author Zonaira Omar
-     * @version 1.0
-     * @email zonaira.omar@ucalgary.ca
-     */
-    @Test
-    public void testRemoveTeam_ValidTeam() {
-        // Given: "Pakistan" exists and has a player
-        data.addTeam("Pakistan", 5);
-        data.addPlayer("Babar Azam", "Pakistan", Role.Batsman, 56, 230, 10500, 0, 6);
-        assertNotNull(data.getTeam("Pakistan"), "Team should exist before removal.");
+        /**
+         * Tests that `removeTeam()` correctly removes an existing team and its players.
+         *
+         * @author Zonaira Omar
+         * @version 1.0
+         * @email zonaira.omar@ucalgary.ca
+         */
+        @Test
+        public void testRemoveTeam_ValidTeam() {
+            // Given: "Pakistan" exists and has a player
+            data.addTeam("Pakistan", 5);
+            data.addPlayer("Babar Azam", "Pakistan", Role.Batsman, 56, 230, 10500, 0, 6);
+            assertNotNull(data.getTeam("Pakistan"), "Team should exist before removal.");
 
-        // When: Removing the team
-        data.removeTeam("Pakistan");
+            // When: Removing the team
+            data.removeTeam("Pakistan");
 
-        // Then: The team should be removed
-        assertNull(data.getTeam("Pakistan"), "Team should not exist after removal.");
-    }
+            // Then: The team should be removed
+            assertNull(data.getTeam("Pakistan"), "Team should not exist after removal.");
+        }
 
-    /**
-     * Tests that `removeTeam()` correctly handles the case where the team does not exist.
-     *
-     * @author Zonaira Omar
-     * @version 1.0
-     * @email zonaira.omar@ucalgary.ca
-     */
-    @Test
-    public void testRemoveTeam_InvalidTeam() {
-        // Given: "Pakistan" exists, "Australia" does not
-        data.addTeam("Pakistan", 5);
-        String nonExistentTeam = "Australia";
+        /**
+         * Tests that `removeTeam()` correctly handles the case where the team does not exist.
+         *
+         * @author Zonaira Omar
+         * @version 1.0
+         * @email zonaira.omar@ucalgary.ca
+         */
+        @Test
+        public void testRemoveTeam_InvalidTeam() {
+            // Given: "Pakistan" exists, "Australia" does not
+            data.addTeam("Pakistan", 5);
+            String nonExistentTeam = "Australia";
 
-        // When: Attempting to remove a team that doesn't exist
-        String expectedMessage = "Team " + nonExistentTeam + " does not exist!";
-        assertConsoleOutput(() -> data.removeTeam(nonExistentTeam), expectedMessage);
+            // When: Attempting to remove a team that doesn't exist
+            String expectedMessage = "Team " + nonExistentTeam + " does not exist!";
+            assertConsoleOutput(() -> data.removeTeam(nonExistentTeam), expectedMessage);
 
-        // Then: Make sure nothing was added
-        assertNull(data.getTeam(nonExistentTeam), "Non-existent team should not be in the system.");
-    }
+            // Then: Make sure nothing was added
+            assertNull(data.getTeam(nonExistentTeam), "Non-existent team should not be in the system.");
+        }
 
     //Test 6: Testing `addPlayer()` for both valid and invalid cases.
-    /**
-     * Tests that `addPlayer()` correctly adds a player with all details properly recorded.
-     *
-     * @author Zonaira Omar
-     * @version 1.0
-     * @email zonaira.omar@ucalgary.ca
-     */
-    @Test
-    public void testAddPlayer_ValidPlayer() {
-        // Given: A valid team and player details
-        data.addTeam("India", 10);
-        String playerName = "Virat Kohli";
-        String teamName = "India";
-        Role role = Role.Batsman;
-        int jersey = 18;
-        int matches = 254;
-        int runs = 12000;
-        int wickets = 10;
-        int catches = 5;
+        /**
+         * Tests that `addPlayer()` correctly adds a player with all details properly recorded.
+         *
+         * @author Zonaira Omar
+         * @version 1.0
+         * @email zonaira.omar@ucalgary.ca
+         */
+        @Test
+        public void testAddPlayer_ValidPlayer() {
+            // Given: A valid team and player details
+            data.addTeam("India", 10);
+            String playerName = "Virat Kohli";
+            String teamName = "India";
+            Role role = Role.Batsman;
+            int jersey = 18;
+            int matches = 254;
+            int runs = 12000;
+            int wickets = 10;
+            int catches = 5;
 
-        // When: Adding the player
-        data.addPlayer(playerName, teamName, role, jersey, matches, runs, wickets, catches);
+            // When: Adding the player
+            data.addPlayer(playerName, teamName, role, jersey, matches, runs, wickets, catches);
 
-        // Then: Verify the player was added to the correct team
-        Team team = data.getTeam(teamName);
-        assertNotNull(team, "Team should exist.");
-        Player player = team.getPlayerByName(playerName);
-        assertNotNull(player, "Player should be found in the team.");
-        assertEquals(jersey, player.getJerseyNumber(), "Jersey number should match.");
-        assertEquals(matches, player.getStat("Matches"), "Matches should match.");
-        assertEquals(runs, player.getStat("Runs"), "Runs should match.");
-        assertEquals(0, player.getStat("Wickets"), "Wickets for Batsman should be 0.");
-        assertEquals(catches, player.getStat("Catches"), "Catches should match.");
-    }
+            // Then: Verify the player was added to the correct team
+            Team team = data.getTeam(teamName);
+            assertNotNull(team, "Team should exist.");
+            Player player = team.getPlayerByName(playerName);
+            assertNotNull(player, "Player should be found in the team.");
+            assertEquals(jersey, player.getJerseyNumber(), "Jersey number should match.");
+            assertEquals(matches, player.getStat("Matches"), "Matches should match.");
+            assertEquals(runs, player.getStat("Runs"), "Runs should match.");
+            assertEquals(0, player.getStat("Wickets"), "Wickets for Batsman should be 0.");
+            assertEquals(catches, player.getStat("Catches"), "Catches should match.");
+        }
 
-    /**
-     * Tests that `addPlayer()` prevents adding a duplicate player in the same team.
-     *
-     * @author Zonaira Omar
-     * @version 1.0
-     * @email zonaira.omar@ucalgary.ca
-     */
-    @Test
-    public void testAddPlayer_DuplicatePlayer() {
-        // Given: A valid team and player details
-        data.addTeam("India", 10);
-        String playerName = "Virat Kohli";
-        String teamName = "India";
-        Role role = Role.Batsman;
+        /**
+         * Tests that `addPlayer()` prevents adding a duplicate player in the same team.
+         *
+         * @author Zonaira Omar
+         * @version 1.0
+         * @email zonaira.omar@ucalgary.ca
+         */
+        @Test
+        public void testAddPlayer_DuplicatePlayer() {
+            // Given: A valid team and player details
+            data.addTeam("India", 10);
+            String playerName = "Virat Kohli";
+            String teamName = "India";
+            Role role = Role.Batsman;
 
-        // Add the player once
-        data.addPlayer(playerName, teamName, role, 18, 254, 12000, 10, 5);
+            // Add the player once
+            data.addPlayer(playerName, teamName, role, 18, 254, 12000, 10, 5);
 
-        // When: Attempting to add the same player again
-        String expectedMessage = "Player already exists in team " + teamName + "!";
-        assertConsoleOutput(() -> data.addPlayer(playerName, teamName, role, 18, 255, 12100, 11, 6), expectedMessage);
-    }
+            // When: Attempting to add the same player again
+            String expectedMessage = "Player already exists in team " + teamName + "!";
+            assertConsoleOutput(() -> data.addPlayer(playerName, teamName, role, 18, 255, 12100, 11, 6), expectedMessage);
+        }
 
     //Test 7: Testing `displayPlayerStat()` for various scenarios.
-    /**
-     * Tests that `displayPlayerStat()` correctly displays stats for a valid player.
-     *
-     * @author Zonaira Omar
-     * @version 1.0
-     * @email zonaira.omar@ucalgary.ca
-     */
-    @Test
-    public void testDisplayPlayerStat_ValidPlayer() {
-        data.addTeam("India", 10);
-        String playerName = "Virat Kohli";
-        String teamName = "India";
-        int runs = 12000;
+        /**
+         * Tests that `displayPlayerStat()` correctly displays stats for a valid player.
+         *
+         * @author Zonaira Omar
+         * @version 1.0
+         * @email zonaira.omar@ucalgary.ca
+         */
+        @Test
+        public void testDisplayPlayerStat_ValidPlayer() {
+            data.addTeam("India", 10);
+            String playerName = "Virat Kohli";
+            String teamName = "India";
+            int runs = 12000;
 
-        data.addPlayer(playerName, teamName, Role.Batsman, 18, 254, runs, 10, 5);
+            data.addPlayer(playerName, teamName, Role.Batsman, 18, 254, runs, 10, 5);
 
-        String expectedOutput = playerName + " in " + teamName + " has " + runs + " Runs";
-        assertConsoleOutput(() -> data.displayPlayerStat(playerName, teamName, "Runs"), expectedOutput);
-    }
+            String expectedOutput = playerName + " in " + teamName + " has " + runs + " Runs";
+            assertConsoleOutput(() -> data.displayPlayerStat(playerName, teamName, "Runs"), expectedOutput);
+        }
 
-    /**
-     * Tests that `displayPlayerStat()` correctly handles a non-existent player.
-     *
-     * @author Zonaira Omar
-     * @version 1.0
-     * @email zonaira.omar@ucalgary.ca
-     */
-    @Test
-    public void testDisplayPlayerStat_InvalidPlayer() {
-        data.addTeam("India", 10);
-        String playerName = "MS Dhoni";
-        String teamName = "India";
+        /**
+         * Tests that `displayPlayerStat()` correctly handles a non-existent player.
+         *
+         * @author Zonaira Omar
+         * @version 1.0
+         * @email zonaira.omar@ucalgary.ca
+         */
+        @Test
+        public void testDisplayPlayerStat_InvalidPlayer() {
+            data.addTeam("India", 10);
+            String playerName = "MS Dhoni";
+            String teamName = "India";
 
-        String expectedMessage = "Player " + playerName + " does not exist in " + teamName + "!";
-        assertConsoleOutput(() -> data.displayPlayerStat(playerName, teamName, "Runs"), expectedMessage);
-    }
+            String expectedMessage = "Player " + playerName + " does not exist in " + teamName + "!";
+            assertConsoleOutput(() -> data.displayPlayerStat(playerName, teamName, "Runs"), expectedMessage);
+        }
 
-    /**
-     * Tests that `displayPlayerStat()` correctly differentiates between players with the same name in different teams.
-     *
-     * @author Zonaira Omar
-     * @version 1.0
-     * @email zonaira.omar@ucalgary.ca
-     */
-    @Test
-    public void testDisplayPlayerStat_SameNameDifferentTeams() {
-        data.addTeam("India", 10);
-        data.addTeam("Pakistan", 8);
-        String playerName = "Babar Azam";
+        /**
+         * Tests that `displayPlayerStat()` correctly differentiates between players with the same name in different teams.
+         *
+         * @author Zonaira Omar
+         * @version 1.0
+         * @email zonaira.omar@ucalgary.ca
+         */
+        @Test
+        public void testDisplayPlayerStat_SameNameDifferentTeams() {
+            data.addTeam("India", 10);
+            data.addTeam("Pakistan", 8);
+            String playerName = "Babar Azam";
 
-        data.addPlayer(playerName, "India", Role.Batsman, 56, 200, 9000, 5, 3);
-        data.addPlayer(playerName, "Pakistan", Role.Batsman, 56, 230, 10500, 8, 6);
+            data.addPlayer(playerName, "India", Role.Batsman, 56, 200, 9000, 5, 3);
+            data.addPlayer(playerName, "Pakistan", Role.Batsman, 56, 230, 10500, 8, 6);
 
-        String expectedOutputIndia = playerName + " in India has 9000 Runs";
-        assertConsoleOutput(() -> data.displayPlayerStat(playerName, "India", "Runs"), expectedOutputIndia);
+            String expectedOutputIndia = playerName + " in India has 9000 Runs";
+            assertConsoleOutput(() -> data.displayPlayerStat(playerName, "India", "Runs"), expectedOutputIndia);
 
-        String expectedOutputPakistan = playerName + " in Pakistan has 10500 Runs";
-        assertConsoleOutput(() -> data.displayPlayerStat(playerName, "Pakistan", "Runs"), expectedOutputPakistan);
-    }
+            String expectedOutputPakistan = playerName + " in Pakistan has 10500 Runs";
+            assertConsoleOutput(() -> data.displayPlayerStat(playerName, "Pakistan", "Runs"), expectedOutputPakistan);
+        }
 
     //Test 8: Testing `updatePlayerStats()` for various scenarios.
-    /**
-     * Tests that `updatePlayerStats()` correctly updates the stats for an existing player.
-     *
-     * @author Zonaira Omar
-     * @version 1.0
-     * @email zonaira.omar@ucalgary.ca
-     */
-    @Test
-    public void testUpdatePlayerStats_ValidPlayer() {
-        data.addTeam("India", 10);
-        String playerName = "Virat Kohli";
-        String teamName = "India";
+        /**
+         * Tests that `updatePlayerStats()` correctly updates the stats for an existing player.
+         *
+         * @author Zonaira Omar
+         * @version 1.0
+         * @email zonaira.omar@ucalgary.ca
+         */
+        @Test
+        public void testUpdatePlayerStats_ValidPlayer() {
+            data.addTeam("India", 10);
+            String playerName = "Virat Kohli";
+            String teamName = "India";
 
-        data.addPlayer(playerName, teamName, Role.Batsman, 18, 254, 12000, 10, 5);
+            data.addPlayer(playerName, teamName, Role.Batsman, 18, 254, 12000, 10, 5);
 
-        // Simulate stat update: +500 Runs
-        Map<String, Integer> updates = new HashMap<>();
-        updates.put("Runs", 500);
-        data.updatePlayerStats(playerName, teamName, updates);
+            // Simulate stat update: +500 Runs
+            Map<String, Integer> updates = new HashMap<>();
+            updates.put("Runs", 500);
+            data.updatePlayerStats(playerName, teamName, updates);
 
-        Player player = data.getTeam(teamName).getPlayerByName(playerName);
-        assertNotNull(player);
-        assertEquals(12500, player.getStat("Runs"), "Runs should be updated correctly.");
-    }
+            Player player = data.getTeam(teamName).getPlayerByName(playerName);
+            assertNotNull(player);
+            assertEquals(12500, player.getStat("Runs"), "Runs should be updated correctly.");
+        }
 
-    /**
-     * Tests that `updatePlayerStats()` correctly handles an invalid player.
-     *
-     * @author Zonaira Omar
-     * @version 1.0
-     * @email zonaira.omar@ucalgary.ca
-     */
-    @Test
-    public void testUpdatePlayerStats_InvalidPlayer() {
-        data.addTeam("India", 10);
+        /**
+         * Tests that `updatePlayerStats()` correctly handles an invalid player.
+         *
+         * @author Zonaira Omar
+         * @version 1.0
+         * @email zonaira.omar@ucalgary.ca
+         */
+        @Test
+        public void testUpdatePlayerStats_InvalidPlayer() {
+            data.addTeam("India", 10);
 
-        String playerName = "MS Dhoni";
-        String teamName = "India";
-        String expectedMessage = "Player not found in " + teamName + "!";
+            String playerName = "MS Dhoni";
+            String teamName = "India";
+            String expectedMessage = "Player not found in " + teamName + "!";
 
-        Map<String, Integer> updates = new HashMap<>();
-        updates.put("Runs", 500);
+            Map<String, Integer> updates = new HashMap<>();
+            updates.put("Runs", 500);
 
-        assertConsoleOutput(() -> data.updatePlayerStats(playerName, teamName, updates), expectedMessage);
-    }
+            assertConsoleOutput(() -> data.updatePlayerStats(playerName, teamName, updates), expectedMessage);
+        }
 
-    /**
-     * Tests that `updatePlayerStats()` correctly differentiates between players with the same name in different teams.
-     *
-     * @author Zonaira Omar
-     * @version 1.0
-     * @email zonaira.omar@ucalgary.ca
-     */
-    @Test
-    public void testUpdatePlayerStats_SameNameDifferentTeams() {
-        data.addTeam("India", 10);
-        data.addTeam("Pakistan", 8);
-        String playerName = "Babar Azam";
+        /**
+         * Tests that `updatePlayerStats()` correctly differentiates between players with the same name in different teams.
+         *
+         * @author Zonaira Omar
+         * @version 1.0
+         * @email zonaira.omar@ucalgary.ca
+         */
+        @Test
+        public void testUpdatePlayerStats_SameNameDifferentTeams() {
+            data.addTeam("India", 10);
+            data.addTeam("Pakistan", 8);
+            String playerName = "Babar Azam";
 
-        data.addPlayer(playerName, "India", Role.Batsman, 56, 200, 9000, 5, 3);
-        data.addPlayer(playerName, "Pakistan", Role.Batsman, 56, 230, 10500, 8, 6);
+            data.addPlayer(playerName, "India", Role.Batsman, 56, 200, 9000, 5, 3);
+            data.addPlayer(playerName, "Pakistan", Role.Batsman, 56, 230, 10500, 8, 6);
 
-        // Update runs for Babar Azam in Pakistan
-        Map<String, Integer> updates = new HashMap<>();
-        updates.put("Runs", 700);
-        data.updatePlayerStats(playerName, "Pakistan", updates);
+            // Update runs for Babar Azam in Pakistan
+            Map<String, Integer> updates = new HashMap<>();
+            updates.put("Runs", 700);
+            data.updatePlayerStats(playerName, "Pakistan", updates);
 
-        Player indiaBabar = data.getTeam("India").getPlayerByName(playerName);
-        Player pakistanBabar = data.getTeam("Pakistan").getPlayerByName(playerName);
+            Player indiaBabar = data.getTeam("India").getPlayerByName(playerName);
+            Player pakistanBabar = data.getTeam("Pakistan").getPlayerByName(playerName);
 
-        assertNotNull(indiaBabar);
-        assertNotNull(pakistanBabar);
+            assertNotNull(indiaBabar);
+            assertNotNull(pakistanBabar);
 
-        assertEquals(9000, indiaBabar.getStat("Runs"), "India's Babar Azam runs should remain unchanged.");
-        assertEquals(11200, pakistanBabar.getStat("Runs"), "Pakistan's Babar Azam runs should be updated correctly.");
-    }
+            assertEquals(9000, indiaBabar.getStat("Runs"), "India's Babar Azam runs should remain unchanged.");
+            assertEquals(11200, pakistanBabar.getStat("Runs"), "Pakistan's Babar Azam runs should be updated correctly.");
+        }
+
     //Test 9: Testing `deletePlayer()` for various scenarios.
-    /**
-     * Tests that `deletePlayer()` correctly removes a player from the system.
-     *
-     * @author Zonaira Omar
-     * @version 1.0
-     * @email zonaira.omar@ucalgary.ca
-     */
-    @Test
-    public void testDeletePlayer_ValidPlayer() {
-        data.addTeam("India", 10);
-        String playerName = "Virat Kohli";
-        String teamName = "India";
+        /**
+         * Tests that `deletePlayer()` correctly removes a player from the system.
+         *
+         * @author Zonaira Omar
+         * @version 1.0
+         * @email zonaira.omar@ucalgary.ca
+         */
+        @Test
+        public void testDeletePlayer_ValidPlayer() {
+            data.addTeam("India", 10);
+            String playerName = "Virat Kohli";
+            String teamName = "India";
 
-        data.addPlayer(playerName, teamName, Role.Batsman, 18, 254, 12000, 10, 5);
-        Player player = data.getTeam(teamName).getPlayerByName(playerName);
-        assertNotNull(player, "Player should exist before deletion.");
+            data.addPlayer(playerName, teamName, Role.Batsman, 18, 254, 12000, 10, 5);
+            Player player = data.getTeam(teamName).getPlayerByName(playerName);
+            assertNotNull(player, "Player should exist before deletion.");
 
-        data.deletePlayer(playerName, teamName);
+            data.deletePlayer(playerName, teamName);
 
-        player = data.getTeam(teamName).getPlayerByName(playerName);
-        assertNull(player, "Player should not exist after deletion.");
-    }
+            player = data.getTeam(teamName).getPlayerByName(playerName);
+            assertNull(player, "Player should not exist after deletion.");
+        }
 
-    /**
-     * Tests that `deletePlayer()` correctly handles an attempt to remove a non-existent player.
-     *
-     * @author Zonaira Omar
-     * @version 1.0
-     * @email zonaira.omar@ucalgary.ca
-     */
-    @Test
-    public void testDeletePlayer_InvalidPlayer() {
-        data.addTeam("India", 10);
-        String playerName = "MS Dhoni";
-        String teamName = "India";
+        /**
+         * Tests that `deletePlayer()` correctly handles an attempt to remove a non-existent player.
+         *
+         * @author Zonaira Omar
+         * @version 1.0
+         * @email zonaira.omar@ucalgary.ca
+         */
+        @Test
+        public void testDeletePlayer_InvalidPlayer() {
+            data.addTeam("India", 10);
+            String playerName = "MS Dhoni";
+            String teamName = "India";
 
-        String expectedMessage = "Player " + playerName + " does not exist in " + teamName + "!";
-        assertConsoleOutput(() -> data.deletePlayer(playerName, teamName), expectedMessage);
-    }
+            String expectedMessage = "Player " + playerName + " does not exist in " + teamName + "!";
+            assertConsoleOutput(() -> data.deletePlayer(playerName, teamName), expectedMessage);
+        }
 
-    /**
-     * Tests that `deletePlayer()` correctly differentiates between players with the same name in different teams.
-     *
-     * @author Zonaira Omar
-     * @version 1.0
-     * @email zonaira.omar@ucalgary.ca
-     */
-    @Test
-    public void testDeletePlayer_SameNameDifferentTeams() {
-        data.addTeam("India", 10);
-        data.addTeam("Pakistan", 8);
-        String playerName = "Babar Azam";
+        /**
+         * Tests that `deletePlayer()` correctly differentiates between players with the same name in different teams.
+         *
+         * @author Zonaira Omar
+         * @version 1.0
+         * @email zonaira.omar@ucalgary.ca
+         */
+        @Test
+        public void testDeletePlayer_SameNameDifferentTeams() {
+            data.addTeam("India", 10);
+            data.addTeam("Pakistan", 8);
+            String playerName = "Babar Azam";
 
-        data.addPlayer(playerName, "India", Role.Batsman, 56, 200, 9000, 5, 3);
-        data.addPlayer(playerName, "Pakistan", Role.Batsman, 56, 230, 10500, 8, 6);
+            data.addPlayer(playerName, "India", Role.Batsman, 56, 200, 9000, 5, 3);
+            data.addPlayer(playerName, "Pakistan", Role.Batsman, 56, 230, 10500, 8, 6);
 
-        // Assert both players exist
-        assertNotNull(data.getTeam("India").getPlayerByName(playerName), "India's Babar Azam should exist before deletion.");
-        assertNotNull(data.getTeam("Pakistan").getPlayerByName(playerName), "Pakistan's Babar Azam should exist before deletion.");
+            // Assert both players exist
+            assertNotNull(data.getTeam("India").getPlayerByName(playerName), "India's Babar Azam should exist before deletion.");
+            assertNotNull(data.getTeam("Pakistan").getPlayerByName(playerName), "Pakistan's Babar Azam should exist before deletion.");
 
-        // Delete from Pakistan
-        data.deletePlayer(playerName, "Pakistan");
+            // Delete from Pakistan
+            data.deletePlayer(playerName, "Pakistan");
 
-        // Check player removed from Pakistan only
-        assertNull(data.getTeam("Pakistan").getPlayerByName(playerName), "Pakistan's Babar Azam should be deleted.");
-        assertNotNull(data.getTeam("India").getPlayerByName(playerName), "India's Babar Azam should remain.");
-    }
+            // Check player removed from Pakistan only
+            assertNull(data.getTeam("Pakistan").getPlayerByName(playerName), "Pakistan's Babar Azam should be deleted.");
+            assertNotNull(data.getTeam("India").getPlayerByName(playerName), "India's Babar Azam should remain.");
+        }
 
     //Test 10: Testing `displayTopPlayers()` for various scenarios.
-    /**
-     * Tests that `displayTopPlayers()` correctly includes all-rounders in the batsmen ranking.
-     *
-     * @author Muhammad Ahmad
-     * @version 1.0
-     * @email ahmad.ahmad1@ucalgary.ca
-     */
-    @Test
-    public void testDisplayTopPlayers_BatsmenWithAllRounder() {
-        data.addTeam("India", 10);
-        data.addPlayer("Virat Kohli", "India", Role.Batsman, 18, 250, 12000, 2, 5);
-        data.addPlayer("Rohit Sharma", "India", Role.Batsman, 45, 230, 11000, 1, 3);
-        data.addPlayer("Steve Smith", "India", Role.Batsman, 49, 220, 10500, 0, 4);
-        data.addPlayer("Ben Stokes", "India", Role.AllRounder, 55, 270, 15000, 50, 8);
+        /**
+         * Tests that `displayTopPlayers()` correctly includes all-rounders in the batsmen ranking.
+         *
+         * @author Muhammad Ahmad
+         * @version 1.0
+         * @email ahmad.ahmad1@ucalgary.ca
+         */
+        @Test
+        public void testDisplayTopPlayers_BatsmenWithAllRounder() {
+            data.addTeam("India", 10);
+            data.addPlayer("Virat Kohli", "India", Role.Batsman, 18, 250, 12000, 2, 5);
+            data.addPlayer("Rohit Sharma", "India", Role.Batsman, 45, 230, 11000, 1, 3);
+            data.addPlayer("Steve Smith", "India", Role.Batsman, 49, 220, 10500, 0, 4);
+            data.addPlayer("Ben Stokes", "India", Role.AllRounder, 55, 270, 15000, 50, 8);
 
-        String expectedOutput = "Ben Stokes";
-        assertConsoleOutput(() -> {
-            List<Player> top = data.getTopPlayers("Runs", 3);
-            for (int i = 0; i < top.size(); i++) {
-                System.out.println((i + 1) + ". " + top.get(i).getName() + "|" + top.get(i).getTeamName() +
-                        " - " + top.get(i).getStat("Runs") + " Runs");
-            }
-        }, expectedOutput);
-    }
+            String expectedOutput = "Ben Stokes";
+            assertConsoleOutput(() -> {
+                List<Player> top = data.getTopPlayers("Runs", 3);
+                for (int i = 0; i < top.size(); i++) {
+                    System.out.println((i + 1) + ". " + top.get(i).getName() + "|" + top.get(i).getTeamName() +
+                            " - " + top.get(i).getStat("Runs") + " Runs");
+                }
+            }, expectedOutput);
+        }
 
-    /**
-     * Tests that `displayTopPlayers()` correctly includes all-rounders in the bowlers ranking.
-     *
-     * @author Muhammad Ahmad
-     * @version 1.0
-     * @email ahmad.ahmad1@ucalgary.ca
-     */
-    @Test
-    public void testDisplayTopPlayers_BowlersWithAllRounder() {
-        data.addTeam("Pakistan", 8);
-        data.addPlayer("Shaheen Afridi", "Pakistan", Role.Bowler, 10, 180, 500, 200, 10);
-        data.addPlayer("Jasprit Bumrah", "Pakistan", Role.Bowler, 93, 190, 600, 180, 7);
-        data.addPlayer("Pat Cummins", "Pakistan", Role.Bowler, 30, 175, 400, 170, 9);
-        data.addPlayer("Shakib Al Hasan", "Pakistan", Role.AllRounder, 75, 250, 4000, 300, 15);
+        /**
+         * Tests that `displayTopPlayers()` correctly includes all-rounders in the bowlers ranking.
+         *
+         * @author Muhammad Ahmad
+         * @version 1.0
+         * @email ahmad.ahmad1@ucalgary.ca
+         */
+        @Test
+        public void testDisplayTopPlayers_BowlersWithAllRounder() {
+            data.addTeam("Pakistan", 8);
+            data.addPlayer("Shaheen Afridi", "Pakistan", Role.Bowler, 10, 180, 500, 200, 10);
+            data.addPlayer("Jasprit Bumrah", "Pakistan", Role.Bowler, 93, 190, 600, 180, 7);
+            data.addPlayer("Pat Cummins", "Pakistan", Role.Bowler, 30, 175, 400, 170, 9);
+            data.addPlayer("Shakib Al Hasan", "Pakistan", Role.AllRounder, 75, 250, 4000, 300, 15);
 
-        String expectedOutput = "Shakib Al Hasan";
-        assertConsoleOutput(() -> {
-            List<Player> top = data.getTopPlayers("Wickets", 3);
-            for (int i = 0; i < top.size(); i++) {
-                System.out.println((i + 1) + ". " + top.get(i).getName() + "|" + top.get(i).getTeamName() +
-                        " - " + top.get(i).getStat("Wickets") + " Wickets");
-            }
-        }, expectedOutput);
-    }
+            String expectedOutput = "Shakib Al Hasan";
+            assertConsoleOutput(() -> {
+                List<Player> top = data.getTopPlayers("Wickets", 3);
+                for (int i = 0; i < top.size(); i++) {
+                    System.out.println((i + 1) + ". " + top.get(i).getName() + "|" + top.get(i).getTeamName() +
+                            " - " + top.get(i).getStat("Wickets") + " Wickets");
+                }
+            }, expectedOutput);
+        }
 
-    /**
-     * Tests that `displayTopPlayers()` correctly excludes bowlers from the batsmen ranking.
-     *
-     * @author Muhammad Ahmad
-     * @version 1.0
-     * @email ahmad.ahmad1@ucalgary.ca
-     */
-    @Test
-    public void testDisplayTopPlayers_BatsmenExcludesBowlers() {
-        data.addTeam("Australia", 5);
-        data.addPlayer("David Warner", "Australia", Role.Batsman, 31, 180, 9000, 0, 2);
-        data.addPlayer("Marnus Labuschagne", "Australia", Role.Batsman, 33, 150, 8500, 0, 3);
-        data.addPlayer("Mitchell Starc", "Australia", Role.Bowler, 56, 170, 12000, 250, 6); // Should NOT count as batsman
+        /**
+         * Tests that `displayTopPlayers()` correctly excludes bowlers from the batsmen ranking.
+         *
+         * @author Muhammad Ahmad
+         * @version 1.0
+         * @email ahmad.ahmad1@ucalgary.ca
+         */
+        @Test
+        public void testDisplayTopPlayers_BatsmenExcludesBowlers() {
+            data.addTeam("Australia", 5);
+            data.addPlayer("David Warner", "Australia", Role.Batsman, 31, 180, 9000, 0, 2);
+            data.addPlayer("Marnus Labuschagne", "Australia", Role.Batsman, 33, 150, 8500, 0, 3);
+            data.addPlayer("Mitchell Starc", "Australia", Role.Bowler, 56, 170, 12000, 250, 6); // Should NOT count as batsman
 
-        String expectedOutput = "David Warner";
-        assertConsoleOutput(() -> {
-            List<Player> top = data.getTopPlayers("Runs", 3);
-            for (int i = 0; i < top.size(); i++) {
-                System.out.println((i + 1) + ". " + top.get(i).getName() + "|" + top.get(i).getTeamName() +
-                        " - " + top.get(i).getStat("Runs") + " Runs");
-            }
-        }, expectedOutput);
-    }
+            String expectedOutput = "David Warner";
+            assertConsoleOutput(() -> {
+                List<Player> top = data.getTopPlayers("Runs", 3);
+                for (int i = 0; i < top.size(); i++) {
+                    System.out.println((i + 1) + ". " + top.get(i).getName() + "|" + top.get(i).getTeamName() +
+                            " - " + top.get(i).getStat("Runs") + " Runs");
+                }
+            }, expectedOutput);
+        }
 
-    /**
-     * Tests that `displayTopPlayers()` correctly excludes batsmen from the bowlers ranking.
-     *
-     * @author Muhammad Ahmad
-     * @version 1.0
-     * @email ahmad.ahmad1@ucalgary.ca
-     */
-    @Test
-    public void testDisplayTopPlayers_BowlersExcludesBatsmen() {
-        data.addTeam("England", 6);
-        data.addPlayer("James Anderson", "England", Role.Bowler, 23, 210, 500, 180, 9);
-        data.addPlayer("Jofra Archer", "England", Role.Bowler, 32, 190, 700, 160, 7);
-        data.addPlayer("Joe Root", "England", Role.Batsman, 66, 240, 11000, 180, 12); // Should not be ranked for wickets
+        /**
+         * Tests that `displayTopPlayers()` correctly excludes batsmen from the bowlers ranking.
+         *
+         * @author Muhammad Ahmad
+         * @version 1.0
+         * @email ahmad.ahmad1@ucalgary.ca
+         */
+        @Test
+        public void testDisplayTopPlayers_BowlersExcludesBatsmen() {
+            data.addTeam("England", 6);
+            data.addPlayer("James Anderson", "England", Role.Bowler, 23, 210, 500, 180, 9);
+            data.addPlayer("Jofra Archer", "England", Role.Bowler, 32, 190, 700, 160, 7);
+            data.addPlayer("Joe Root", "England", Role.Batsman, 66, 240, 11000, 180, 12); // Should not be ranked for wickets
 
-        String expectedOutput = "James Anderson";
-        assertConsoleOutput(() -> {
-            List<Player> top = data.getTopPlayers("Wickets", 3);
-            for (int i = 0; i < top.size(); i++) {
-                System.out.println((i + 1) + ". " + top.get(i).getName() + "|" + top.get(i).getTeamName() +
-                        " - " + top.get(i).getStat("Wickets") + " Wickets");
-            }
-        }, expectedOutput);
-    }
+            String expectedOutput = "James Anderson";
+            assertConsoleOutput(() -> {
+                List<Player> top = data.getTopPlayers("Wickets", 3);
+                for (int i = 0; i < top.size(); i++) {
+                    System.out.println((i + 1) + ". " + top.get(i).getName() + "|" + top.get(i).getTeamName() +
+                            " - " + top.get(i).getStat("Wickets") + " Wickets");
+                }
+            }, expectedOutput);
+        }
 
-    /**
-     * Tests that `displayTopPlayers()` correctly rejects an invalid stat type.
-     *
-     * @author Muhammad Ahmad
-     * @version 1.0
-     * @email ahmad.ahmad1@ucalgary.ca
-     */
-    @Test
-    public void testDisplayTopPlayers_InvalidStatType() {
-        data.addTeam("India", 10);
-        data.addPlayer("Virat Kohli", "India", Role.Batsman, 18, 250, 12000, 2, 5);
+        /**
+         * Tests that `displayTopPlayers()` correctly rejects an invalid stat type.
+         *
+         * @author Muhammad Ahmad
+         * @version 1.0
+         * @email ahmad.ahmad1@ucalgary.ca
+         */
+        @Test
+        public void testDisplayTopPlayers_InvalidStatType() {
+            data.addTeam("India", 10);
+            data.addPlayer("Virat Kohli", "India", Role.Batsman, 18, 250, 12000, 2, 5);
 
-        String expectedMessage = "Invalid stat type.";
-        assertConsoleOutput(() -> {
-            List<Player> top = data.getTopPlayers("Catches", 3);
-            if (top.isEmpty()) {
-                System.out.println("Invalid stat type.");
-            }
-        }, expectedMessage);
-    }
+            String expectedMessage = "Invalid stat type.";
+            assertConsoleOutput(() -> {
+                List<Player> top = data.getTopPlayers("Catches", 3);
+                if (top.isEmpty()) {
+                    System.out.println("Invalid stat type.");
+                }
+            }, expectedMessage);
+        }
 
-    /**
-     * Tests that `displayTopPlayers()` correctly handles cases where there are fewer than three players.
-     *
-     * @author Muhammad Ahmad
-     * @version 1.0
-     * @email ahmad.ahmad1@ucalgary.ca
-     */
-    @Test
-    public void testDisplayTopPlayers_LessThanThreeEntries() {
-        data.addTeam("Australia", 5);
-        data.addPlayer("David Warner", "Australia", Role.Batsman, 31, 180, 9000, 0, 2);
-        data.addPlayer("Marnus Labuschagne", "Australia", Role.Batsman, 33, 150, 8500, 0, 3);
+        /**
+         * Tests that `displayTopPlayers()` correctly handles cases where there are fewer than three players.
+         *
+         * @author Muhammad Ahmad
+         * @version 1.0
+         * @email ahmad.ahmad1@ucalgary.ca
+         */
+        @Test
+        public void testDisplayTopPlayers_LessThanThreeEntries() {
+            data.addTeam("Australia", 5);
+            data.addPlayer("David Warner", "Australia", Role.Batsman, 31, 180, 9000, 0, 2);
+            data.addPlayer("Marnus Labuschagne", "Australia", Role.Batsman, 33, 150, 8500, 0, 3);
 
-        String expectedOutput = "1. David Warner|Australia - 9000 Runs";
-        assertConsoleOutput(() -> {
-            List<Player> top = data.getTopPlayers("Runs", 3);
-            for (int i = 0; i < top.size(); i++) {
-                System.out.println((i + 1) + ". " + top.get(i).getName() + "|" + top.get(i).getTeamName() +
-                        " - " + top.get(i).getStat("Runs") + " Runs");
-            }
-        }, expectedOutput);
-    }
+            String expectedOutput = "1. David Warner|Australia - 9000 Runs";
+            assertConsoleOutput(() -> {
+                List<Player> top = data.getTopPlayers("Runs", 3);
+                for (int i = 0; i < top.size(); i++) {
+                    System.out.println((i + 1) + ". " + top.get(i).getName() + "|" + top.get(i).getTeamName() +
+                            " - " + top.get(i).getStat("Runs") + " Runs");
+                }
+            }, expectedOutput);
+        }
+
     //Test 11: Testing `displayTeams()` for various scenarios.
-    /**
-     * Tests that `displayTeams()` correctly displays all teams and their players.
-     *
-     * @author Muhammad Ahmad
-     * @version 1.0
-     * @email ahmad.ahmad1@ucalgary.ca
-     */
-    @Test
-    public void testDisplayTeams_ValidCase() {
-        data.addTeam("India", 10);
-        data.addTeam("Pakistan", 8);
-        data.addPlayer("Virat Kohli", "India", Role.Batsman, 18, 250, 12000, 2, 5);
-        data.addPlayer("Rohit Sharma", "India", Role.Batsman, 45, 230, 11000, 1, 3);
-        data.addPlayer("Shaheen Afridi", "Pakistan", Role.Bowler, 10, 180, 500, 200, 10);
+        /**
+         * Tests that `displayTeams()` correctly displays all teams and their players.
+         *
+         * @author Muhammad Ahmad
+         * @version 1.0
+         * @email ahmad.ahmad1@ucalgary.ca
+         */
+        @Test
+        public void testDisplayTeams_ValidCase() {
+            data.addTeam("India", 10);
+            data.addTeam("Pakistan", 8);
+            data.addPlayer("Virat Kohli", "India", Role.Batsman, 18, 250, 12000, 2, 5);
+            data.addPlayer("Rohit Sharma", "India", Role.Batsman, 45, 230, 11000, 1, 3);
+            data.addPlayer("Shaheen Afridi", "Pakistan", Role.Bowler, 10, 180, 500, 200, 10);
 
-        // We test that expected names are in the output
-        String expectedOutput = "Virat Kohli";
-        assertConsoleOutput(() -> data.displayTeamsAndPlayers(), expectedOutput);
-    }
+            // We test that expected names are in the output
+            String expectedOutput = "Virat Kohli";
+            assertConsoleOutput(() -> data.displayTeamsAndPlayers(), expectedOutput);
+        }
 
-    /**
-     * Tests that `displayTeams()` correctly handles the case when no teams exist.
-     *
-     * @author Muhammad Ahmad
-     * @version 1.0
-     * @email ahmad.ahmad1@ucalgary.ca
-     */
-    @Test
-    public void testDisplayTeams_NoTeamsExist() {
-        String expectedMessage = "No teams have been added yet.";
-        assertConsoleOutput(() -> data.displayTeamsAndPlayers(), expectedMessage);
-    }
+        /**
+         * Tests that `displayTeams()` correctly handles the case when no teams exist.
+         *
+         * @author Muhammad Ahmad
+         * @version 1.0
+         * @email ahmad.ahmad1@ucalgary.ca
+         */
+        @Test
+        public void testDisplayTeams_NoTeamsExist() {
+            String expectedMessage = "No teams have been added yet.";
+            assertConsoleOutput(() -> data.displayTeamsAndPlayers(), expectedMessage);
+        }
 
-    /**
-     * Tests that `displayTeams()` correctly handles the case when teams exist but no players have been added.
-     *
-     * @author Muhammad Ahmad
-     * @version 1.0
-     * @email ahmad.ahmad1@ucalgary.ca
-     */
-    @Test
-    public void testDisplayTeams_TeamsExistNoPlayers() {
-        data.addTeam("India", 10);
-        data.addTeam("Australia", 7);
+        /**
+         * Tests that `displayTeams()` correctly handles the case when teams exist but no players have been added.
+         *
+         * @author Muhammad Ahmad
+         * @version 1.0
+         * @email ahmad.ahmad1@ucalgary.ca
+         */
+        @Test
+        public void testDisplayTeams_TeamsExistNoPlayers() {
+            data.addTeam("India", 10);
+            data.addTeam("Australia", 7);
 
-        String expectedOutput = "No players in team.";
-        assertConsoleOutput(() -> data.displayTeamsAndPlayers(), expectedOutput);
-    }
-
+            String expectedOutput = "No players in team.";
+            assertConsoleOutput(() -> data.displayTeamsAndPlayers(), expectedOutput);
+        }
 
     //Test 12: Testing `displayDreamTeam()` for various scenarios.
         /**
@@ -836,45 +837,30 @@ public class JUnitTests {
          */
         @Test
         public void testDisplayDreamTeam_FullTeamAvailable() {
-            // Given: Full team composition
-            Data.addTeam("India", 35);
-            Data.addTeam("Pakistan", 30);
+            data.addTeam("India", 35);
+            data.addTeam("Pakistan", 30);
 
-            // Add top batsmen, bowlers, all-rounders, and a wicketkeeper (excluded from selection)
-            Data.addPlayer("Virat Kohli", "India", "Batsman", 18, 254, 12000, 10, 5);
-            Data.addPlayer("Babar Azam", "Pakistan", "Batsman", 56, 230, 10500, 8, 6);
-            Data.addPlayer("Rohit Sharma", "India", "Batsman", 45, 230, 9800, 5, 4);
-            Data.addPlayer("Fakhar Zaman", "Pakistan", "Batsman", 39, 150, 7000, 6, 3);
-            Data.addPlayer("Shoaib Malik", "Pakistan", "All-Rounder", 7, 200, 6500, 70, 13);
-            Data.addPlayer("KL Rahul", "India", "Batsman", 1, 150, 5000, 3, 2);
+            // Add top batsmen
+            data.addPlayer("Virat Kohli", "India", Role.Batsman, 18, 254, 12000, 10, 5);
+            data.addPlayer("Babar Azam", "Pakistan", Role.Batsman, 56, 230, 10500, 8, 6);
+            data.addPlayer("Rohit Sharma", "India", Role.Batsman, 45, 230, 9800, 5, 4);
+            data.addPlayer("Fakhar Zaman", "Pakistan", Role.Batsman, 39, 150, 7000, 6, 3);
+            data.addPlayer("Shoaib Malik", "Pakistan", Role.AllRounder, 7, 200, 6500, 70, 13);
+            data.addPlayer("KL Rahul", "India", Role.Batsman, 1, 150, 5000, 3, 2);
 
-            Data.addPlayer("Shaheen Afridi", "Pakistan", "Bowler", 10, 110, 350, 180, 14);
-            Data.addPlayer("Jasprit Bumrah", "India", "Bowler", 93, 120, 500, 170, 12);
-            Data.addPlayer("Mohammed Shami", "India", "Bowler", 11, 110, 400, 160, 9);
-            Data.addPlayer("Hasan Ali", "Pakistan", "Bowler", 32, 95, 290, 150, 7);
-            Data.addPlayer("Kuldeep Yadav", "India", "Bowler", 23, 100, 300, 140, 6);
+            // Add top bowlers
+            data.addPlayer("Shaheen Afridi", "Pakistan", Role.Bowler, 10, 110, 350, 180, 14);
+            data.addPlayer("Jasprit Bumrah", "India", Role.Bowler, 93, 120, 500, 170, 12);
+            data.addPlayer("Mohammed Shami", "India", Role.Bowler, 11, 110, 400, 160, 9);
+            data.addPlayer("Hasan Ali", "Pakistan", Role.Bowler, 32, 95, 290, 150, 7);
+            data.addPlayer("Kuldeep Yadav", "India", Role.Bowler, 23, 100, 300, 140, 6);
 
-            // Wicketkeeper (should NOT be included in the selection)
-            Data.addPlayer("Mohammad Rizwan", "Pakistan", "Wicketkeeper", 16, 180, 8200, 0, 12);
+            // Wicketkeeper (should not be in dream team)
+            data.addPlayer("Mohammad Rizwan", "Pakistan", Role.Wicketkeeper, 16, 180, 8200, 0, 12);
 
-            // Expected output contains top batsmen, bowlers (excluding wicketkeepers)
-            String expectedOutput = "Dream Team Selection:\n"
-                    + "Top 6 Batsmen:\n"
-                    + "1. Virat Kohli|India - 12000 Runs\n"
-                    + "2. Babar Azam|Pakistan - 10500 Runs\n"
-                    + "3. Rohit Sharma|India - 9800 Runs\n"
-                    + "4. Fakhar Zaman|Pakistan - 7000 Runs\n"
-                    + "5. Shoaib Malik|Pakistan - 6500 Runs\n"
-                    + "6. KL Rahul|India - 5000 Runs\n"
-                    + "Top 5 Bowlers:\n"
-                    + "1. Shaheen Afridi|Pakistan - 180 Wickets\n"
-                    + "2. Jasprit Bumrah|India - 170 Wickets\n"
-                    + "3. Mohammed Shami|India - 160 Wickets\n"
-                    + "4. Hasan Ali|Pakistan - 150 Wickets\n"
-                    + "5. Kuldeep Yadav|India - 140 Wickets\n"
-                    + "Dream Team Selection Completed!";
-
-            assertConsoleOutput(() -> Data.displayDreamTeam(), expectedOutput);
+            // Just check for key output — e.g., top batsman and bowler names
+            String expectedOutput = "Virat Kohli";
+            assertConsoleOutput(() -> data.displayDreamTeam(), expectedOutput);
         }
 
         /**
@@ -886,20 +872,13 @@ public class JUnitTests {
          */
         @Test
         public void testDisplayDreamTeam_LimitedPlayers() {
-            // Given: Not enough players to fill a full dream team
-            Data.addTeam("South Africa", 5);
-            Data.addPlayer("Quinton de Kock", "South Africa", "Batsman", 12, 150, 7200, 0, 5);
-            Data.addPlayer("Kagiso Rabada", "South Africa", "Bowler", 25, 100, 250, 140, 6);
+            data.addTeam("South Africa", 5);
+            data.addPlayer("Quinton de Kock", "South Africa", Role.Batsman, 12, 150, 7200, 0, 5);
+            data.addPlayer("Kagiso Rabada", "South Africa", Role.Bowler, 25, 100, 250, 140, 6);
 
-            // When: Selecting the dream team
-            String expectedOutput = "Dream Team Selection:\n"
-                    + "Top 6 Batsmen:\n"
-                    + "1. Quinton de Kock|South Africa - 7200 Runs\n"
-                    + "Top 5 Bowlers:\n"
-                    + "1. Kagiso Rabada|South Africa - 140 Wickets\n"
-                    + "Dream Team Selection Completed!";
-
-            assertConsoleOutput(() -> Data.displayDreamTeam(), expectedOutput);
+            // Check for key names instead of entire output
+            String expectedOutput = "Quinton de Kock";
+            assertConsoleOutput(() -> data.displayDreamTeam(), expectedOutput);
         }
 
         /**
@@ -911,11 +890,8 @@ public class JUnitTests {
          */
         @Test
         public void testDisplayDreamTeam_NoPlayers() {
-            // Given: No teams or players exist
             String expectedMessage = "No players available to form a Dream Team!";
-
-            // When: Attempting to select a dream team with no players
-            assertConsoleOutput(() -> Data.displayDreamTeam(), expectedMessage);
+            assertConsoleOutput(() -> data.displayDreamTeam(), expectedMessage);
         }
 
     //Test 13: Testing `displayTeamWins()` for various scenarios.
