@@ -8,7 +8,6 @@ import java.io.FileWriter;
 import java.io.IOException;
 import java.io.PrintWriter;
 
-
 /**
  * Enumeration representing the different roles a cricket player can have.
  * These roles determine the player's primary skill set and are used when
@@ -25,7 +24,6 @@ enum Role {
     Wicketkeeper;
 }
 
-
 /**
  * Interface defining basic operations for updating and retrieving
  * individual statistical fields for a player.
@@ -37,7 +35,6 @@ enum Role {
  * @email muhammadzohaib.talat@ucalgary.ca
  */
 interface StatTracking {
-
     /**
      * Updates the specified stat by the given value.
      * @param stat  The name of the stat to update (e.g., "Runs", "Wickets")
@@ -301,18 +298,16 @@ abstract class Player implements Comparable<Player>, StatTracking {
     }
 }
 
-//ZOHAIB
 // INHERITANCE: Player Role Subclasses
 // These extend the abstract Player class to represent specific cricket roles
 // Each subclass sets default values for stats based on the player's primary responsibility
+// All below functions are made by;
+// author Muhammad Zohaib Talat
+// version 1.0
+// email muhammadzohaib.talat@ucalgary.ca
 /**
  * Represents a Batsman player, whose primary role is scoring runs.
  * Wickets are automatically set to 0 since batsmen do not bowl.
- *
- * All below functions are made by;
- * @author Muhammad Zohaib Talat
- * @version 1.0
- * @email muhammadzohaib.talat@ucalgary.ca
  */
 class Batsman extends Player {
     public Batsman(String name, int jersey, Team team, int matches, int runs, int catches) {
@@ -490,7 +485,9 @@ class Team implements Comparable<Team> {
         return name + " (Wins: " + wins + ")";
     }
 }
-/**SS
+// Zohaib Functions End
+
+/**
  * Manages all cricket-related data in the application, including teams and players.
  * Acts as the primary logic layer that connects user input (via UI) with data storage.
  * This class is responsible for:
