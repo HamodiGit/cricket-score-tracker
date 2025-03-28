@@ -1040,4 +1040,75 @@ public class JUnitTests {
             assertTrue(!Files.exists(tempFile) || Files.readAllLines(tempFile).isEmpty());
         }
 
+    //Test 15: Testing `LoadFromCSV()` for various scenarios.
+        /**
+         * Verifies that `loadFromCSV()` successfully reads valid CSV data.
+         * Ensures that:
+         * - Teams are correctly created with their win counts
+         * - Players are added to their respective teams
+         * - No errors are thrown during the process
+         *
+         * @throws IOException if file creation or writing fails.
+         * @author Muhammad Ahmad
+         * @version 1.0
+         * @email ahmad.ahmad1@ucalgary.ca
+         */
+        @Test
+        void testLoadFromCSV_validData_createsTeamsAndPlayers() throws IOException {
+            String csvContent = """
+                    TeamName,MatchesWon,PlayerName,Role,Jersey,Matches,Runs,Wickets,Catches
+                    India,10,Virat Kohli,Batsman,18,250,12000,0,50
+                    Pakistan,5,Shaheen Afridi,Bowler,10,100,0,150,20
+                    """;
+
+            Path tempFile = Files.createTempFile("cricket_load_valid", ".csv");
+            Files.writeString(tempFile, csvContent);
+
+            Data data = new Data();
+            data.loadFromCSV(tempFile.toString());
+
+            assertNotNull(data.getTeam("India"));
+            assertEquals(10, data.getTeam("India").getWins());
+            assertEquals(1, data.getTeam("India").getPlayers().size());
+
+            assertNotNull(data.getTeam("Pakistan"));
+            assertEquals(1, data.getTeam("Pakistan").getPlayers().size());
+        }
+
+        /**
+         * Ensures `loadFromCSV()` handles malformed lines gracefully.
+         * Verifies that:
+         * - Lines with too few fields are skipped
+         * - Lines with invalid enum values (e.g., bad Role) are skipped
+         * - Valid lines are still processed correctly
+         * - The method does not throw or crash on bad input
+         *
+         * @throws IOException if file operations fail.
+         * @author Muhammad Ahmad
+         * @version 1.0
+         * @email ahmad.ahmad1@ucalgary.ca
+         */
+        @Test
+        void testLoadFromCSV_invalidLines_skipsThemWithoutCrashing() throws IOException {
+            String csvContent = """
+                    TeamName,MatchesWon,PlayerName,Role,Jersey,Matches,Runs,Wickets,Catches
+                    India,10,Virat Kohli,Batsman,18,250,12000,0,50
+                    InvalidLine,missing,fields
+                    Pakistan,5,Shaheen Afridi,NOTAROLE,10,100,0,150,20
+                    """;
+
+            Path tempFile = Files.createTempFile("cricket_load_invalid", ".csv");
+            Files.writeString(tempFile, csvContent);
+
+            Data data = new Data();
+            data.loadFromCSV(tempFile.toString());
+
+            // Line 2 is valid
+            assertNotNull(data.getTeam("India"));
+            assertEquals(1, data.getTeam("India").getPlayers().size());
+
+            // Line 3 is invalid (too short), line 4 has bad enum -> both skipped
+            assertNull(data.getTeam("InvalidLine"));
+            assertNull(data.getTeam("Pakistan"));
+        }
 }
