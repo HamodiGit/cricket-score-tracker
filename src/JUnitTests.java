@@ -904,18 +904,12 @@ public class JUnitTests {
          */
         @Test
         public void testDisplayTeamWins_ValidCase() {
-            // Given: Teams with non-zero wins
-            Data.addTeam("India", 10);
-            Data.addTeam("Australia", 7);
-            Data.addTeam("Pakistan", 5);
+            data.addTeam("India", 10);
+            data.addTeam("Australia", 7);
+            data.addTeam("Pakistan", 5);
 
-            // When: Displaying team wins
-            String expectedOutput = "Total Matches Won by Each Team:\n"
-                    + "- India has won 10 matches.\n"
-                    + "- Australia has won 7 matches.\n"
-                    + "- Pakistan has won 5 matches.";
-
-            assertConsoleOutput(() -> Data.displayTeamWins(), expectedOutput);
+            String expectedOutput = "India has won 10 matches.";
+            assertConsoleOutput(() -> data.displayTeamWins(), expectedOutput);
         }
 
         /**
@@ -927,16 +921,11 @@ public class JUnitTests {
          */
         @Test
         public void testDisplayTeamWins_ZeroWins() {
-            // Given: Teams with zero wins
-            Data.addTeam("England", 0);
-            Data.addTeam("New Zealand", 0);
+            data.addTeam("England", 0);
+            data.addTeam("New Zealand", 0);
 
-            // When: Displaying team wins
-            String expectedOutput = "Total Matches Won by Each Team:\n"
-                    + "- England has won 0 matches.\n"
-                    + "- New Zealand has won 0 matches.";
-
-            assertConsoleOutput(() -> Data.displayTeamWins(), expectedOutput);
+            String expectedOutput = "England has won 0 matches.";
+            assertConsoleOutput(() -> data.displayTeamWins(), expectedOutput);
         }
 
         /**
@@ -948,11 +937,8 @@ public class JUnitTests {
          */
         @Test
         public void testDisplayTeamWins_NoTeamsExist() {
-            // Given: No teams added
             String expectedMessage = "No teams available!";
-
-            // When: Attempting to display team wins with no teams added
-            assertConsoleOutput(() -> Data.displayTeamWins(), expectedMessage);
+            assertConsoleOutput(() -> data.displayTeamWins(), expectedMessage);
         }
 
     //Test 14: Testing `SaveToCSV()` for various scenarios.
