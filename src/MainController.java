@@ -132,5 +132,24 @@ public class MainController {
         printButton.setDisable(true);
     }
 
+    /**
+     * Loads player and team data from a CSV file at application startup.
+     * This method is triggered by the JavaFXMain class when a filename
+     * is passed as a command-line argument. It appends the result to
+     * the on-screen console.
+     *
+     * @param filename The name of the CSV file to load.
+     * @author Muhammad Ahmad
+     * @version 1.0
+     * @email ahmad.ahmad1@ucalgary.ca
+     */
+    public void loadFromStartupFile(String filename) {
+        // Call the backend method to load data and store the result message
+        String result = data.loadFromCSV(filename);
+
+        // Display confirmation message in the GUI console
+        appendToConsole("Loaded from startup file: " + result);
+    }
+
 
 }
