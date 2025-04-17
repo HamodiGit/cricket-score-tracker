@@ -9,6 +9,7 @@
 <?import javafx.scene.control.ScrollPane?>
 <?import javafx.scene.control.SplitPane?>
 <?import javafx.scene.control.TextField?>
+<?import javafx.scene.control.ToggleGroup?>
 <?import javafx.scene.layout.AnchorPane?>
 <?import javafx.scene.layout.ColumnConstraints?>
 <?import javafx.scene.layout.GridPane?>
@@ -106,7 +107,6 @@
                       <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
                       <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
                         <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
-                        <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
                     </rowConstraints>
                      <children>
                         <Text strokeType="OUTSIDE" strokeWidth="0.0" text="Selection" textAlignment="CENTER" wrappingWidth="104.5859375">
@@ -114,12 +114,39 @@
                               <Font size="22.0" />
                            </font>
                         </Text>
-                        <RadioButton mnemonicParsing="false" text="Add Team" GridPane.rowIndex="1" />
-                        <RadioButton layoutX="110.0" layoutY="47.0" mnemonicParsing="false" text="Update Team" GridPane.rowIndex="2" />
-                        <RadioButton layoutX="110.0" layoutY="77.0" mnemonicParsing="false" text="Add Player" GridPane.rowIndex="3" />
-                        <RadioButton layoutX="110.0" layoutY="107.0" mnemonicParsing="false" text="Update Player" GridPane.rowIndex="4" />
-                        <RadioButton mnemonicParsing="false" text="Delete Player Data" GridPane.columnIndex="1" GridPane.rowIndex="1" />
-                        <RadioButton layoutX="110.0" layoutY="47.0" mnemonicParsing="false" text="Remove Team" GridPane.columnIndex="1" GridPane.rowIndex="2" />
+                        <RadioButton mnemonicParsing="false" text="Add Team" GridPane.rowIndex="1">
+                           <toggleGroup>
+                              <ToggleGroup fx:id="inputToggle" />
+                           </toggleGroup>
+                           <font>
+                              <Font size="13.0" />
+                           </font>
+                        </RadioButton>
+                        <RadioButton layoutX="110.0" layoutY="47.0" mnemonicParsing="false" text="Update Team" toggleGroup="$inputToggle" GridPane.rowIndex="2">
+                           <font>
+                              <Font size="13.0" />
+                           </font>
+                        </RadioButton>
+                        <RadioButton layoutX="110.0" layoutY="77.0" mnemonicParsing="false" text="Add Player" toggleGroup="$inputToggle" GridPane.rowIndex="3">
+                           <font>
+                              <Font size="13.0" />
+                           </font>
+                        </RadioButton>
+                        <RadioButton layoutX="110.0" layoutY="107.0" mnemonicParsing="false" text="Update Player" toggleGroup="$inputToggle" GridPane.columnIndex="1" GridPane.rowIndex="3">
+                           <font>
+                              <Font size="13.0" />
+                           </font>
+                        </RadioButton>
+                        <RadioButton mnemonicParsing="false" text="Delete Player Data" toggleGroup="$inputToggle" GridPane.columnIndex="1" GridPane.rowIndex="1">
+                           <font>
+                              <Font size="13.0" />
+                           </font>
+                        </RadioButton>
+                        <RadioButton layoutX="110.0" layoutY="47.0" mnemonicParsing="false" text="Remove Team" toggleGroup="$inputToggle" GridPane.columnIndex="1" GridPane.rowIndex="2">
+                           <font>
+                              <Font size="13.0" />
+                           </font>
+                        </RadioButton>
                      </children>
                   </GridPane>
                   <Button layoutX="35.0" layoutY="601.0" mnemonicParsing="false" prefHeight="40.0" prefWidth="192.0" text="Enter" />
@@ -166,43 +193,46 @@
                            <font>
                               <Font size="13.0" />
                            </font>
+                           <toggleGroup>
+                              <ToggleGroup fx:id="outputToggle" />
+                           </toggleGroup>
                         </RadioButton>
-                        <RadioButton layoutX="10.0" layoutY="17.0" mnemonicParsing="false" text="Top 3 Batsman" GridPane.rowIndex="1">
+                        <RadioButton layoutX="10.0" layoutY="17.0" mnemonicParsing="false" text="Top 3 Batsman" toggleGroup="$outputToggle" GridPane.rowIndex="1">
                            <font>
                               <Font size="13.0" />
                            </font>
                         </RadioButton>
-                        <RadioButton mnemonicParsing="false" text="Dream Team" GridPane.rowIndex="4">
+                        <RadioButton mnemonicParsing="false" text="Dream Team" toggleGroup="$outputToggle" GridPane.rowIndex="4">
                            <font>
                               <Font size="13.0" />
                            </font>
                         </RadioButton>
-                        <RadioButton mnemonicParsing="false" text="Total Wickets" GridPane.columnIndex="1">
+                        <RadioButton mnemonicParsing="false" text="Total Wickets" toggleGroup="$outputToggle" GridPane.columnIndex="1">
                            <font>
                               <Font size="13.0" />
                            </font>
                         </RadioButton>
-                        <RadioButton mnemonicParsing="false" text="Total Catches" GridPane.columnIndex="1" GridPane.rowIndex="2">
+                        <RadioButton mnemonicParsing="false" text="Total Catches" toggleGroup="$outputToggle" GridPane.columnIndex="1" GridPane.rowIndex="2">
                            <font>
                               <Font size="13.0" />
                            </font>
                         </RadioButton>
-                        <RadioButton mnemonicParsing="false" text="Total Matches " GridPane.columnIndex="1" GridPane.rowIndex="1">
+                        <RadioButton mnemonicParsing="false" text="Total Matches " toggleGroup="$outputToggle" GridPane.columnIndex="1" GridPane.rowIndex="1">
                            <font>
                               <Font size="13.0" />
                            </font>
                         </RadioButton>
-                        <RadioButton mnemonicParsing="false" text="Top 3 Batsman" GridPane.rowIndex="2">
+                        <RadioButton mnemonicParsing="false" text="Top 3 Batsman" toggleGroup="$outputToggle" GridPane.rowIndex="2">
                            <font>
                               <Font size="13.0" />
                            </font>
                         </RadioButton>
-                        <RadioButton mnemonicParsing="false" text="Total Runs " GridPane.rowIndex="3">
+                        <RadioButton mnemonicParsing="false" text="Total Runs " toggleGroup="$outputToggle" GridPane.rowIndex="3">
                            <font>
                               <Font size="13.0" />
                            </font>
                         </RadioButton>
-                        <RadioButton mnemonicParsing="false" text="Total Wins by Team" GridPane.columnIndex="1" GridPane.rowIndex="3">
+                        <RadioButton mnemonicParsing="false" text="Total Wins by Team" toggleGroup="$outputToggle" GridPane.columnIndex="1" GridPane.rowIndex="3">
                            <font>
                               <Font size="13.0" />
                            </font>
