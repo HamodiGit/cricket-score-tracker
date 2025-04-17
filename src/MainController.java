@@ -151,5 +151,29 @@ public class MainController {
         appendToConsole("Loaded from startup file: " + result);
     }
 
+    // === Input Validation Logic ===
+
+    /**
+     * Disables all input fields and the Enter button.
+     * This method is called during initialization and whenever
+     * no valid input action is selected, to prevent unintended input.
+     *
+     * @author Muhammad Ahmad
+     * @version 1.0
+     * @email ahmad.ahmad1@ucalgary.ca
+     */
+    private void disableAllInputs() {
+        teamNameField.setDisable(true);         // Disable team name field
+        teamWinsField.setDisable(true);         // Disable team wins field
+        playerNameField.setDisable(true);       // Disable player name field
+        playerRoleDropdown.setDisable(true);    // Disable player role selection
+        jerseyField.setDisable(true);           // Disable jersey number field
+        matchesField.setDisable(true);          // Disable matches played field
+        runsField.setDisable(true);             // Disable runs scored field
+        wicketsField.setDisable(true);          // Disable wickets taken field
+        catchesField.setDisable(true);          // Disable catches field
+        enterButton.setDisable(true);           // Disable Enter button until valid state
+    }
+
 
 }
