@@ -263,5 +263,42 @@ public class MainController {
         playerRoleDropdown.valueProperty().addListener((obs, oldVal, newVal) -> validateFields());
     }
 
+    /**
+     * Validates user input based on the currently selected input option.
+     * This method enables the Enter button only if all required fields
+     * for the selected action are correctly filled and properly formatted.
+     * It supports separate validation rules for adding, updating, and deleting
+     * teams and players by checking whether values are non-empty and numeric.
+     *
+     * @author Muhammad Ahmad
+     * @version 1.0
+     * @email ahmad.ahmad1@ucalgary.ca
+     */
+    private void validateFields() {
+        Toggle selected = inputToggle.getSelectedToggle(); // Get the selected input radio button
+        boolean valid = false; // Tracks whether the current form is valid
+
+        // === Validation for "Add Team" or "Update Team" ===
+        if (selected == addTeamRadio || selected == updateTeamRadio) {
+            valid = isText(teamNameField.getText()) && isInteger(teamWinsField.getText());
+        }
+
+        // === Validation for "Remove Team" ===
+        else if (selected == removeTeamRadio) {
+            valid = isText(teamNameField.getText());
+        }
+
+        // === Validation for "Add Player" ===
+        else if (selected == addPlayerRadio) {
+            valid = isText(playerNameField.getText()) &&
+                    playerRoleDropdown.getValue() != null &&
+                    isInteger(jerseyField.getText()) &&
+                    isInteger(matchesField.getText()) &&
+                    isInteger(runsField.getText()) &&
+                    isInteger(wicketsField.getText()) &&
+                    isInteger(catchesField.getText()) &&
+                    isText(teamNameField.getText());
+        }
+
 
 }
