@@ -570,4 +570,27 @@ public class MainController {
         }
     }
 
+    /**
+     * Handles the "Save" button from the File menu.
+     * Opens a file chooser dialog and allows the user to select
+     * a destination to save the current data in CSV format.
+     * Displays the result message in the console output.
+     *
+     * @param event The ActionEvent triggered by clicking the Save option.
+     * @author Muhammad Ahmad
+     * @version 1.0
+     * @email ahmad.ahmad1@ucalgary.ca
+     */
+    @FXML
+    private void handleSaveCSV(ActionEvent event) {
+        FileChooser fileChooser = new FileChooser(); // Create a file chooser dialog
+        fileChooser.setTitle("Save CSV File"); // Set dialog title
+        File file = fileChooser.showSaveDialog(null); // Open save dialog
+
+        if (file != null) {
+            String result = data.saveToCSV(file.getAbsolutePath()); // Save data to the selected file
+            appendToConsole(result); // Show result in console
+        }
+    }
+
 }
