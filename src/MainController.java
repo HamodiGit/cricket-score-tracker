@@ -364,4 +364,32 @@ public class MainController {
         outputPlayerNameField.textProperty().addListener(validator);
     }
 
+    /**
+     * Validates the team and player name inputs for output-related queries
+     * that require specific player statistics (e.g., total runs, wickets, etc.).
+     * This method ensures that the Print button is only enabled when
+     * both the team name and player name fields are filled with valid text.
+     *
+     * @author Muhammad Ahmad
+     * @version 1.0
+     * @email ahmad.ahmad1@ucalgary.ca
+     */
+    private void validateOutputFields() {
+        Toggle selected = outputToggle.getSelectedToggle(); // Get the currently selected output option
+
+        // === Only validate for outputs that require both team and player input ===
+        if (selected == totalRunsRadio ||
+                selected == totalWicketsRadio ||
+                selected == totalCatchesRadio ||
+                selected == totalMatchesRadio) {
+
+            // Check if both fields contain valid, non-empty text
+            boolean valid = isText(outputTeamNameField.getText()) &&
+                    isText(outputPlayerNameField.getText());
+
+            // Enable or disable the Print button based on validation
+            printButton.setDisable(!valid);
+        }
+    }
+
 }
