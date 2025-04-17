@@ -300,5 +300,24 @@ public class MainController {
                     isText(teamNameField.getText());
         }
 
+        // === Validation for "Update Player" ===
+        else if (selected == updatePlayerRadio) {
+            valid = isText(playerNameField.getText()) &&
+                    isText(teamNameField.getText()) &&
+                    isInteger(matchesField.getText()) &&
+                    isInteger(runsField.getText()) &&
+                    isInteger(wicketsField.getText()) &&
+                    isInteger(catchesField.getText());
+        }
+
+        // === Validation for "Delete Player" ===
+        else if (selected == deletePlayerRadio) {
+            valid = isText(playerNameField.getText()) &&
+                    isText(teamNameField.getText());
+        }
+
+        // Enable or disable the Enter button based on validation result
+        enterButton.setDisable(!valid);
+    }
 
 }
