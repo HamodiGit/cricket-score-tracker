@@ -503,4 +503,71 @@ public class MainController {
         appendToConsole(result);
     }
 
+    /**
+     * Handles the "Print" button action from the output menu.
+     * Based on the selected output radio button, this method calls the
+     * corresponding backend method in Data.java and displays the result
+     * in the GUI console. It supports both general outputs and
+     * specific player stat queries.
+     *
+     * @param event The ActionEvent triggered by clicking the Print button.
+     * @author Muhammad Ahmad
+     * @version 1.0
+     * @email ahmad.ahmad1@ucalgary.ca
+     */
+    @FXML
+    private void handlePrintButton(ActionEvent event) {
+
+        // === Display All Teams and Players ===
+        if (overallDataRadio.isSelected()) {
+            appendToConsole(data.displayTeamsAndPlayers());
+        }
+
+        // === Display Top 3 Batsmen by Runs ===
+        else if (topBatsmanRadio.isSelected()) {
+            appendToConsole(data.displayTopPlayers("Runs", 3));
+        }
+
+        // === Display Top 3 Bowlers by Wickets ===
+        else if (topBowlerRadio.isSelected()) {
+            appendToConsole(data.displayTopPlayers("Wickets", 3));
+        }
+
+        // === Display Dream Team (Top 6 Batsmen + Top 5 Bowlers) ===
+        else if (dreamTeamRadio.isSelected()) {
+            appendToConsole(data.displayDreamTeam());
+        }
+
+        // === Display Win Count for All Teams ===
+        else if (totalWinsRadio.isSelected()) {
+            appendToConsole(data.displayTeamWins());
+        }
+
+        // === Display Individual Player Stat ===
+        else {
+            String team = outputTeamNameField.getText().trim();
+            String player = outputPlayerNameField.getText().trim();
+
+            // Display total runs
+            if (totalRunsRadio.isSelected()) {
+                appendToConsole(data.displayPlayerStat(player, team, "Runs"));
+            }
+
+            // Display total wickets
+            else if (totalWicketsRadio.isSelected()) {
+                appendToConsole(data.displayPlayerStat(player, team, "Wickets"));
+            }
+
+            // Display total catches
+            else if (totalCatchesRadio.isSelected()) {
+                appendToConsole(data.displayPlayerStat(player, team, "Catches"));
+            }
+
+            // Display total matches
+            else if (totalMatchesRadio.isSelected()) {
+                appendToConsole(data.displayPlayerStat(player, team, "Matches"));
+            }
+        }
+    }
+
 }
