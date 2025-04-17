@@ -616,4 +616,18 @@ public class MainController {
         }
     }
 
+    /**
+     * Handles the "Quit" option from the File menu.
+     * Immediately terminates the application.
+     *
+     * @param event The ActionEvent triggered by selecting Quit.
+     * @author Muhammad Ahmad
+     * @version 1.0
+     * @email ahmad.ahmad1@ucalgary.ca
+     */
+    @FXML
+    private void handleQuit(ActionEvent event) {
+        System.exit(0); // Exit the application with status code 0 (normal)
+    }
+
 }
