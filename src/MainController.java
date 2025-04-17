@@ -175,5 +175,65 @@ public class MainController {
         enterButton.setDisable(true);           // Disable Enter button until valid state
     }
 
+    /**
+     * Sets up listeners for the input radio buttons in the GUI.
+     * Based on the selected radio button, this method enables or disables
+     * the appropriate input fields and ensures all other inputs are reset.
+     * This allows only the fields relevant to the selected action
+     * (e.g., add team, update player) to be interactable.
+     *
+     * @author Muhammad Ahmad
+     * @version 1.0
+     * @email ahmad.ahmad1@ucalgary.ca
+     */
+    private void setupRadioButtonHandlers() {
+        inputToggle.selectedToggleProperty().addListener((obs, oldToggle, newToggle) -> {
+            disableAllInputs(); // Reset all fields before enabling the relevant ones
+
+            // === Enable fields for "Add Team" or "Update Team" ===
+            if (newToggle == addTeamRadio || newToggle == updateTeamRadio) {
+                teamNameField.setDisable(false);
+                teamWinsField.setDisable(false);
+            }
+
+            // === Enable fields for "Remove Team" ===
+            else if (newToggle == removeTeamRadio) {
+                teamNameField.setDisable(false);
+            }
+
+            // === Enable fields for "Add Player" ===
+            else if (newToggle == addPlayerRadio) {
+                teamNameField.setDisable(false);
+                playerNameField.setDisable(false);
+                playerRoleDropdown.setDisable(false);
+                jerseyField.setDisable(false);
+                matchesField.setDisable(false);
+                runsField.setDisable(false);
+                wicketsField.setDisable(false);
+                catchesField.setDisable(false);
+            }
+
+            // === Enable fields for "Update Player" ===
+            else if (newToggle == updatePlayerRadio) {
+                teamNameField.setDisable(false);
+                playerNameField.setDisable(false);
+                playerRoleDropdown.setDisable(true); // Role and jersey shouldn't be changed
+                jerseyField.setDisable(true);
+                matchesField.setDisable(false);
+                runsField.setDisable(false);
+                wicketsField.setDisable(false);
+                catchesField.setDisable(false);
+            }
+
+            // === Enable fields for "Delete Player" ===
+            else if (newToggle == deletePlayerRadio) {
+                teamNameField.setDisable(false);
+                playerNameField.setDisable(false);
+            }
+
+            validateFields(); // Re-check inputs to enable Enter button if needed
+        });
+    }
+
 
 }
