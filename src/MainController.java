@@ -670,4 +670,19 @@ public class MainController {
         alert.showAndWait();
     }
 
+    /**
+     * Replaces the console output area with a new message.
+     * Clears any previous content and appends the provided string.
+     *
+     * @param message The message to display in the console output.
+     * @author Muhammad Ahmad
+     * @version 1.0
+     * @email ahmad.ahmad1@ucalgary.ca
+     */
+    private void appendToConsole(String message) {
+        consoleOutput.getChildren().clear(); // Clear existing console content
+        Text textNode = new Text(message + "\n"); // Create a new text node
+        consoleOutput.getChildren().add(textNode); // Add the message to the console
+        consoleOutput.layout(); // Re-render the console area
+    }
 }
