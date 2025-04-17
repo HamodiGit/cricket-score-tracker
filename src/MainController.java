@@ -105,4 +105,32 @@ public class MainController {
     private final Data data = new Data();
 
 
+    // === Initialization ===
+
+    /**
+     * Automatically called after the FXML file is loaded.
+     * Sets up the GUI state by disabling all inputs, linking event handlers,
+     * and preparing dropdown values and output field states.
+     *
+     * @author Muhammad Ahmad
+     * @version 1.0
+     * @email ahmad.ahmad1@ucalgary.ca
+     */
+    @FXML
+    public void initialize() {
+        disableAllInputs();             // Disable all input fields initially
+        setupRadioButtonHandlers();     // Configure input menu radio button behavior
+        setupValidationListeners();     // Enable enter button only when inputs are valid
+        setupOutputMenuHandlers();      // Configure output menu radio button behavior
+
+        // Populate role dropdown with all valid Role options
+        playerRoleDropdown.getItems().addAll("Batsman", "Bowler", "AllRounder", "Wicketkeeper");
+
+        // Initially disable output fields and print button until a valid option is selected
+        outputTeamNameField.setDisable(true);
+        outputPlayerNameField.setDisable(true);
+        printButton.setDisable(true);
+    }
+
+
 }
