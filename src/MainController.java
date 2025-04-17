@@ -422,4 +422,85 @@ public class MainController {
         return s != null && s.matches("\\d+");
     }
 
+    // === Event Handlers ===
+
+    /**
+     * Handles the "Enter" button action for the input menu.
+     * Based on the selected radio button, this method performs the
+     * appropriate operation (add/update/remove team or player),
+     * collects inputs from the form, calls the Data backend,
+     * and displays the result in the GUI console.
+     *
+     * @param event The ActionEvent triggered by clicking the Enter button.
+     * @author Muhammad Ahmad
+     * @version 1.0
+     * @email ahmad.ahmad1@ucalgary.ca
+     */
+    @FXML
+    private void handleEnterButton(ActionEvent event) {
+        String result = ""; // Holds the message returned from the data operation
+
+        // === Add Team ===
+        if (addTeamRadio.isSelected()) {
+            result = data.addTeam(
+                    teamNameField.getText().trim(),
+                    Integer.parseInt(teamWinsField.getText().trim())
+            );
+        }
+
+        // === Update Team Wins ===
+        else if (updateTeamRadio.isSelected()) {
+            result = data.updateTeamWins(
+                    teamNameField.getText().trim(),
+                    Integer.parseInt(teamWinsField.getText().trim())
+            );
+        }
+
+        // === Remove Team ===
+        else if (removeTeamRadio.isSelected()) {
+            result = data.removeTeam(teamNameField.getText().trim());
+        }
+
+        // === Add Player ===
+        else if (addPlayerRadio.isSelected()) {
+            result = data.addPlayer(
+                    playerNameField.getText().trim(),
+                    teamNameField.getText().trim(),
+                    Role.valueOf(playerRoleDropdown.getValue()),
+                    Integer.parseInt(jerseyField.getText().trim()),
+                    Integer.parseInt(matchesField.getText().trim()),
+                    Integer.parseInt(runsField.getText().trim()),
+                    Integer.parseInt(wicketsField.getText().trim()),
+                    Integer.parseInt(catchesField.getText().trim())
+            );
+        }
+
+        // === Update Player Stats ===
+        else if (updatePlayerRadio.isSelected()) {
+            // Gather updated values for matches, runs, wickets, and catches
+            Map<String, Integer> updates = new HashMap<>();
+            updates.put("Matches", Integer.parseInt(matchesField.getText().trim()));
+            updates.put("Runs", Integer.parseInt(runsField.getText().trim()));
+            updates.put("Wickets", Integer.parseInt(wicketsField.getText().trim()));
+            updates.put("Catches", Integer.parseInt(catchesField.getText().trim()));
+
+            result = data.updatePlayerStats(
+                    playerNameField.getText().trim(),
+                    teamNameField.getText().trim(),
+                    updates
+            );
+        }
+
+        // === Delete Player ===
+        else if (deletePlayerRadio.isSelected()) {
+            result = data.deletePlayer(
+                    playerNameField.getText().trim(),
+                    teamNameField.getText().trim()
+            );
+        }
+
+        // Display the result in the GUI output console
+        appendToConsole(result);
+    }
+
 }
