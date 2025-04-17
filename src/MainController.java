@@ -630,4 +630,44 @@ public class MainController {
         System.exit(0); // Exit the application with status code 0 (normal)
     }
 
+    /**
+     * Displays an informational "About" dialog box.
+     * Provides project credits including author names, IDs, and tutorials.
+     *
+     * @param event The ActionEvent triggered by selecting About.
+     * @author Muhammad Ahmad
+     * @version 1.0
+     * @email ahmad.ahmad1@ucalgary.ca
+     */
+    @FXML
+    private void handleAbout(ActionEvent event) {
+        Alert alert = new Alert(Alert.AlertType.INFORMATION);
+        alert.setTitle("About");
+        alert.setHeaderText("Cricket Score Tracker");
+
+        String content = """
+        Developed for CPSC 233 – Winter 2025
+        University of Calgary
+
+        Built by:
+        • Muhammad Ahmad – 30239993 – TUT02
+          Email: ahmad.ahmad1@ucalgary.ca
+
+        • Muhammad Zohaib Talat – 30257908 – TUT02
+          Email: muhammadzohaib.talat@ucalgary.ca
+
+        • Zonaira Omar – 30215560 – TUT14
+          Email: zonaira.omar@ucalgary.ca
+
+        This GUI-based Java application allows users to manage
+        cricket teams and players, track stats, and analyze performance
+        through an intuitive interface with file save/load support.
+        
+        V2.0
+        """;
+
+        alert.setContentText(content);
+        alert.showAndWait();
+    }
+
 }
