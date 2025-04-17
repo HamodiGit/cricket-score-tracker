@@ -1,5 +1,5 @@
 //Muhammad Ahmad 30239993 TUT02, Zonaira Omar 30215560 TUT14, Muhammad Zohaib Talat 30257908 TUT02
-//Date: 28-March-2025
+//Date: 18-April-2025
 import java.util.*;
 
 /**
@@ -35,7 +35,8 @@ public class Main {
         if (args.length > 0) {
             String filename = args[0];
             System.out.println("Loading data from startup file: " + filename);
-            data.loadFromCSV(filename);
+            String result = data.loadFromCSV(args[0]);
+            System.out.println(result);
         }
 
         int choice = -1;
@@ -81,7 +82,7 @@ public class Main {
                     String newTeam = scanner.nextLine();
                     System.out.print("Enter Number of Matches Won: ");
                     int matchesWon = Integer.parseInt(scanner.nextLine());
-                    data.addTeam(newTeam, matchesWon);
+                    System.out.println(data.addTeam(newTeam, matchesWon));
                 }
                 case 2 -> {
                     // Update wins for an existing team
@@ -89,13 +90,13 @@ public class Main {
                     String teamToUpdate = scanner.nextLine();
                     System.out.print("Enter Updated Number of Matches Won: ");
                     int newWins = Integer.parseInt(scanner.nextLine());
-                    data.updateTeamWins(teamToUpdate, newWins);
+                    System.out.println(data.updateTeamWins(teamToUpdate, newWins));
                 }
                 case 3 -> {
                     // Remove a team
                     System.out.print("Enter Team Name to Remove: ");
                     String teamNameToRemove = scanner.nextLine();
-                    data.removeTeam(teamNameToRemove);
+                    System.out.println(data.removeTeam(teamNameToRemove));
                 }
                 case 4 -> {
                     // Add player to a team
@@ -124,7 +125,7 @@ public class Main {
                     System.out.print("Enter Catches Taken: ");
                     int catches = Integer.parseInt(scanner.nextLine());
 
-                    data.addPlayer(playerName, teamName, role, jersey, matches, runs, wickets, catches);
+                    System.out.println(data.addPlayer(playerName, teamName, role, jersey, matches, runs, wickets, catches));
                 }
                 case 5 -> {
                     // Update individual player stats
@@ -136,10 +137,10 @@ public class Main {
                     // Loop through each stat to update
                     Map<String, Integer> updates = new HashMap<>();
                     for (String stat : List.of("Matches", "Runs", "Wickets", "Catches")) {
-                        System.out.print("Enter value to add for " + stat + " (or 0): ");
+                        System.out.print("Enter value to replace for " + stat + ": ");
                         updates.put(stat, Integer.parseInt(scanner.nextLine()));
                     }
-                    data.updatePlayerStats(pName, tName, updates);
+                    System.out.println(data.updatePlayerStats(pName, tName, updates));
                 }
                 case 6 -> {
                     // Delete player from a team
@@ -147,20 +148,20 @@ public class Main {
                     String playerNameToDelete = scanner.nextLine();
                     System.out.print("Enter Team Name: ");
                     String teamNameToDelete = scanner.nextLine();
-                    data.deletePlayer(playerNameToDelete, teamNameToDelete);
+                    System.out.println(data.deletePlayer(playerNameToDelete, teamNameToDelete));
                 }
                 case 7 -> outputMenu(scanner, data); // Go to output/statistics menu
                 case 8 -> {
                     // Save data to file
                     System.out.print("Enter filename to save (e.g., data.csv): ");
                     String filename = scanner.nextLine();
-                    data.saveToCSV(filename, scanner);
+                    System.out.println(data.saveToCSV(filename));
                 }
                 case 9 -> {
                     // Load data from file
                     System.out.print("Enter filename to load (e.g., data.csv): ");
                     String filename = scanner.nextLine();
-                    data.loadFromCSV(filename);
+                    System.out.println(data.loadFromCSV(filename));
                 }
                 case EXIT_OPTION -> System.out.println("Exiting... Thank you for using Cricket Score Tracker!");
                 default -> System.out.println("Invalid choice. Please try again.");
@@ -211,17 +212,15 @@ public class Main {
 
             // Process user choice
             switch (outputChoice) {
-                case 1 -> data.displayTeamsAndPlayers(); // Show all teams and their players
+                case 1 -> System.out.println(data.displayTeamsAndPlayers()); // Show all teams and their players
                 case 2 -> data.getTopPlayers("Runs", 3).forEach(System.out::println); // Top 3 batsmen by runs
                 case 3 -> data.getTopPlayers("Wickets", 3).forEach(System.out::println); // Top 3 bowlers by wickets
                 case 4, 5, 6, 7 -> {
-                    // Display a specific stat for a chosen player
                     System.out.print("Enter Player Name: ");
                     String name = scanner.nextLine();
                     System.out.print("Enter Team Name: ");
                     String team = scanner.nextLine();
 
-                    // Determine stat type based on menu option
                     String stat = switch (outputChoice) {
                         case 4 -> "Runs";
                         case 5 -> "Wickets";
@@ -230,10 +229,10 @@ public class Main {
                         default -> "";
                     };
 
-                    data.displayPlayerStat(name, team, stat);
+                    System.out.println(data.displayPlayerStat(name, team, stat));
                 }
-                case 8 -> data.displayTeamWins(); // Show win count for all teams
-                case 9 -> data.displayDreamTeam(); // Display dream team
+                case 8 -> System.out.println(data.displayTeamWins()); // Show win count for all teams
+                case 9 -> System.out.println(data.displayDreamTeam()); // Display dream team
                 case RETURN_TO_MAIN_MENU -> System.out.println("Returning to Main Menu...");
                 default -> System.out.println("Invalid choice. Please try again.");
             }

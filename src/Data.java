@@ -1,5 +1,5 @@
 //Muhammad Ahmad 30239993 TUT02, Zonaira Omar 30215560 TUT14, Muhammad Zohaib Talat 30257908 TUT02
-//Date: 28-March-2025
+//Date: 18-April-2025
 import java.util.*;
 import java.util.stream.Collectors;
 import java.io.BufferedReader;
@@ -30,6 +30,7 @@ enum Role {
  * This allows flexibility in how different types of players manage
  * their stats (runs, wickets, matches, etc.), while enforcing a
  * consistent API for all subclasses of Player.
+ *
  * @author Muhammad Zohaib Talat
  * @version 1.0
  * @email muhammadzohaib.talat@ucalgary.ca
@@ -337,8 +338,8 @@ class AllRounder extends Player {
  * Wickets are automatically set to 0 since they do not bowl.
  */
 class Wicketkeeper extends Player {
-    public Wicketkeeper(String name, int jersey, Team team, int matches, int runs, int catches) {
-        super(name, jersey, Role.Wicketkeeper, team, matches, runs, 0, catches);
+    public Wicketkeeper(String name, int jersey, Team team, int matches, int runs, int wickets, int catches) {
+        super(name, jersey, Role.Wicketkeeper, team, matches, runs, wickets, catches);
     }
 }
 /**
@@ -512,60 +513,66 @@ public class Data {
      *
      * @param name The name of the team to add.
      * @param wins The number of matches the team has won.
+     * @return A message indicating whether the team was successfully added or already exists.
      *
      * @author Muhammad Ahmad
-     * @version 1.0
+     * @version 1.1
      * @email ahmad.ahmad1@ucalgary.ca
      */
-    public void addTeam(String name, int wins) {
+    public String addTeam(String name, int wins) {
         Team team = new Team(name, wins);
 
         // Add team only if it doesn’t already exist
         if (!teams.contains(team)) {
             teams.add(team);
+            return "Team \"" + name + "\" added with " + wins + " wins.";
+        } else {
+            return "Team \"" + name + "\" already exists.";
         }
     }
 
     /**
      * Updates the number of matches won for a given team.
-     * If the team does not exist, prints an error message.
+     * If the team does not exist, returns an appropriate status message.
      *
      * @param name    The name of the team to update.
      * @param newWins The new win count to assign to the team.
-     *
+     * @return A message indicating whether the update was successful or if the team was not found.
      * @author Muhammad Ahmad
-     * @version 1.0
+     * @version 1.1
      * @email ahmad.ahmad1@ucalgary.ca
      */
-    public void updateTeamWins(String name, int newWins) {
+    public String updateTeamWins(String name, int newWins) {
         Team team = getTeam(name);
 
-        // Update win count if team exists, otherwise show error
+        // Update win count if team exists, otherwise return error message
         if (team != null) {
             team.setWins(newWins);
+            return "Updated wins for team \"" + name + "\" to " + newWins + ".";
         } else {
-            System.out.println("Team does not exist!");
+            return "Team \"" + name + "\" does not exist.";
         }
     }
 
     /**
      * Removes a team from the system based on its name.
-     * If the team is not found, prints an error message.
+     * If the team is not found, returns an appropriate status message.
      *
      * @param name The name of the team to remove.
-     *
+     * @return A message indicating whether the team was successfully removed or not found.
      * @author Muhammad Ahmad
-     * @version 1.0
+     * @version 1.1
      * @email ahmad.ahmad1@ucalgary.ca
      */
-    public void removeTeam(String name) {
+    public String removeTeam(String name) {
         Team team = getTeam(name);
 
-        // Remove team if it exists, otherwise show error
+        // Remove team if it exists, otherwise return error message
         if (team != null) {
             teams.remove(team);
+            return "Team \"" + name + "\" has been removed.";
         } else {
-            System.out.println("Team " + name + " does not exist!");
+            return "Team \"" + name + "\" does not exist.";
         }
     }
 
@@ -600,49 +607,51 @@ public class Data {
      * @param runs     Runs scored (used by roles that bat).
      * @param wickets  Wickets taken (used by roles that bowl).
      * @param catches  Catches taken (used by all roles).
-     *
+     * @return A message indicating whether the player was successfully added or why the operation failed.
      * @author Muhammad Ahmad
-     * @version 1.0
+     * @version 1.1
      * @email ahmad.ahmad1@ucalgary.ca
      */
-    public void addPlayer(String name, String teamName, Role role, int jersey, int matches, int runs, int wickets, int catches) {
+    public String addPlayer(String name, String teamName, Role role, int jersey, int matches, int runs, int wickets, int catches) {
         // Attempt to get the team the player belongs to
         Team team = getTeam(teamName);
-        if (team == null) return;
+        if (team == null) {
+            return "Team \"" + teamName + "\" does not exist.";
+        }
 
         // Dynamically create the correct player object based on role
         Player newPlayer = switch (role) {
             case Batsman -> new Batsman(name, jersey, team, matches, runs, catches);
             case Bowler -> new Bowler(name, jersey, team, matches, wickets, catches);
             case AllRounder -> new AllRounder(name, jersey, team, matches, runs, wickets, catches);
-            case Wicketkeeper -> new Wicketkeeper(name, jersey, team, matches, runs, catches);
+            case Wicketkeeper -> new Wicketkeeper(name, jersey, team, matches, runs, wickets, catches); // Note: Wicketkeeper uses runs + catches, not wickets
         };
 
         // Check if player already exists in the team (by equals & hashCode)
         for (Player existing : team.getPlayers()) {
             if (existing.equals(newPlayer)) {
-                System.out.println("Player already exists in team " + teamName + "!");
-                return;
+                return "Player with jersey number " + jersey + " already exists in team \"" + teamName + "\".";
             }
         }
 
         // Add the new player to the team
         team.addPlayer(newPlayer);
+        return "Player \"" + name + "\" added to team \"" + teamName + "\".";
     }
 
     /**
      * Deletes a player from the specified team if they exist.
      * Uses player name to locate the player within the team.
-     * If either the team or player is not found, prints an error message.
+     * If either the team or player is not found, returns an appropriate status message.
      *
      * @param playerName The name of the player to delete.
      * @param teamName   The name of the team the player belongs to.
-     *
+     * @return A message indicating whether the deletion was successful or why it failed.
      * @author Muhammad Ahmad
-     * @version 1.0
+     * @version 1.1
      * @email ahmad.ahmad1@ucalgary.ca
      */
-    public void deletePlayer(String playerName, String teamName) {
+    public String deletePlayer(String playerName, String teamName) {
         Team team = getTeam(teamName);
         if (team != null) {
             Player player = team.getPlayerByName(playerName);
@@ -650,37 +659,49 @@ public class Data {
             // If player exists in team, remove them
             if (player != null) {
                 team.removePlayer(player);
+                return "Player \"" + playerName + "\" successfully removed from team \"" + teamName + "\".";
             } else {
-                System.out.println("Player " + playerName + " does not exist in " + teamName + "!");
+                return "Player \"" + playerName + "\" does not exist in team \"" + teamName + "\".";
             }
         }
+        return "Team \"" + teamName + "\" does not exist.";
     }
 
     /**
      * Updates multiple statistical fields for a given player in a given team.
-     * Accepts a map of stat names to increment values (e.g., {"Runs": 50}).
-     * If the player or team is not found, prints an error message.
+     * Accepts a map of stat names to replace the current values (e.g., {"Runs": 50}).
+     * If the player or team is not found, returns an appropriate status message.
      *
      * @param playerName The name of the player to update.
      * @param teamName   The team the player belongs to.
-     * @param updates    A map of stat names and values to add (e.g., "Matches", "Runs", etc.).
+     * @param updates    A map of stat names and values to set (e.g., "Matches", "Runs", etc.).
+     * @return A message indicating whether the update was successful or why it failed.
      *
      * @author Muhammad Ahmad
-     * @version 1.0
+     * @version 1.1
      * @email ahmad.ahmad1@ucalgary.ca
      */
-    public void updatePlayerStats(String playerName, String teamName, Map<String, Integer> updates) {
+    public String updatePlayerStats(String playerName, String teamName, Map<String, Integer> updates) {
         Team team = getTeam(teamName);
         if (team != null) {
             Player player = team.getPlayerByName(playerName);
 
-            // If player exists, apply all stat updates
             if (player != null) {
-                updates.forEach(player::updateStat);
+                // Directly replace fields by matching stat names
+                updates.forEach((stat, value) -> {
+                    switch (stat) {
+                        case "Matches" -> player.matches = value;
+                        case "Runs" -> player.runs = value;
+                        case "Wickets" -> player.wickets = value;
+                        case "Catches" -> player.catches = value;
+                    }
+                });
+                return "Player \"" + playerName + "\" in team \"" + teamName + "\" has been updated.";
             } else {
-                System.out.println("Player not found in " + teamName + "!");
+                return "Player \"" + playerName + "\" not found in team \"" + teamName + "\".";
             }
         }
+        return "Team \"" + teamName + "\" does not exist.";
     }
 
     /**
@@ -696,19 +717,29 @@ public class Data {
      * @version 1.0
      * @email ahmad.ahmad1@ucalgary.ca
      */
-    public void displayPlayerStat(String playerName, String teamName, String statType) {
+    public String displayPlayerStat(String playerName, String teamName, String statType) {
         Team team = getTeam(teamName);
-        if (team != null) {
-            Player player = team.getPlayerByName(playerName);
 
-            // Retrieve and print the requested stat if player exists
-            if (player != null) {
-                int value = player.getStat(statType);
-                System.out.println(playerName + " in " + teamName + " has " + value + " " + statType);
-            } else {
-                System.out.println("Player " + playerName + " does not exist in " + teamName + "!");
-            }
+        // Check if team exists
+        if (team == null) {
+            return "Team \"" + teamName + "\" does not exist.";
         }
+
+        Player player = team.getPlayerByName(playerName);
+
+        // Check if player exists within the team
+        if (player == null) {
+            return "Player \"" + playerName + "\" does not exist in team \"" + teamName + "\".";
+        }
+
+        // Check if stat is valid
+        int value = player.getStat(statType);
+        if (value == -1) {
+            return "Invalid stat type: " + statType;
+        }
+
+        // Return formatted stat message
+        return playerName + " in " + teamName + " has " + value + " " + statType + ".";
     }
 
     /**
@@ -729,34 +760,81 @@ public class Data {
     }
 
     /**
-     * Retrieves the top N players across all teams, sorted by a specific stat.
+     * Displays the top N players across all teams, sorted by a specific stat.
+     * If no players are found, or if the stat is invalid, returns an appropriate message.
      * Supported stats include: "Runs", "Wickets", "Matches".
-     * If the stat is invalid, an empty list is returned with an error message.
+     * This method is used to generate GUI-friendly output, similar to other display methods.
      *
-     * @param stat  The name of the stat to sort by (e.g., "Runs").
+     * @param stat  The name of the stat to sort by (e.g., "Runs", "Wickets").
      * @param limit The maximum number of top players to return.
-     * @return A list of {@link Player} objects sorted by the specified stat in descending order.
+     * @return A formatted string showing the top players, or a message if no data is available.
+     *
+     * @author Muhammad Ahmad
+     * @version 1.0
+     * @email ahmad.ahmad1@ucalgary.ca
+     */
+    public String displayTopPlayers(String stat, int limit) {
+        Set<String> validStats = Set.of("Runs", "Wickets", "Matches");
+
+        // Validate input stat
+        if (!validStats.contains(stat)) {
+            return "Invalid stat type. Please use Runs, Wickets, or Matches.";
+        }
+
+        // Gather all players across all teams
+        List<Player> topPlayers = teams.stream()
+                .flatMap(team -> team.getPlayers().stream())
+                .sorted(Comparator.comparingInt((Player p) -> p.getStat(stat)).reversed())
+                .limit(limit)
+                .collect(Collectors.toList());
+
+        // Handle case where no players exist
+        if (topPlayers.isEmpty()) {
+            return "No players available to show Top " + limit + " by " + stat + ".";
+        }
+
+        // Format output string
+        StringBuilder sb = new StringBuilder();
+        sb.append("Top ").append(limit).append(" Players by ").append(stat).append(":\n\n");
+
+        int i = 1;
+        for (Player p : topPlayers) {
+            sb.append(i++).append(". ").append(p).append("\n");
+        }
+
+        return sb.toString();
+    }
+
+    /**
+     * Retrieves the top N players across all teams, ranked by a specific stat.
+     * This method is used for internal logic (e.g., dream team) where raw player objects are needed.
+     * It supports sorting by "Runs", "Wickets", or "Matches".
+     * If the stat is invalid, it returns an empty list.
+     *
+     * @param stat  The name of the stat to rank players by (e.g., "Runs", "Wickets", "Matches").
+     * @param limit The maximum number of top players to return.
+     * @return A list of top-performing {@link Player} objects sorted in descending order of the given stat.
      *
      * @author Muhammad Ahmad
      * @version 1.0
      * @email ahmad.ahmad1@ucalgary.ca
      */
     public List<Player> getTopPlayers(String stat, int limit) {
-        // Define which stats are valid for ranking
+        // Set of allowed stat types to rank by
         Set<String> validStats = Set.of("Runs", "Wickets", "Matches");
 
-        // If invalid stat, return empty list and notify user
+        // Return empty list if an unsupported stat is provided
         if (!validStats.contains(stat)) {
-            System.out.println("Invalid stat type.");
             return new ArrayList<>();
         }
 
-        // Stream all players from all teams and sort by requested stat (descending)
+        // Stream all players across all teams, sort them in descending order based on the specified stat,
+        // limit the number of results to 'limit', and collect them into a list
         return teams.stream()
-                .flatMap(team -> team.getPlayers().stream())
-                .sorted(Comparator.comparingInt((Player p) -> p.getStat(stat)).reversed())
-                .limit(limit)
-                .collect(Collectors.toList());
+                .flatMap(team -> team.getPlayers().stream()) // flatten all players across teams
+                .sorted(Comparator.comparingInt((Player p) -> p.getStat(stat)).reversed()) // sort descending
+                .limit(limit) // take top 'limit' players
+                .collect(Collectors.toList()); // collect into a List<Player>
     }
 
     /**
@@ -769,30 +847,33 @@ public class Data {
      * @version 1.0
      * @email ahmad.ahmad1@ucalgary.ca
      */
-    public void displayDreamTeam() {
+    public String displayDreamTeam() {
         // Check if any players exist at all
         if (teams.stream().flatMap(t -> t.getPlayers().stream()).count() == 0) {
-            System.out.println("No players available to form a Dream Team!");
-            return;
+            return "No players available to form a Dream Team!";
         }
 
         // Select top 6 batsmen by runs and top 5 bowlers by wickets
         List<Player> topBatsmen = getTopPlayers("Runs", 6);
         List<Player> topBowlers = getTopPlayers("Wickets", 5);
 
-        // Output selected batsmen
-        System.out.println("\nTop 6 Batsmen:");
+        StringBuilder sb = new StringBuilder();
+        sb.append("🏏 Dream Team Selection 🏆\n\n");
+
+        // Append batsmen
+        sb.append("Top 6 Batsmen:\n");
         for (int i = 0; i < topBatsmen.size(); i++) {
-            System.out.println((i + 1) + ". " + topBatsmen.get(i));
+            sb.append((i + 1)).append(". ").append(topBatsmen.get(i)).append("\n");
         }
 
-        // Output selected bowlers
-        System.out.println("\nTop 5 Bowlers:");
+        // Append bowlers
+        sb.append("\nTop 5 Bowlers:\n");
         for (int i = 0; i < topBowlers.size(); i++) {
-            System.out.println((i + 1) + ". " + topBowlers.get(i));
+            sb.append((i + 1)).append(". ").append(topBowlers.get(i)).append("\n");
         }
 
-        System.out.println("Dream Team Selection Completed!");
+        sb.append("\nDream Team Selection Completed!");
+        return sb.toString();
     }
 
     /**
@@ -804,39 +885,47 @@ public class Data {
      * @version 1.0
      * @email ahmad.ahmad1@ucalgary.ca
      */
-    public void displayTeamWins() {
+    public String displayTeamWins() {
         // Handle empty system state
         if (teams.isEmpty()) {
-            System.out.println("No teams available!");
-            return;
+            return "No teams available!";
         }
 
         // Display each team and their win count
+        StringBuilder sb = new StringBuilder();
         for (Team team : getAllTeams()) {
-            System.out.println(team.getName() + " has won " + team.getWins() + " matches.");
+            sb.append(team.getName())
+                    .append(" has won ")
+                    .append(team.getWins())
+                    .append(" matches.\n");
         }
+        return sb.toString();
     }
 
     /**
-     * Displays all teams and their associated players.
-     * - Teams are displayed in alphabetical order.
-     * - Players within each team are also sorted (by team, then jersey).
-     * - If no teams or players exist, appropriate messages are shown.
+     * Returns a formatted string displaying all teams and their associated players.
+     * <ul>
+     *     <li>Teams are displayed in alphabetical order.</li>
+     *     <li>Players within each team are sorted first by team, then by jersey number.</li>
+     *     <li>If no teams or players are present, a suitable message is returned.</li>
+     * </ul>
      *
+     * @return A formatted string showing all teams and their players, or a message indicating no data is available.
      * @author Muhammad Ahmad
-     * @version 1.0
+     * @version 1.1
      * @email ahmad.ahmad1@ucalgary.ca
      */
-    public void displayTeamsAndPlayers() {
+    public String displayTeamsAndPlayers() {
         // If no teams have been added, notify the user
         if (teams.isEmpty()) {
-            System.out.println("No teams have been added yet.");
-            return;
+            return "No teams have been added yet.\n";
         }
+
+        StringBuilder sb = new StringBuilder();
 
         // Loop through all teams in alphabetical order
         for (Team team : getAllTeams()) {
-            System.out.println("\n" + team);  // Uses Team.toString()
+            sb.append("\n").append(team).append("\n");  // Uses Team.toString()
 
             // Get sorted list of players for this team
             List<Player> players = team.getPlayers()
@@ -846,14 +935,16 @@ public class Data {
 
             // Show message if no players exist
             if (players.isEmpty()) {
-                System.out.println("  No players in team.");
+                sb.append("  No players in team.\n");
             } else {
                 // Display each player
                 for (Player player : players) {
-                    System.out.println("  - " + player);
+                    sb.append("  - ").append(player).append("\n");
                 }
             }
         }
+
+        return sb.toString();
     }
 
     /**
@@ -869,21 +960,24 @@ public class Data {
     }
 
     /**
-     * Saves the current data (teams and players) to a CSV file.
-     * - Teams without any players are not saved and trigger a user confirmation prompt.
-     * - The CSV file includes headers and contains one row per player.
-     * - If an error occurs during writing, a message is printed.
-     * CSV Format:
-     * {@code TeamName,MatchesWon,PlayerName,Role,Jersey,Matches,Runs,Wickets,Catches}
+     * Saves all current team and player data to a CSV file.
+     * <ul>
+     *     <li>Only teams with at least one player are included in the file.</li>
+     *     <li>Teams without players are skipped and listed in a warning message.</li>
+     *     <li>The output file includes a header row and one row per player.</li>
+     *     <li>If an error occurs while writing to the file, an appropriate error message is returned.</li>
+     * </ul>
+     * <p>CSV Format:<br>
+     * {@code TeamName,MatchesWon,PlayerName,Role,Jersey,Matches,Runs,Wickets,Catches}</p>
      *
-     * @param filename The name of the file to write to (e.g., "data.csv").
-     * @param scanner  A Scanner object to handle user input for confirmation.
+     * @param filename The name (or path) of the file to write to (e.g., "data.csv").
+     * @return A string message indicating success, warning for empty teams, or file I/O failure.
      *
      * @author Muhammad Ahmad
-     * @version 1.0
+     * @version 1.1
      * @email ahmad.ahmad1@ucalgary.ca
      */
-    public void saveToCSV(String filename, Scanner scanner) {
+    public String saveToCSV(String filename) {
         // Filter out teams with players for saving
         List<Team> teamsWithPlayers = teams.stream()
                 .filter(team -> !team.getPlayers().isEmpty())
@@ -895,19 +989,13 @@ public class Data {
                 .map(Team::getName)
                 .collect(Collectors.toList());
 
-        // Warn user about teams with no players
-        if (!emptyTeamNames.isEmpty()) {
-            System.out.println("Warning: The following teams have no players and will not be saved:");
-            for (String teamName : emptyTeamNames) {
-                System.out.println(" - " + teamName);
-            }
+        StringBuilder result = new StringBuilder();
 
-            // Prompt for confirmation before proceeding
-            System.out.print("Do you still want to save the file? (yes/no): ");
-            String confirm = scanner.nextLine().trim().toLowerCase();
-            if (!confirm.equals("yes")) {
-                System.out.println("Save cancelled.");
-                return;
+        // Warn about empty teams
+        if (!emptyTeamNames.isEmpty()) {
+            result.append("Warning: The following teams have no players and were not saved:\n");
+            for (String teamName : emptyTeamNames) {
+                result.append(" - ").append(teamName).append("\n");
             }
         }
 
@@ -926,30 +1014,34 @@ public class Data {
                 }
             }
 
-            System.out.println("Data saved to " + filename);
+            result.append("Data successfully saved to ").append(filename).append(".");
         } catch (IOException e) {
             // Handle file write errors
-            System.out.println("Error saving data: " + e.getMessage());
+            return "Error saving data: " + e.getMessage();
         }
+
+        return result.toString();
     }
 
     /**
      * Loads team and player data from a CSV file and populates the system.
-     * - Existing data is cleared before loading.
-     * - Skips malformed lines and ignores the header row.
-     * - If a team is not yet created, it is added before adding the player.
-     * - Supports loading roles using {@link Role#valueOf(String)}.
-     * - Prints an error message if the file cannot be read or contains invalid input.
-     * CSV Format (with header):
-     * {@code TeamName,MatchesWon,PlayerName,Role,Jersey,Matches,Runs,Wickets,Catches}
+     * <ul>
+     *     <li>All existing in-memory data is cleared before loading new content.</li>
+     *     <li>Malformed lines and the header row are skipped automatically.</li>
+     *     <li>Teams are created if they do not already exist before adding players.</li>
+     *     <li>Player roles are parsed using {@link Role#valueOf(String)}.</li>
+     *     <li>If any error occurs (e.g., file not found, invalid format), an error message is returned.</li>
+     * </ul>
+     * <p>Expected CSV Format:<br>
+     * {@code TeamName,MatchesWon,PlayerName,Role,Jersey,Matches,Runs,Wickets,Catches}</p>
      *
      * @param filename The name of the CSV file to load (e.g., "data.csv").
-     *
+     * @return A message indicating whether the file was successfully loaded or an error occurred.
      * @author Muhammad Ahmad
-     * @version 1.0
+     * @version 1.1
      * @email ahmad.ahmad1@ucalgary.ca
      */
-    public void loadFromCSV(String filename) {
+    public String loadFromCSV(String filename) {
         try (BufferedReader reader = new BufferedReader(new FileReader(filename))) {
             clearAll(); // Clear existing data before importing new
 
@@ -979,11 +1071,10 @@ public class Data {
                 addPlayer(playerName, teamName, role, jersey, matches, runs, wickets, catches);
             }
 
-            System.out.println("Data loaded from " + filename);
-
+            return "Data successfully loaded from " + filename + ".";
         } catch (IOException | IllegalArgumentException e) {
             // Handle both file errors and enum parsing errors
-            System.out.println("Error loading data: " + e.getMessage());
+            return "Error loading data: " + e.getMessage();
         }
     }
 }

@@ -1,0 +1,166 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Muhammad Ahmad 30239993 TUT02, Zonaira Omar 30215560 TUT14, Muhammad Zohaib Talat 30257908 TUT02
+     Date: 18-April-2025 -->
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.Menu?>
+<?import javafx.scene.control.MenuBar?>
+<?import javafx.scene.control.MenuItem?>
+<?import javafx.scene.control.RadioButton?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.control.ToggleGroup?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.text.Font?>
+<?import javafx.scene.text.TextFlow?>
+
+<AnchorPane prefHeight="743.0" prefWidth="1369.0" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="MainController">
+    <children>
+
+        <!-- MenuBar -->
+        <MenuBar layoutY="0.0" prefHeight="25.0" prefWidth="1369.0">
+            <menus>
+                <Menu text="File">
+                    <MenuItem fx:id="loadCSVMenuItem" onAction="#handleLoadCSV" text="Load CSV" />
+                    <MenuItem fx:id="saveCSVMenuItem" onAction="#handleSaveCSV" text="Save CSV" />
+                    <MenuItem fx:id="quitMenuItem" onAction="#handleQuit" text="Quit" />
+                </Menu>
+                <Menu text="Help">
+                    <items>
+                        <MenuItem fx:id="aboutMenuItem" text="About" onAction="#handleAbout" />
+                    </items>
+                </Menu>
+            </menus>
+        </MenuBar>
+
+        <!-- INPUT MENU Header -->
+        <Label layoutX="112.0" layoutY="30.0" text="Input Menu">
+            <font>
+                <Font size="30" />
+            </font>
+        </Label>
+
+        <!-- Team Data Header -->
+        <Label layoutX="40.0" layoutY="101.0" text="Team Data">
+            <font><Font size="16" /></font>
+        </Label>
+
+        <!-- Team Inputs -->
+        <Label layoutX="40.0" layoutY="131.0" text="Team Name:" />
+        <TextField fx:id="teamNameField" layoutX="150.0" layoutY="126.0" />
+
+        <Label layoutX="40.0" layoutY="166.0" text="Team Wins:" />
+        <TextField fx:id="teamWinsField" layoutX="150.0" layoutY="161.0" />
+
+        <!-- Player Data Header -->
+        <Label layoutX="40.0" layoutY="206.0" text="Player Data">
+            <font><Font size="16" /></font>
+        </Label>
+
+        <Label layoutX="40.0" layoutY="236.0" text="Player Name:" />
+        <TextField fx:id="playerNameField" layoutX="150.0" layoutY="231.0" />
+
+        <Label layoutX="40.0" layoutY="266.0" text="Player Role:" />
+        <ComboBox fx:id="playerRoleDropdown" layoutX="150.0" layoutY="261.0" />
+
+
+        <Label layoutX="40.0" layoutY="296.0" text="Jersey Number:" />
+        <TextField fx:id="jerseyField" layoutX="150.0" layoutY="291.0" />
+
+        <!-- Player Stats Header -->
+        <Label layoutX="40.0" layoutY="336.0" text="Player Stats">
+            <font><Font size="16" /></font>
+        </Label>
+
+        <Label layoutX="40.0" layoutY="366.0" text="Runs Scored:" />
+        <TextField fx:id="runsField" layoutX="150.0" layoutY="361.0" />
+
+        <Label layoutX="40.0" layoutY="396.0" text="Wickets Taken:" />
+        <TextField fx:id="wicketsField" layoutX="150.0" layoutY="391.0" />
+
+        <Label layoutX="40.0" layoutY="426.0" text="Catches Caught:" />
+        <TextField fx:id="catchesField" layoutX="150.0" layoutY="421.0" />
+
+        <Label layoutX="40.0" layoutY="456.0" text="Matches Played:" />
+        <TextField fx:id="matchesField" layoutX="150.0" layoutY="451.0" />
+
+        <!-- Selection Header -->
+        <Label layoutX="40.0" layoutY="494.0" text="Selection">
+            <font><Font size="16" /></font>
+        </Label>
+
+        <!-- Radio Buttons for Input Options -->
+        <RadioButton fx:id="addTeamRadio" layoutX="40.0" layoutY="524.0" text="Add Team">
+            <toggleGroup>
+                <ToggleGroup fx:id="inputToggle" />
+            </toggleGroup>
+        </RadioButton>
+        <RadioButton fx:id="updateTeamRadio" layoutX="150.0" layoutY="524.0" text="Update Team" toggleGroup="$inputToggle" />
+
+        <RadioButton fx:id="removeTeamRadio" layoutX="40.0" layoutY="554.0" text="Remove Team" toggleGroup="$inputToggle" />
+        <RadioButton fx:id="addPlayerRadio" layoutX="150.0" layoutY="554.0" text="Add Player" toggleGroup="$inputToggle" />
+
+        <RadioButton fx:id="updatePlayerRadio" layoutX="40.0" layoutY="584.0" text="Update Player" toggleGroup="$inputToggle" />
+        <RadioButton fx:id="deletePlayerRadio" layoutX="150.0" layoutY="584.0" text="Delete Player Data" toggleGroup="$inputToggle" />
+
+        <!-- Enter Button -->
+        <Button fx:id="enterButton" layoutX="115.0" layoutY="620.0" prefHeight="39.0" prefWidth="149.0" text="Enter" onAction="#handleEnterButton"/>
+
+        <!-- OUTPUT MENU Header -->
+        <Label layoutX="1111.0" layoutY="30.0" text="Output Menu">
+            <font><Font size="30" /></font>
+        </Label>
+
+        <!-- Output Text Inputs -->
+        <Label layoutX="1065.0" layoutY="108.0" text="Team Name" />
+        <TextField fx:id="outputTeamNameField" layoutX="1175.0" layoutY="103.0" />
+
+        <Label layoutX="1065.0" layoutY="138.0" text="Player Name" />
+        <TextField fx:id="outputPlayerNameField" layoutX="1175.0" layoutY="133.0" />
+
+        <!-- Output Menu Header -->
+        <Label layoutX="1065.0" layoutY="191.0" text="Select Option below to select output type:">
+            <font><Font size="13" /></font>
+        </Label>
+
+        <!-- Output Radio Buttons -->
+        <RadioButton fx:id="overallDataRadio" layoutX="1065.0" layoutY="221.0" text="Overall Data">
+            <toggleGroup>
+                <ToggleGroup fx:id="outputToggle" />
+            </toggleGroup>
+        </RadioButton>
+        <RadioButton fx:id="topBatsmanRadio" layoutX="1065.0" layoutY="251.0" text="Top 3 Batsman" toggleGroup="$outputToggle" />
+        <RadioButton fx:id="totalRunsRadio" layoutX="1225.0" layoutY="312.0" text="Total Runs" toggleGroup="$outputToggle" />
+        <RadioButton fx:id="dreamTeamRadio" layoutX="1067.0" layoutY="351.0" text="Dream Team" toggleGroup="$outputToggle" />
+
+        <RadioButton fx:id="totalWicketsRadio" layoutX="1225.0" layoutY="221.0" text="Total Wickets" toggleGroup="$outputToggle" />
+        <RadioButton fx:id="totalMatchesRadio" layoutX="1225.0" layoutY="251.0" text="Total Matches" toggleGroup="$outputToggle" />
+        <RadioButton fx:id="totalCatchesRadio" layoutX="1225.0" layoutY="281.0" text="Total Catches" toggleGroup="$outputToggle" />
+        <RadioButton fx:id="totalWinsRadio" layoutX="1066.0" layoutY="317.0" text="Total Wins by Team" toggleGroup="$outputToggle" />
+        <RadioButton fx:id="topBowlerRadio" layoutX="1066.0" layoutY="283.0" text="Top 3 Bowler" toggleGroup="$outputToggle" />
+
+        <!-- Print Button -->
+        <Button fx:id="printButton" layoutX="1126.0" layoutY="391.0" prefHeight="39.0" prefWidth="149.0" text="Print" onAction="#handlePrintButton"/>
+
+        <!-- Console Header -->
+        <Label layoutX="632.0" layoutY="30.0" text="Console">
+            <font><Font size="30" /></font>
+        </Label>
+
+        <!-- Console ScrollPane with TextFlow -->
+        <ScrollPane fx:id="consoleScroll" layoutX="339.0" layoutY="103.0" prefHeight="530.0" prefWidth="694.0">
+            <content>
+                <TextFlow fx:id="consoleOutput" style="-fx-padding: 10;" />
+            </content>
+        </ScrollPane>
+        <ImageView fx:id="logoImage" fitWidth="150" layoutX="1189.0" layoutY="565.0" preserveRatio="true">
+            <image>
+                <Image url="@logo.png" />
+            </image>
+        </ImageView>
+    </children>
+</AnchorPane>
