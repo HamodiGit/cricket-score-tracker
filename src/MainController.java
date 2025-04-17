@@ -593,4 +593,27 @@ public class MainController {
         }
     }
 
+    /**
+     * Handles the "Load" button from the File menu.
+     * Opens a file chooser dialog and allows the user to select
+     * a CSV file to load data from. The data replaces any
+     * previously loaded data and a result message is displayed.
+     *
+     * @param event The ActionEvent triggered by clicking the Load option.
+     * @author Muhammad Ahmad
+     * @version 1.0
+     * @email ahmad.ahmad1@ucalgary.ca
+     */
+    @FXML
+    private void handleLoadCSV(ActionEvent event) {
+        FileChooser fileChooser = new FileChooser(); // Create a file chooser dialog
+        fileChooser.setTitle("Load CSV File"); // Set dialog title
+        File file = fileChooser.showOpenDialog(null); // Open load dialog
+
+        if (file != null) {
+            String result = data.loadFromCSV(file.getAbsolutePath()); // Load data from the selected file
+            appendToConsole(result); // Show result in console
+        }
+    }
+
 }
