@@ -23,4 +23,86 @@ import java.util.Map;
  * @email ahmad.ahmad1@ucalgary.ca
  */
 public class MainController {
+
+    // === Input Fields ===
+    /** Text field for entering a team name (used in adding/updating/removing a team). */
+    @FXML private TextField teamNameField;
+    /** Text field for entering number of matches won by a team. */
+    @FXML private TextField teamWinsField;
+    /** Text field for entering a player's name. */
+    @FXML private TextField playerNameField;
+    /** Text field for entering a player's jersey number. */
+    @FXML private TextField jerseyField;
+    /** Text field for entering number of matches played by the player. */
+    @FXML private TextField matchesField;
+    /** Text field for entering number of runs scored by the player. */
+    @FXML private TextField runsField;
+    /** Text field for entering number of wickets taken by the player. */
+    @FXML private TextField wicketsField;
+    /** Text field for entering number of catches taken by the player. */
+    @FXML private TextField catchesField;
+    /** Dropdown menu for selecting a player's role (Batsman, Bowler, etc.). */
+    @FXML private ComboBox<String> playerRoleDropdown;
+
+    // === Output Fields ===
+    /** Text field for entering the team name to query in the output menu. */
+    @FXML private TextField outputTeamNameField;
+    /** Text field for entering the player name to query in the output menu. */
+    @FXML private TextField outputPlayerNameField;
+
+    // === ToggleGroups ===
+    /** Toggle group to manage mutually exclusive input radio button selections. */
+    @FXML private ToggleGroup inputToggle;
+    /** Toggle group to manage mutually exclusive output radio button selections. */
+    @FXML private ToggleGroup outputToggle;
+
+    // === Input Radio Buttons ===
+    /** Radio button to select "Add Team" operation. */
+    @FXML private RadioButton addTeamRadio;
+    /** Radio button to select "Update Team" operation. */
+    @FXML private RadioButton updateTeamRadio;
+    /** Radio button to select "Remove Team" operation. */
+    @FXML private RadioButton removeTeamRadio;
+    /** Radio button to select "Add Player" operation. */
+    @FXML private RadioButton addPlayerRadio;
+    /** Radio button to select "Update Player" operation. */
+    @FXML private RadioButton updatePlayerRadio;
+    /** Radio button to select "Delete Player" operation. */
+    @FXML private RadioButton deletePlayerRadio;
+
+    // === Output Radio Buttons ===
+    /** Radio button to display all teams and players. */
+    @FXML private RadioButton overallDataRadio;
+    /** Radio button to display top 3 batsmen by runs. */
+    @FXML private RadioButton topBatsmanRadio;
+    /** Radio button to display top 3 bowlers by wickets. */
+    @FXML private RadioButton topBowlerRadio;
+    /** Radio button to display dream team selection. */
+    @FXML private RadioButton dreamTeamRadio;
+    /** Radio button to display total runs by a specific player. */
+    @FXML private RadioButton totalRunsRadio;
+    /** Radio button to display total wickets by a specific player. */
+    @FXML private RadioButton totalWicketsRadio;
+    /** Radio button to display total matches played by a specific player. */
+    @FXML private RadioButton totalMatchesRadio;
+    /** Radio button to display total catches by a specific player. */
+    @FXML private RadioButton totalCatchesRadio;
+    /** Radio button to display total team wins. */
+    @FXML private RadioButton totalWinsRadio;
+
+    // === Buttons ===
+    /** Button to confirm input operations (add, update, delete). */
+    @FXML private Button enterButton;
+    /** Button to confirm output display requests. */
+    @FXML private Button printButton;
+
+    // === Output Console ===
+    /** Scrollable console box to display system messages and query results. */
+    @FXML private TextFlow consoleOutput;
+
+    // === Data Manager ===
+    /** Backend data model that stores teams, players, and performs operations. */
+    private final Data data = new Data();
+
+
 }
