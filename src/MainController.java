@@ -320,4 +320,48 @@ public class MainController {
         enterButton.setDisable(!valid);
     }
 
+    // === Output Menu Logic ===
+
+    /**
+     * Configures the behavior of the output menu radio buttons.
+     * Depending on the selected option, this method enables or disables
+     * the appropriate fields (team/player names) and ensures the Print
+     * button is only active when valid input is detected.
+     * It also attaches live validation listeners to the player and team
+     * name fields to keep the Print button responsive.
+     *
+     * @author Muhammad Ahmad
+     * @version 1.0
+     * @email ahmad.ahmad1@ucalgary.ca
+     */
+    private void setupOutputMenuHandlers() {
+        // Add listener to the output toggle group to react to selection changes
+        outputToggle.selectedToggleProperty().addListener((obs, oldToggle, newToggle) -> {
+            // Reset all output-related fields
+            outputTeamNameField.setDisable(true);
+            outputPlayerNameField.setDisable(true);
+            printButton.setDisable(true);
+
+            // === For outputs that don’t require user input (e.g., Dream Team, Top 3s) ===
+            if (newToggle == overallDataRadio ||
+                    newToggle == topBatsmanRadio ||
+                    newToggle == topBowlerRadio ||
+                    newToggle == dreamTeamRadio ||
+                    newToggle == totalWinsRadio) {
+                printButton.setDisable(false); // Enable Print immediately
+            }
+            // === For outputs that require team/player input ===
+            else {
+                outputTeamNameField.setDisable(false);
+                outputPlayerNameField.setDisable(false);
+                validateOutputFields(); // Check input validity before enabling Print
+            }
+        });
+
+        // Attach validation listeners to team/player name fields for real-time validation
+        ChangeListener<String> validator = (obs, oldVal, newVal) -> validateOutputFields();
+        outputTeamNameField.textProperty().addListener(validator);
+        outputPlayerNameField.textProperty().addListener(validator);
+    }
+
 }
