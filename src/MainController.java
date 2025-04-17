@@ -392,4 +392,20 @@ public class MainController {
         }
     }
 
+    // === Utility Validation Methods ===
+
+    /**
+     * Checks if the given string is non-null and contains only letters and spaces.
+     * Used to validate team names and player names.
+     *
+     * @param s The string to check.
+     * @return true if the string is valid text; false otherwise.
+     * @author Muhammad Ahmad
+     * @version 1.0
+     * @email ahmad.ahmad1@ucalgary.ca
+     */
+    private boolean isText(String s) {
+        return s != null && s.matches("[A-Za-z ]+");
+    }
+
 }
