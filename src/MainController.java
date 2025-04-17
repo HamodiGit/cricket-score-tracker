@@ -408,4 +408,18 @@ public class MainController {
         return s != null && s.matches("[A-Za-z ]+");
     }
 
+    /**
+     * Checks if the given string is non-null and consists only of digits.
+     * Used to validate numeric input fields like jersey, runs, wickets, etc.
+     *
+     * @param s The string to check.
+     * @return true if the string is a valid integer; false otherwise.
+     * @author Muhammad Ahmad
+     * @version 1.0
+     * @email ahmad.ahmad1@ucalgary.ca
+     */
+    private boolean isInteger(String s) {
+        return s != null && s.matches("\\d+");
+    }
+
 }
