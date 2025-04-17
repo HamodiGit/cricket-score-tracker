@@ -235,5 +235,33 @@ public class MainController {
         });
     }
 
+    /**
+     * Attaches listeners to all relevant input fields so that
+     * the form can dynamically validate user input as it is typed.
+     * When any field changes, it triggers {@code validateFields()},
+     * which decides whether the Enter button should be enabled.
+     *
+     * @author Muhammad Ahmad
+     * @version 1.0
+     * @email ahmad.ahmad1@ucalgary.ca
+     */
+    private void setupValidationListeners() {
+        // Define a shared validator listener for all text fields
+        ChangeListener<String> validator = (obs, oldVal, newVal) -> validateFields();
+
+        // Attach the validator to each input field
+        teamNameField.textProperty().addListener(validator);      // Validate on team name input
+        teamWinsField.textProperty().addListener(validator);      // Validate on team wins input
+        playerNameField.textProperty().addListener(validator);    // Validate on player name input
+        jerseyField.textProperty().addListener(validator);        // Validate on jersey number input
+        matchesField.textProperty().addListener(validator);       // Validate on matches input
+        runsField.textProperty().addListener(validator);          // Validate on runs input
+        wicketsField.textProperty().addListener(validator);       // Validate on wickets input
+        catchesField.textProperty().addListener(validator);       // Validate on catches input
+
+        // Separate listener for the dropdown since it uses a value property
+        playerRoleDropdown.valueProperty().addListener((obs, oldVal, newVal) -> validateFields());
+    }
+
 
 }
