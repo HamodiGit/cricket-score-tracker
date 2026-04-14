@@ -7,19 +7,10 @@ This Java program is a comprehensive GUI-based application for tracking cricket 
 ## Authors
 
 - **Muhammad Ahmad**  
-  UCID: 30239993  
-  Tutorial: TUT02  
-  Email: ahmad.ahmad1@ucalgary.ca
 
 - **Muhammad Zohaib Talat**  
-  UCID: 30257908  
-  Tutorial: TUT02  
-  Email: muhammadzohaib.talat@ucalgary.ca
 
 - **Zonaira Omar**  
-  UCID: 30215560  
-  Tutorial: TUT14  
-  Email: zonaira.omar@ucalgary.ca
 
 ---
 
